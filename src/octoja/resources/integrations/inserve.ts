@@ -6,6 +6,7 @@ import {
 	getIntegrationsInserveCompanies,
 	getIntegrationsInserveDeliveries,
 	getIntegrationsInserveLocations,
+	getIntegrationsInserveMatchedLocations,
 	getIntegrationsInservePriorities,
 	getIntegrationsInserveStatuses,
 	postIntegrationsInserve,
@@ -21,6 +22,7 @@ import type {
 	GetIntegrationsInserveDeliveriesResponse,
 	GetIntegrationsInserveLocationsData,
 	GetIntegrationsInserveLocationsResponse,
+	GetIntegrationsInserveMatchedLocationsResponse,
 	GetIntegrationsInservePrioritiesResponse,
 	GetIntegrationsInserveResponse,
 	GetIntegrationsInserveStatusesResponse,
@@ -171,6 +173,15 @@ export function createInserveIntegrationResource(client: Client) {
 			ensureSuccess(
 				await putIntegrationsInserveSettings({ body, client }),
 				'octoja.integrations.inserve.updateSettings',
+			)
+		},
+		/**
+		 * List Inserve locations matched to Octoja customers.
+		 */
+		async matchedLocations(): Promise<GetIntegrationsInserveMatchedLocationsResponse> {
+			return ensureData(
+				await getIntegrationsInserveMatchedLocations({ client }),
+				'octoja.integrations.inserve.matchedLocations',
 			)
 		},
 	}

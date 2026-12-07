@@ -10,6 +10,8 @@ import {
 	getPatchCyclesById,
 	getPatchCyclesByIdDevices,
 	getPatchCyclesByIdResults,
+	getPatchCyclesByIdResultsFailures,
+	getPatchCyclesByIdResultsFailuresDevices,
 	getPatchCyclesByIdResultsSummary,
 	getPatchCyclesOverview,
 	getPatchManagementBlockedUpdates,
@@ -40,6 +42,9 @@ import type {
 	GetAssetsByAssetidPatchStatusResponse,
 	GetPatchCyclesByIdDevicesResponse,
 	GetPatchCyclesByIdResponse,
+	GetPatchCyclesByIdResultsFailuresDevicesData,
+	GetPatchCyclesByIdResultsFailuresDevicesResponse,
+	GetPatchCyclesByIdResultsFailuresResponse,
 	GetPatchCyclesByIdResultsResponse,
 	GetPatchCyclesByIdResultsSummaryResponse,
 	GetPatchCyclesData,
@@ -98,6 +103,7 @@ export type SetStandingSafeguardOverrideBody =
 	PutPatchManagementStandingSafeguardOverridesData['body']
 export type OverridePatchCycleSafeguardsBody = PostPatchCyclesByIdSafeguardOverrideData['body']
 export type RevokePatchCycleSafeguardsBody = PostPatchCyclesByIdSafeguardOverrideRevokeData['body']
+export type PatchCycleFailedDevicesQuery = GetPatchCyclesByIdResultsFailuresDevicesData['query']
 
 /**
  * Patch management: update catalog, patch cycles, patch policies, global
@@ -216,6 +222,27 @@ export function createPatchManagementResource(client: Client) {
 				return ensureData(
 					await getPatchCyclesByIdResultsSummary({ path: { id }, client }),
 					'octoja.patchManagement.cycles.resultsSummary',
+				)
+			},
+			/**
+			 * Failed updates of the patch cycle identified by `id`, grouped by failure.
+			 */
+			async resultsFailures(id: string): Promise<GetPatchCyclesByIdResultsFailuresResponse> {
+				return ensureData(
+					await getPatchCyclesByIdResultsFailures({ path: { id }, client }),
+					'octoja.patchManagement.cycles.resultsFailures',
+				)
+			},
+			/**
+			 * Devices that failed in the patch cycle identified by `id`, optionally filtered by failure `key`.
+			 */
+			async resultsFailedDevices(
+				id: string,
+				query?: PatchCycleFailedDevicesQuery,
+			): Promise<GetPatchCyclesByIdResultsFailuresDevicesResponse> {
+				return ensureData(
+					await getPatchCyclesByIdResultsFailuresDevices({ path: { id }, query, client }),
+					'octoja.patchManagement.cycles.resultsFailedDevices',
 				)
 			},
 			/**

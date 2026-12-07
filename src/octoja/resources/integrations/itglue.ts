@@ -6,6 +6,7 @@ import {
 	getIntegrationsItglueConfigurationTypes,
 	getIntegrationsItglueDeliveries,
 	getIntegrationsItglueLocations,
+	getIntegrationsItglueMatchedLocations,
 	getIntegrationsItglueOrganizations,
 	postIntegrationsItglue,
 	postIntegrationsItglueCheckConnection,
@@ -20,6 +21,7 @@ import type {
 	GetIntegrationsItglueDeliveriesResponse,
 	GetIntegrationsItglueLocationsData,
 	GetIntegrationsItglueLocationsResponse,
+	GetIntegrationsItglueMatchedLocationsResponse,
 	GetIntegrationsItglueOrganizationsResponse,
 	GetIntegrationsItglueResponse,
 	PostIntegrationsItglueCheckConnectionData,
@@ -160,6 +162,15 @@ export function createItglueIntegrationResource(client: Client) {
 			ensureSuccess(
 				await putIntegrationsItglueSettings({ body, client }),
 				'octoja.integrations.itglue.updateSettings',
+			)
+		},
+		/**
+		 * List IT Glue locations matched to Octoja customers.
+		 */
+		async matchedLocations(): Promise<GetIntegrationsItglueMatchedLocationsResponse> {
+			return ensureData(
+				await getIntegrationsItglueMatchedLocations({ client }),
+				'octoja.integrations.itglue.matchedLocations',
 			)
 		},
 	}

@@ -3,8 +3,8 @@ import {
 	deleteIntegrationsCodemeta,
 	getIntegrationsCodemeta,
 	getIntegrationsCodemetaDeliveries,
+	getIntegrationsCodemetaMatchedLocations,
 	getIntegrationsCodemetaParties,
-	getIntegrationsCodemetaPartiesByPartyidLocations,
 	getIntegrationsCodemetaTicketTypes,
 	postIntegrationsCodemeta,
 	postIntegrationsCodemetaCheckConnection,
@@ -15,7 +15,7 @@ import {
 import type {
 	GetIntegrationsCodemetaDeliveriesData,
 	GetIntegrationsCodemetaDeliveriesResponse,
-	GetIntegrationsCodemetaPartiesByPartyidLocationsResponse,
+	GetIntegrationsCodemetaMatchedLocationsResponse,
 	GetIntegrationsCodemetaPartiesResponse,
 	GetIntegrationsCodemetaResponse,
 	GetIntegrationsCodemetaTicketTypesResponse,
@@ -90,20 +90,6 @@ export function createCodemetaIntegrationResource(client: Client) {
 			)
 		},
 		/**
-		 * List locations for the Codemeta party `partyId`.
-		 */
-		async partyLocations(
-			partyId: string,
-		): Promise<GetIntegrationsCodemetaPartiesByPartyidLocationsResponse> {
-			return ensureData(
-				await getIntegrationsCodemetaPartiesByPartyidLocations({
-					path: { partyId },
-					client,
-				}),
-				'octoja.integrations.codemeta.partyLocations',
-			)
-		},
-		/**
 		 * List ticket types from the Codemeta account.
 		 */
 		async ticketTypes(): Promise<GetIntegrationsCodemetaTicketTypesResponse> {
@@ -150,6 +136,15 @@ export function createCodemetaIntegrationResource(client: Client) {
 			ensureSuccess(
 				await putIntegrationsCodemetaSettings({ body, client }),
 				'octoja.integrations.codemeta.updateSettings',
+			)
+		},
+		/**
+		 * List Codemeta locations matched to Octoja customers.
+		 */
+		async matchedLocations(): Promise<GetIntegrationsCodemetaMatchedLocationsResponse> {
+			return ensureData(
+				await getIntegrationsCodemetaMatchedLocations({ client }),
+				'octoja.integrations.codemeta.matchedLocations',
 			)
 		},
 	}

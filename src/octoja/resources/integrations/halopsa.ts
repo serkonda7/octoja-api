@@ -5,6 +5,7 @@ import {
 	getIntegrationsHalopsaAssetTypes,
 	getIntegrationsHalopsaClients,
 	getIntegrationsHalopsaDeliveries,
+	getIntegrationsHalopsaMatchedLocations,
 	getIntegrationsHalopsaPriorities,
 	getIntegrationsHalopsaSites,
 	getIntegrationsHalopsaStatuses,
@@ -20,6 +21,7 @@ import type {
 	GetIntegrationsHalopsaClientsResponse,
 	GetIntegrationsHalopsaDeliveriesData,
 	GetIntegrationsHalopsaDeliveriesResponse,
+	GetIntegrationsHalopsaMatchedLocationsResponse,
 	GetIntegrationsHalopsaPrioritiesResponse,
 	GetIntegrationsHalopsaResponse,
 	GetIntegrationsHalopsaSitesData,
@@ -180,6 +182,15 @@ export function createHalopsaIntegrationResource(client: Client) {
 			ensureSuccess(
 				await putIntegrationsHalopsaSettings({ body, client }),
 				'octoja.integrations.halopsa.updateSettings',
+			)
+		},
+		/**
+		 * List HaloPSA locations matched to Octoja customers.
+		 */
+		async matchedLocations(): Promise<GetIntegrationsHalopsaMatchedLocationsResponse> {
+			return ensureData(
+				await getIntegrationsHalopsaMatchedLocations({ client }),
+				'octoja.integrations.halopsa.matchedLocations',
 			)
 		},
 	}

@@ -5,6 +5,7 @@ import {
 	getIntegrationsAutotaskCompanies,
 	getIntegrationsAutotaskCompanyLocations,
 	getIntegrationsAutotaskDeliveries,
+	getIntegrationsAutotaskMatchedLocations,
 	getIntegrationsAutotaskPriorities,
 	getIntegrationsAutotaskProducts,
 	getIntegrationsAutotaskQueues,
@@ -21,6 +22,7 @@ import type {
 	GetIntegrationsAutotaskCompanyLocationsResponse,
 	GetIntegrationsAutotaskDeliveriesData,
 	GetIntegrationsAutotaskDeliveriesResponse,
+	GetIntegrationsAutotaskMatchedLocationsResponse,
 	GetIntegrationsAutotaskPrioritiesResponse,
 	GetIntegrationsAutotaskProductsResponse,
 	GetIntegrationsAutotaskQueuesResponse,
@@ -182,6 +184,15 @@ export function createAutotaskIntegrationResource(client: Client) {
 			ensureSuccess(
 				await putIntegrationsAutotaskSettings({ body, client }),
 				'octoja.integrations.autotask.updateSettings',
+			)
+		},
+		/**
+		 * List Autotask locations matched to Octoja customers.
+		 */
+		async matchedLocations(): Promise<GetIntegrationsAutotaskMatchedLocationsResponse> {
+			return ensureData(
+				await getIntegrationsAutotaskMatchedLocations({ client }),
+				'octoja.integrations.autotask.matchedLocations',
 			)
 		},
 	}

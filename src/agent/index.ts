@@ -17,6 +17,7 @@ import {
 	type AgentCustomPackagesResource,
 	createAgentCustomPackagesResource,
 } from './resources/customPackages'
+import { type AgentMdmResource, createAgentMdmResource } from './resources/mdm'
 import {
 	type AgentNetworkDiscoveryResource,
 	createAgentNetworkDiscoveryResource,
@@ -57,6 +58,7 @@ export class OctojaAgentClient {
 	readonly branding: AgentBrandingResource
 	readonly checkAssignments: AgentCheckAssignmentsResource
 	readonly customPackages: AgentCustomPackagesResource
+	readonly mdm: AgentMdmResource
 	readonly networkDiscovery: AgentNetworkDiscoveryResource
 	readonly patchManagement: AgentPatchManagementResource
 	readonly softwareDeployment: AgentSoftwareDeploymentResource
@@ -76,6 +78,7 @@ export class OctojaAgentClient {
 		this.branding = createAgentBrandingResource(client)
 		this.checkAssignments = createAgentCheckAssignmentsResource(client)
 		this.customPackages = createAgentCustomPackagesResource(client)
+		this.mdm = createAgentMdmResource(client)
 		this.networkDiscovery = createAgentNetworkDiscoveryResource(client)
 		this.patchManagement = createAgentPatchManagementResource(client)
 		this.softwareDeployment = createAgentSoftwareDeploymentResource(client)

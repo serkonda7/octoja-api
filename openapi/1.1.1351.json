@@ -3,7 +3,7 @@
   "info": {
     "title": "octoja",
     "description": "Documentation and test-page for octoja.",
-    "version": "1.1.1013+941c2af5e9"
+    "version": "1.1.1351+c064952e73"
   },
   "servers": [
     {
@@ -2428,6 +2428,58 @@
         ]
       }
     },
+    "/api/assets/deletion-warnings": {
+      "post": {
+        "tags": [
+          "Assets"
+        ],
+        "operationId": "PostAssetsDeletionWarnings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkDeleteAssetsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetDeletionWarningsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
     "/api/assets/inventory-history/filter": {
       "post": {
         "tags": [
@@ -2555,6 +2607,38 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/assets/outdated-agents": {
+      "get": {
+        "tags": [
+          "Assets"
+        ],
+        "operationId": "GetAssetsOutdatedAgents",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutdatedAgentsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
           },
           "401": {
             "description": "Unauthorized - Authentication required"
@@ -6047,6 +6131,62 @@
         ]
       }
     },
+    "/api/config-packages/{id}/delete-with-app-removal": {
+      "post": {
+        "tags": [
+          "ConfigPackages"
+        ],
+        "operationId": "PostConfigPackagesByIdDeleteWithAppRemoval",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteConfigPackageWithAppRemovalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
     "/api/config-packages/{id}/active-alarm-counts": {
       "get": {
         "tags": [
@@ -6335,6 +6475,69 @@
           },
           "404": {
             "description": "Not Found"
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/config-packages/{id}/preview-app-removal": {
+      "post": {
+        "tags": [
+          "ConfigPackages"
+        ],
+        "operationId": "PostConfigPackagesByIdPreviewAppRemoval",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewConfigPackageAppRemovalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found"
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewConfigPackageAppRemovalResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           },
           "401": {
             "description": "Unauthorized - Authentication required"
@@ -6833,57 +7036,6 @@
               "application/problem+json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - Authentication required"
-          },
-          "403": {
-            "description": "Forbidden - Insufficient permissions"
-          }
-        },
-        "security": [
-          { }
-        ]
-      }
-    },
-    "/api/custom-checks/{id}/script/{platform}": {
-      "get": {
-        "tags": [
-          "CustomChecks"
-        ],
-        "operationId": "GetCustomChecksByIdScriptByPlatform",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "platform",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "404": {
-            "description": "Not Found"
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/IResult"
                 }
               }
             }
@@ -8287,78 +8439,6 @@
         ]
       }
     },
-    "/api/custom-packages/{id}/versions/{versionId}/test-deploy": {
-      "post": {
-        "tags": [
-          "CustomPackages"
-        ],
-        "operationId": "PostCustomPackagesByIdVersionsByVersionidTestDeploy",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "versionId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TestDeployCustomPackageHttpRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "404": {
-            "description": "Not Found"
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TestDeployCustomPackageResult"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - Authentication required"
-          },
-          "403": {
-            "description": "Forbidden - Insufficient permissions"
-          }
-        },
-        "security": [
-          { }
-        ]
-      }
-    },
     "/api/feeds/choco/package/{packageId}/{version}": {
       "get": {
         "tags": [
@@ -8661,6 +8741,62 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Customer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/customers/{id}/dashboard/alarm-history": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "operationId": "GetCustomersByIdDashboardAlarmHistory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found"
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlarmHistoryDay"
+                  }
                 }
               }
             }
@@ -10016,6 +10152,51 @@
         ]
       }
     },
+    "/api/integrations/autotask/matched-locations": {
+      "get": {
+        "tags": [
+          "Integrations"
+        ],
+        "operationId": "GetIntegrationsAutotaskMatchedLocations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AutotaskMatchedLocations"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
     "/api/integrations/autotask/priorities": {
       "get": {
         "tags": [
@@ -10849,12 +11030,12 @@
         ]
       }
     },
-    "/api/integrations/codemeta/parties": {
+    "/api/integrations/codemeta/matched-locations": {
       "get": {
         "tags": [
           "Integrations"
         ],
-        "operationId": "GetIntegrationsCodemetaParties",
+        "operationId": "GetIntegrationsCodemetaMatchedLocations",
         "responses": {
           "200": {
             "description": "OK",
@@ -10863,7 +11044,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CodemetaParty"
+                    "$ref": "#/components/schemas/CodemetaMatchedLocations"
                   }
                 }
               }
@@ -10894,22 +11075,12 @@
         ]
       }
     },
-    "/api/integrations/codemeta/parties/{partyId}/locations": {
+    "/api/integrations/codemeta/parties": {
       "get": {
         "tags": [
           "Integrations"
         ],
-        "operationId": "GetIntegrationsCodemetaPartiesByPartyidLocations",
-        "parameters": [
-          {
-            "name": "partyId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
+        "operationId": "GetIntegrationsCodemetaParties",
         "responses": {
           "200": {
             "description": "OK",
@@ -10918,7 +11089,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CodemetaLocation"
+                    "$ref": "#/components/schemas/CodemetaParty"
                   }
                 }
               }
@@ -11448,6 +11619,51 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/DocBeeCustomer"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/integrations/docbee/matched-locations": {
+      "get": {
+        "tags": [
+          "Integrations"
+        ],
+        "operationId": "GetIntegrationsDocbeeMatchedLocations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DocBeeMatchedLocations"
                   }
                 }
               }
@@ -12519,6 +12735,51 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/HaloPsaClient"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/integrations/halopsa/matched-locations": {
+      "get": {
+        "tags": [
+          "Integrations"
+        ],
+        "operationId": "GetIntegrationsHalopsaMatchedLocations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HaloPsaMatchedLocations"
                   }
                 }
               }
@@ -13792,6 +14053,51 @@
         ]
       }
     },
+    "/api/integrations/inserve/matched-locations": {
+      "get": {
+        "tags": [
+          "Integrations"
+        ],
+        "operationId": "GetIntegrationsInserveMatchedLocations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InserveMatchedLocations"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
     "/api/integrations/inserve/priorities": {
       "get": {
         "tags": [
@@ -14381,6 +14687,51 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/ItGlueLocation"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/integrations/itglue/matched-locations": {
+      "get": {
+        "tags": [
+          "Integrations"
+        ],
+        "operationId": "GetIntegrationsItglueMatchedLocations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ItGlueMatchedLocations"
                   }
                 }
               }
@@ -16264,6 +16615,51 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/OdooPartner"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/integrations/odoo/matched-locations": {
+      "get": {
+        "tags": [
+          "Integrations"
+        ],
+        "operationId": "GetIntegrationsOdooMatchedLocations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OdooMatchedLocations"
                   }
                 }
               }
@@ -21289,6 +21685,1855 @@
         ]
       }
     },
+    "/api/mdm/apple/dep/devices/assign": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmAppleDepDevicesAssign",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignDepDevicesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/assisted-enrollment/{assetId}/{attemptId}/cancel": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmAssistedEnrollmentByAssetidByAttemptidCancel",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelAssistedMdmEnrollmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/devices/{assetId}/commands/{commandId}/cancel": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmDevicesByAssetidCommandsByCommandidCancel",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "commandId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MdmCommandCancellationResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/dep/public-key": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmAppleDepPublicKey",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDepPublicKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateDepPublicKeyResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/enrollments": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmEnrollments",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMdmEnrollmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateMdmEnrollmentResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/devices/{assetId}/replacement-profile": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmDevicesByAssetidReplacementProfile",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMdmReplacementEnrollmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/x-apple-aspen-config": {
+                "schema": {
+                  "$ref": "#/components/schemas/IFormFile"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/push-certificate/request": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmApplePushCertificateRequest",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePushCertificateRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePushCertificateRequestResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/dep/profiles/{profileId}": {
+      "delete": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "DeleteMdmAppleDepProfilesByProfileid",
+        "parameters": [
+          {
+            "name": "profileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/push-certificate/{customerId}": {
+      "delete": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "DeleteMdmApplePushCertificateByCustomerid",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/dep/{customerId}": {
+      "delete": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "DeleteMdmAppleDepByCustomerid",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/vpp/{customerId}": {
+      "delete": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "DeleteMdmAppleVppByCustomerid",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/assisted-enrollment/{assetId}/{attemptId}/profile": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmAssistedEnrollmentByAssetidByAttemptidProfile",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadAssistedMdmEnrollmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/x-apple-aspen-config": {
+                "schema": {
+                  "$ref": "#/components/schemas/IFormFile"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/agents/mdm-enrollment": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetAgentsMdmEnrollment",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistedMdmEnrollmentAgentStatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostAgentsMdmEnrollment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartAssistedMdmEnrollmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistedMdmEnrollmentStartResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/assisted-enrollment/{assetId}/{attemptId}": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmAssistedEnrollmentByAssetidByAttemptid",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistedMdmEnrollmentResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/dep/connection": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmAppleDepConnection",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepConnectionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/dep/devices": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmAppleDepDevices",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DepDeviceResponse"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/dep/profiles": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmAppleDepProfiles",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DepProfileResponse"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/devices/{assetId}/commands": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmDevicesByAssetidCommands",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "pendingOnly",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "includeAutomaticRefreshes",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MdmCommandHistoryResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmDevicesByAssetidCommands",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendMdmCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MdmCommandResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/devices/{assetId}": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmDevicesByAssetid",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MdmDeviceResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/devices/{assetId}/managed-apps": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmDevicesByAssetidManagedApps",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MdmManagedAppsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/policy-fields": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmPolicyFields",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMdmPolicyFieldsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/status": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmStatus",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMdmStatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/devices/{assetId}/commands/{commandId}/wipe-pin": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmDevicesByAssetidCommandsByCommandidWipePin",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "commandId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MdmWipePinResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/vpp/apps": {
+      "get": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "GetMdmAppleVppApps",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VppAppResponse"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/devices/{assetId}/managed-apps/reclaim-license": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmDevicesByAssetidManagedAppsReclaimLicense",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MdmManagedAppActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MdmManagedAppActionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/dep/profile": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmAppleDepProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveDepProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/dep/sync": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmAppleDepSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncDepDevicesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepSyncResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/vpp/sync": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmAppleVppSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncVppAppsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppleVppToken"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/devices/{assetId}/managed-apps/uninstall": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmDevicesByAssetidManagedAppsUninstall",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MdmManagedAppActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MdmManagedAppActionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/dep/token": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmAppleDepToken",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadDepTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/push-certificate": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmApplePushCertificate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadPushCertificateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/apple/vpp": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmAppleVpp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadVppTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppleVppToken"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/mdm/devices/{assetId}/wipe": {
+      "post": {
+        "tags": [
+          "Mdm"
+        ],
+        "operationId": "PostMdmDevicesByAssetidWipe",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WipeMdmDeviceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MdmCommandResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
     "/api/mobile-notification-groups": {
       "post": {
         "tags": [
@@ -23332,6 +25577,13 @@
             }
           },
           {
+            "name": "hasKnownProblems",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "customerId",
             "in": "query",
             "schema": {
@@ -24046,6 +26298,122 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PatchCycleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/patch-cycles/{id}/results/failures/devices": {
+      "get": {
+        "tags": [
+          "PatchManagement"
+        ],
+        "operationId": "GetPatchCyclesByIdResultsFailuresDevices",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PatchCycleFailedDevice"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
+          }
+        },
+        "security": [
+          { }
+        ]
+      }
+    },
+    "/api/patch-cycles/{id}/results/failures": {
+      "get": {
+        "tags": [
+          "PatchManagement"
+        ],
+        "operationId": "GetPatchCyclesByIdResultsFailures",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchCycleFailuresResponse"
                 }
               }
             }
@@ -26724,6 +29092,9 @@
           },
           "401": {
             "description": "Unauthorized - Authentication required"
+          },
+          "403": {
+            "description": "Forbidden - Insufficient permissions"
           }
         },
         "security": [
@@ -30492,6 +32863,12 @@
               "string"
             ],
             "format": "date-time"
+          },
+          "distinguishedName": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -30643,6 +33020,15 @@
               "null",
               "string"
             ]
+          },
+          "memberDistinguishedNames": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -30870,6 +33256,12 @@
               "string"
             ],
             "format": "date-time"
+          },
+          "distinguishedName": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -30960,6 +33352,15 @@
               "null",
               "string"
             ]
+          },
+          "files": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         }
       },
@@ -31281,16 +33682,16 @@
       },
       "AgentPatchUiPolicyResponse": {
         "required": [
-          "blockUpdateUi"
+          "isPatchManaged",
+          "windowsUpdateAccess"
         ],
         "type": "object",
         "properties": {
-          "blockUpdateUi": {
+          "isPatchManaged": {
             "type": "boolean"
           },
-          "isPatchManaged": {
-            "type": "boolean",
-            "default": false
+          "windowsUpdateAccess": {
+            "$ref": "#/components/schemas/WindowsUpdateAccess"
           }
         }
       },
@@ -32380,6 +34781,16 @@
               "$ref": "#/components/schemas/AlertChannel"
             }
           },
+          "woasiAlertTexts": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WoasiAlertTexts"
+              }
+            ]
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -32542,6 +34953,89 @@
           "Count",
           "Time"
         ]
+      },
+      "AppleAdeMembershipStatus": {
+        "enum": [
+          "NotConfigured",
+          "TokenExpired",
+          "IdentityUnverified",
+          "InitialSyncIncomplete",
+          "NeverSynced",
+          "SnapshotStale",
+          "Current"
+        ],
+        "default": "NotConfigured"
+      },
+      "AppleLicenseReleaseState": {
+        "enum": [
+          "Reserved",
+          "Unconfirmed",
+          "Released",
+          "Failed",
+          "Cancelled"
+        ]
+      },
+      "AppleManagedAppDeploymentState": {
+        "enum": [
+          "InstallRequired",
+          "Queued",
+          "Accepted",
+          "InventoryRequired",
+          "Installed",
+          "Failed",
+          "Unknown",
+          "LicenseFailed",
+          "LicenseUnconfirmed"
+        ]
+      },
+      "AppleVppToken": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organisationName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "uploadedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastSyncedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "apps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VppApp"
+            }
+          },
+          "isConfigured": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
       },
       "ApproveUpdateGloballyRequest": {
         "required": [
@@ -32820,6 +35314,12 @@
               "null",
               "string"
             ]
+          },
+          "recoveryPasswordProtectorId": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -32967,7 +35467,8 @@
           "checkCount",
           "softwareDeploymentCount",
           "automationCount",
-          "managesAgentSettings"
+          "managesAgentSettings",
+          "managesMobileSettings"
         ],
         "type": "object",
         "properties": {
@@ -33009,6 +35510,9 @@
             "format": "int32"
           },
           "managesAgentSettings": {
+            "type": "boolean"
+          },
+          "managesMobileSettings": {
             "type": "boolean"
           }
         }
@@ -33103,6 +35607,17 @@
               "string"
             ],
             "format": "int64"
+          }
+        }
+      },
+      "AssetDeletionWarningsResponse": {
+        "required": [
+          "hasMacLockPin"
+        ],
+        "type": "object",
+        "properties": {
+          "hasMacLockPin": {
+            "type": "boolean"
           }
         }
       },
@@ -33822,6 +36337,24 @@
               }
             ]
           },
+          "managementSource": {
+            "$ref": "#/components/schemas/ManagementSource"
+          },
+          "mdmEnrollmentState": {
+            "$ref": "#/components/schemas/MdmEnrollmentState"
+          },
+          "udid": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "imei": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "externalSource": {
             "oneOf": [
               {
@@ -33847,6 +36380,13 @@
               "null",
               "string"
             ]
+          },
+          "mdmLastCheckIn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           }
         }
       },
@@ -34320,6 +36860,39 @@
               "null",
               "string"
             ]
+          },
+          "hyperVVirtualMachineId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "AssetInstalledUpdateSnapshot": {
+        "type": "object",
+        "properties": {
+          "updateId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kbArticleIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "installedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "installedBy": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -34553,6 +37126,7 @@
           "localUsersRemoved",
           "networkAdaptersAdded",
           "networkAdaptersRemoved",
+          "networkAdapterChanges",
           "deviceChanges",
           "hardwareChanges",
           "lywandChanged"
@@ -34645,6 +37219,12 @@
               "type": "string"
             }
           },
+          "networkAdapterChanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldChange"
+            }
+          },
           "deviceChanges": {
             "type": "array",
             "items": {
@@ -34731,6 +37311,24 @@
             }
           },
           "pendingUpdatesRemoved": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "installedUpdatesAdded": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AssetInstalledUpdateSnapshot"
+            }
+          },
+          "installedUpdatesRemoved": {
             "type": [
               "null",
               "array"
@@ -34970,6 +37568,15 @@
             ],
             "items": {
               "$ref": "#/components/schemas/AssetPendingUpdateSnapshot"
+            }
+          },
+          "installedUpdates": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AssetInstalledUpdateSnapshot"
             }
           },
           "users": {
@@ -35309,7 +37916,8 @@
           "RealtimeAction",
           "DirectSession",
           "MacOSPatchManagement",
-          "Configuration"
+          "Configuration",
+          "Mdm"
         ]
       },
       "AssetLywandSnapshot": {
@@ -36907,6 +39515,125 @@
           }
         }
       },
+      "AssignDepDevicesRequest": {
+        "required": [
+          "customerId",
+          "serialNumbers"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "serialNumbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "profileId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "AssistedMdmEnrollmentAgentStatusResponse": {
+        "required": [
+          "canEnroll",
+          "isEnrolled"
+        ],
+        "type": "object",
+        "properties": {
+          "canEnroll": {
+            "type": "boolean"
+          },
+          "isEnrolled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AssistedMdmEnrollmentResponse": {
+        "required": [
+          "assetId",
+          "attemptId",
+          "deviceName",
+          "customerName",
+          "siteName",
+          "serialNumber",
+          "expiresAt",
+          "profileDownloaded",
+          "isEnrolled",
+          "isCancelled",
+          "isExpired"
+        ],
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "attemptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "deviceName": {
+            "type": "string"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "siteName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "serialNumber": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "profileDownloaded": {
+            "type": "boolean"
+          },
+          "isEnrolled": {
+            "type": "boolean"
+          },
+          "isCancelled": {
+            "type": "boolean"
+          },
+          "isExpired": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AssistedMdmEnrollmentStartResponse": {
+        "required": [
+          "attemptId",
+          "authorizationUrl",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "attemptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "authorizationUrl": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "AudioAsset": {
         "type": "object",
         "properties": {
@@ -37071,6 +39798,9 @@
           "requireTotp": {
             "type": "boolean"
           },
+          "skipTotpForSso": {
+            "type": "boolean"
+          },
           "allowedNetworks": {
             "type": "array",
             "items": {
@@ -37192,7 +39922,8 @@
           "SetMaintenanceMode",
           "UpdateTicket",
           "DeployBrowserExtensions",
-          "UninstallSoftware"
+          "UninstallSoftware",
+          "Pause"
         ]
       },
       "AutomationAgentActionKind": {
@@ -37844,6 +40575,16 @@
               }
             ]
           },
+          "pause": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PauseActionConfig"
+              }
+            ]
+          },
           "condition": {
             "oneOf": [
               {
@@ -38045,7 +40786,8 @@
           "SoftwareUninstallTimedOut",
           "SoftwareUninstallStillPresent",
           "SoftwareUninstallNoUninstaller",
-          "ActionCancelled"
+          "ActionCancelled",
+          "ConditionNotMet"
         ]
       },
       "AutomationStepRun": {
@@ -38599,6 +41341,25 @@
               "string"
             ],
             "format": "date-time"
+          }
+        }
+      },
+      "AutotaskMatchedLocations": {
+        "required": [
+          "customerId",
+          "locations"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutotaskCompanyLocation"
+            }
           }
         }
       },
@@ -39488,6 +42249,9 @@
           }
         }
       },
+      "CancelAssistedMdmEnrollmentRequest": {
+        "type": "object"
+      },
       "ChangeMyPasswordRequest": {
         "required": [
           "currentPassword",
@@ -39792,6 +42556,15 @@
           },
           "powerShellVersion": {
             "$ref": "#/components/schemas/PowerShellVersion"
+          },
+          "files": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         }
       },
@@ -41191,6 +43964,25 @@
           }
         }
       },
+      "CodemetaMatchedLocations": {
+        "required": [
+          "customerId",
+          "locations"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodemetaLocation"
+            }
+          }
+        }
+      },
       "CodemetaParty": {
         "required": [
           "_id",
@@ -41332,6 +44124,12 @@
               "null",
               "string"
             ]
+          },
+          "summaryTranslations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
           },
           "sources": {
             "type": "array",
@@ -41699,6 +44497,16 @@
               "$ref": "#/components/schemas/MaintenanceWindow"
             }
           },
+          "mdmSettings": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MdmPlatformPolicySettings"
+              }
+            ]
+          },
           "deploymentSchedule": {
             "type": [
               "null",
@@ -41760,6 +44568,64 @@
           },
           "fileExplorerRequiresRemoteDesktop": {
             "type": "boolean"
+          }
+        }
+      },
+      "ConfigPackageAppRemovalItem": {
+        "required": [
+          "target",
+          "deviceName",
+          "appName",
+          "awaitingFreshInventory"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/ConfigPackageAppRemovalTarget"
+          },
+          "deviceName": {
+            "type": "string"
+          },
+          "appName": {
+            "type": "string"
+          },
+          "awaitingFreshInventory": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ConfigPackageAppRemovalTarget": {
+        "required": [
+          "assetId",
+          "customerId",
+          "enrollmentId",
+          "adamId",
+          "bundleId"
+        ],
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "enrollmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "adamId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "bundleId": {
+            "type": "string"
           }
         }
       },
@@ -41964,6 +44830,16 @@
               "string"
             ],
             "format": "uuid"
+          },
+          "woasiAlertTexts": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WoasiAlertTexts"
+              }
+            ]
           }
         }
       },
@@ -42120,6 +44996,16 @@
             "items": {
               "$ref": "#/components/schemas/MaintenanceWindow"
             }
+          },
+          "mdmSettings": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MdmPlatformPolicySettings"
+              }
+            ]
           },
           "deploymentSchedule": {
             "type": [
@@ -43013,6 +45899,16 @@
             "items": {
               "$ref": "#/components/schemas/AlertChannelInput"
             }
+          },
+          "woasiAlertTexts": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WoasiAlertTexts"
+              }
+            ]
           }
         }
       },
@@ -43139,7 +46035,8 @@
             "items": {
               "$ref": "#/components/schemas/MaintenanceWindow"
             }
-          }
+          },
+          "mdmSettings": { }
         }
       },
       "CreateCustomCheckRepositoryCredentialRequest": {
@@ -43475,6 +46372,24 @@
           }
         }
       },
+      "CreateDepPublicKeyRequest": {
+        "type": "object"
+      },
+      "CreateDepPublicKeyResponse": {
+        "required": [
+          "certificatePem",
+          "fileName"
+        ],
+        "type": "object",
+        "properties": {
+          "certificatePem": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          }
+        }
+      },
       "CreateEmailRecipientRequest": {
         "required": [
           "name",
@@ -43651,6 +46566,13 @@
               "null",
               "string"
             ]
+          },
+          "receiveWindowBytes": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
           }
         }
       },
@@ -43668,6 +46590,13 @@
           },
           "accessContext": {
             "$ref": "#/components/schemas/RemoteFileSystemAccessContext"
+          },
+          "receiveWindowBytes": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
           }
         }
       },
@@ -43768,7 +46697,16 @@
         }
       },
       "CreateLogDownloadSessionRequest": {
-        "type": "object"
+        "type": "object",
+        "properties": {
+          "receiveWindowBytes": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
+          }
+        }
       },
       "CreateManualTimeEntryRequest": {
         "required": [
@@ -43802,6 +46740,88 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "CreateMdmEnrollmentRequest": {
+        "required": [
+          "platform"
+        ],
+        "type": "object",
+        "properties": {
+          "platform": {
+            "$ref": "#/components/schemas/MdmPlatform"
+          },
+          "customerId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "customerSiteId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UpdateValueOfDateTimeOffset"
+              }
+            ]
+          }
+        }
+      },
+      "CreateMdmEnrollmentResponse": {
+        "required": [
+          "id",
+          "token",
+          "platform",
+          "enrollmentUrl",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "token": {
+            "type": "string"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/MdmPlatform"
+          },
+          "enrollmentUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "CreateMdmReplacementEnrollmentRequest": {
+        "required": [
+          "enrollmentId"
+        ],
+        "type": "object",
+        "properties": {
+          "enrollmentId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -43925,10 +46945,14 @@
             ],
             "format": "uuid"
           },
-          "disableWindowsUpdateUi": {
-            "type": [
-              "null",
-              "boolean"
+          "windowsUpdateAccess": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WindowsUpdateAccess"
+              }
             ]
           },
           "approvalMode": {
@@ -43951,6 +46975,12 @@
             }
           },
           "excludeKnownProblems": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "excludePreviewUpdates": {
             "type": [
               "null",
               "boolean"
@@ -44049,6 +47079,20 @@
               "null",
               "boolean"
             ]
+          },
+          "catchUpMissedDevices": {
+            "type": "boolean",
+            "default": false
+          },
+          "actionAfterPatching": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PatchActionAfterPatching"
+              }
+            ]
           }
         }
       },
@@ -44081,6 +47125,37 @@
               "string"
             ],
             "format": "int32"
+          }
+        }
+      },
+      "CreatePushCertificateRequestRequest": {
+        "required": [
+          "appleId",
+          "customerId"
+        ],
+        "type": "object",
+        "properties": {
+          "appleId": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "CreatePushCertificateRequestResponse": {
+        "required": [
+          "signedRequestBase64",
+          "fileName"
+        ],
+        "type": "object",
+        "properties": {
+          "signedRequestBase64": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
           }
         }
       },
@@ -44981,7 +48056,6 @@
           "networkDeviceCount",
           "warningCount",
           "criticalCount",
-          "alarmHistory",
           "sites",
           "topCriticalDevices",
           "newDevices",
@@ -45029,12 +48103,6 @@
               "string"
             ],
             "format": "int32"
-          },
-          "alarmHistory": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AlarmHistoryDay"
-            }
           },
           "sites": {
             "type": "array",
@@ -45121,6 +48189,7 @@
           "workstationCount",
           "networkDeviceCount",
           "deviceKindCounts",
+          "mobileDeviceCount",
           "lywandScore",
           "customFields"
         ],
@@ -45190,6 +48259,14 @@
               ],
               "format": "int32"
             }
+          },
+          "mobileDeviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           },
           "lywandScore": {
             "oneOf": [
@@ -46446,6 +49523,20 @@
           "Unknown"
         ]
       },
+      "DeleteConfigPackageWithAppRemovalRequest": {
+        "required": [
+          "uninstallManagedApps"
+        ],
+        "type": "object",
+        "properties": {
+          "uninstallManagedApps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigPackageAppRemovalTarget"
+            }
+          }
+        }
+      },
       "DeleteRegistryKeyRequest": {
         "required": [
           "path"
@@ -46484,6 +49575,243 @@
           "Check"
         ]
       },
+      "DepConnectionResponse": {
+        "required": [
+          "isConfigured",
+          "organisationId",
+          "serverUuid",
+          "organisationName",
+          "serverName",
+          "accessTokenExpiry",
+          "verifiedAt",
+          "lastSyncAttemptAt",
+          "lastSuccessfulDeviceSyncAt",
+          "lastSyncError",
+          "lastProfileError"
+        ],
+        "type": "object",
+        "properties": {
+          "isConfigured": {
+            "type": "boolean"
+          },
+          "organisationId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "serverUuid": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "organisationName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "serverName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "accessTokenExpiry": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "verifiedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastSyncAttemptAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastSuccessfulDeviceSyncAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastSyncError": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lastProfileError": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "connectionId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "connectionVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "membershipStatus": {
+            "$ref": "#/components/schemas/AppleAdeMembershipStatus"
+          }
+        }
+      },
+      "DepCustomerSyncResult": {
+        "required": [
+          "customerId",
+          "lastAttemptAt",
+          "lastSuccessfulDeviceSyncAt",
+          "deviceSyncError",
+          "profileError",
+          "deviceListComplete"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lastAttemptAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastSuccessfulDeviceSyncAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "deviceSyncError": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "profileError": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "deviceListComplete": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DepDeviceResponse": {
+        "required": [
+          "serialNumber",
+          "model",
+          "description",
+          "profileId",
+          "isAssigned"
+        ],
+        "type": "object",
+        "properties": {
+          "serialNumber": {
+            "type": "string"
+          },
+          "model": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "profileId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "isAssigned": {
+            "type": "boolean"
+          },
+          "assignmentStatus": {
+            "type": "string",
+            "default": "Pending"
+          },
+          "assignmentError": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "desiredProfileId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "assignedProfileUuid": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "DepIdentityRecovery": {
+        "required": [
+          "connectionId",
+          "connectionVersion",
+          "organisationId",
+          "serverUuid",
+          "evidenceReference"
+        ],
+        "type": "object",
+        "properties": {
+          "connectionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "connectionVersion": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organisationId": {
+            "type": "string"
+          },
+          "serverUuid": {
+            "type": "string"
+          },
+          "evidenceReference": {
+            "type": "string"
+          }
+        }
+      },
       "DeployBrowserExtensionsConfig": {
         "type": "object",
         "properties": {
@@ -46491,6 +49819,87 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/BrowserExtensionDeployment"
+            }
+          }
+        }
+      },
+      "DepProfileResponse": {
+        "required": [
+          "id",
+          "customerId",
+          "name",
+          "isDefault",
+          "customerSiteId",
+          "supportEmail",
+          "supportPhone",
+          "skipSetupItems",
+          "isRegistered",
+          "deviceCount"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "customerSiteId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "supportEmail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "supportPhone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "skipSetupItems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isRegistered": {
+            "type": "boolean"
+          },
+          "deviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "DepSyncResponse": {
+        "required": [
+          "customers"
+        ],
+        "type": "object",
+        "properties": {
+          "customers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DepCustomerSyncResult"
             }
           }
         }
@@ -46517,7 +49926,9 @@
           "LocalUserManagement",
           "ManageMaintenance",
           "HyperVManagement",
-          "ProxmoxManagement"
+          "ProxmoxManagement",
+          "MdmCommand",
+          "MdmWipe"
         ]
       },
       "DeviceClass": {
@@ -46868,7 +50279,17 @@
           "IpCamera",
           "Phone",
           "Tablet",
-          "MacOSServer"
+          "MacOSServer",
+          "IPhone",
+          "IPad",
+          "Other",
+          "ServerManagement",
+          "PhoneSystem",
+          "VoipPhone",
+          "VideoRecorder",
+          "Pdu",
+          "EnvironmentSensor",
+          "ThinClient"
         ]
       },
       "DirectSessionKind": {
@@ -46923,7 +50344,9 @@
           "DesktopQosFeedback",
           "DesktopOpenMonitor",
           "DesktopCloseMonitor",
-          "DesktopMonitorClosed"
+          "DesktopMonitorClosed",
+          "FileTransferAck",
+          "DesktopElevatedShellAvailable"
         ]
       },
       "DiscoveredDeviceReport": {
@@ -47522,6 +50945,25 @@
           }
         }
       },
+      "DocBeeMatchedLocations": {
+        "required": [
+          "customerId",
+          "locations"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocBeeCustomerLocation"
+            }
+          }
+        }
+      },
       "DocBeeObjectCategory": {
         "required": [
           "id",
@@ -47623,6 +51065,9 @@
             ]
           }
         }
+      },
+      "DownloadAssistedMdmEnrollmentRequest": {
+        "type": "object"
       },
       "EmailDeliveryOutcome": {
         "enum": [
@@ -48220,7 +51665,8 @@
           "QuickSupport",
           "NetworkDiscovery",
           "WindowsMaintenanceDesktop",
-          "TanssTimeSync"
+          "TanssTimeSync",
+          "MobileDeviceManagement"
         ]
       },
       "FeatureFlagSettings": {
@@ -48630,6 +52076,13 @@
               "null",
               "string"
             ]
+          },
+          "defaultAlertConfigId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
         }
       },
@@ -49293,6 +52746,7 @@
           "general",
           "authentication",
           "featureFlags",
+          "selfServiceFeatures",
           "enrollment",
           "branding",
           "tv",
@@ -49316,6 +52770,12 @@
           },
           "featureFlags": {
             "$ref": "#/components/schemas/FeatureFlagSettings"
+          },
+          "selfServiceFeatures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeatureFlag"
+            }
           },
           "enrollment": {
             "$ref": "#/components/schemas/EnrollmentSettings"
@@ -49455,6 +52915,74 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "GetMdmPolicyFieldsResponse": {
+        "required": [
+          "fields"
+        ],
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MdmPolicyFieldInfo"
+            }
+          }
+        }
+      },
+      "GetMdmStatusResponse": {
+        "required": [
+          "vendorCertificateAvailable",
+          "vendorCertificateNotAfter",
+          "serverBaseUrl",
+          "profileSigningConfigured",
+          "apple",
+          "dep",
+          "vpp",
+          "enrolledDeviceCount"
+        ],
+        "type": "object",
+        "properties": {
+          "vendorCertificateAvailable": {
+            "type": "boolean"
+          },
+          "vendorCertificateNotAfter": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "serverBaseUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "profileSigningConfigured": {
+            "type": "boolean"
+          },
+          "apple": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MdmApplePushCertificateStatus"
+            }
+          },
+          "dep": {
+            "$ref": "#/components/schemas/MdmDepStatus"
+          },
+          "vpp": {
+            "$ref": "#/components/schemas/MdmVppStatus"
+          },
+          "enrolledDeviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -49808,6 +53336,20 @@
               "null",
               "boolean"
             ]
+          },
+          "accessContext": {
+            "$ref": "#/components/schemas/RemoteFileSystemAccessContext"
+          }
+        }
+      },
+      "GetRemoteFilePropertiesRequest": {
+        "required": [
+          "path"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
           },
           "accessContext": {
             "$ref": "#/components/schemas/RemoteFileSystemAccessContext"
@@ -50731,6 +54273,25 @@
           }
         }
       },
+      "HaloPsaMatchedLocations": {
+        "required": [
+          "customerId",
+          "locations"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaloPsaSite"
+            }
+          }
+        }
+      },
       "HaloPsaPriority": {
         "required": [
           "priorityid",
@@ -50833,6 +54394,38 @@
           },
           "name": {
             "type": "string"
+          }
+        }
+      },
+      "HashRemoteFileRequest": {
+        "required": [
+          "path",
+          "algorithm"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "algorithm": {
+            "$ref": "#/components/schemas/RemoteFileHashAlgorithm"
+          },
+          "accessContext": {
+            "$ref": "#/components/schemas/RemoteFileSystemAccessContext"
+          }
+        }
+      },
+      "HashRemoteFileResult": {
+        "required": [
+          "hash"
+        ],
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -51989,6 +55582,10 @@
             "type": "boolean"
           }
         }
+      },
+      "IFormFile": {
+        "type": "string",
+        "format": "binary"
       },
       "ImportAutotaskCustomersRequest": {
         "required": [
@@ -53359,6 +56956,25 @@
           }
         }
       },
+      "InserveMatchedLocations": {
+        "required": [
+          "customerId",
+          "locations"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InserveLocation"
+            }
+          }
+        }
+      },
       "InservePriority": {
         "required": [
           "id",
@@ -54014,6 +57630,25 @@
           }
         }
       },
+      "ItGlueMatchedLocations": {
+        "required": [
+          "customerId",
+          "locations"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItGlueLocation"
+            }
+          }
+        }
+      },
       "ItGlueOrganization": {
         "required": [
           "id",
@@ -54564,7 +58199,8 @@
       "LicenseDistributor": {
         "required": [
           "name",
-          "email"
+          "email",
+          "bookingUrl"
         ],
         "type": "object",
         "properties": {
@@ -54575,6 +58211,12 @@
             ]
           },
           "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bookingUrl": {
             "type": [
               "null",
               "string"
@@ -55675,6 +59317,14 @@
           "Recurring"
         ]
       },
+      "ManagementSource": {
+        "enum": [
+          "OctoAgent",
+          "Mdm",
+          "Both"
+        ],
+        "default": "OctoAgent"
+      },
       "ManagePackageRequest": {
         "required": [
           "packageManager",
@@ -55947,6 +59597,876 @@
             "format": "date-time"
           },
           "lastUsedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "MdmApplePushCertificateStatus": {
+        "required": [
+          "customerId",
+          "customerName",
+          "isConfigured",
+          "topic",
+          "subject",
+          "appleId",
+          "notAfter",
+          "uploadedAt",
+          "hasPendingRequest",
+          "daysUntilExpiry",
+          "isRenewal"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "isConfigured": {
+            "type": "boolean"
+          },
+          "topic": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "subject": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "appleId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "notAfter": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "uploadedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "hasPendingRequest": {
+            "type": "boolean"
+          },
+          "daysUntilExpiry": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "isRenewal": {
+            "type": "boolean"
+          },
+          "pendingAppleId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "MdmCommandCancellationResponse": {
+        "required": [
+          "cancelled"
+        ],
+        "type": "object",
+        "properties": {
+          "cancelled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MdmCommandHistoryItem": {
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "requestedAt",
+          "completedAt",
+          "resultSummary",
+          "requestedByUserId",
+          "requestedByName",
+          "deliveredAt",
+          "isCurrentEnrollment",
+          "canCancel",
+          "resultVerifiedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/MdmCommandKind"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MdmCommandStatus"
+          },
+          "requestedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "resultSummary": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "requestedByUserId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "requestedByName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "deliveredAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "isCurrentEnrollment": {
+            "type": "boolean"
+          },
+          "canCancel": {
+            "type": "boolean"
+          },
+          "resultVerifiedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "MdmCommandHistoryResponse": {
+        "required": [
+          "items",
+          "total",
+          "pendingCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MdmCommandHistoryItem"
+            }
+          },
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pendingCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "MdmCommandKind": {
+        "enum": [
+          "Lock",
+          "ClearPasscode",
+          "Restart",
+          "Shutdown",
+          "Wipe",
+          "RemoveManagement",
+          "InstallApp",
+          "RemoveApp",
+          "UpdateInventory",
+          "EnableLostMode",
+          "DisableLostMode",
+          "InstallProfile",
+          "RemoveProfile",
+          "RotateFileVaultKey",
+          "SecurityInfo",
+          "ScheduleOsUpdate",
+          "AvailableOsUpdates",
+          "EnableRemoteDesktop",
+          "DisableRemoteDesktop",
+          "AppInventory",
+          "ApplyAppConfig",
+          "ManagedAppInventory"
+        ]
+      },
+      "MdmCommandResponse": {
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "requestedAt",
+          "completedAt",
+          "resultSummary"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/MdmCommandKind"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MdmCommandStatus"
+          },
+          "requestedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "resultSummary": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lockPin": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "MdmCommandStatus": {
+        "enum": [
+          "Pending",
+          "Sent",
+          "Acknowledged",
+          "Failed",
+          "NotNow",
+          "Cancelled"
+        ]
+      },
+      "MdmDepCustomerStatus": {
+        "required": [
+          "customerId",
+          "customerName",
+          "serverName",
+          "organisationName",
+          "accessTokenExpiry",
+          "knownDeviceCount",
+          "assignedDeviceCount",
+          "lastSyncedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "serverName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "organisationName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "accessTokenExpiry": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "knownDeviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "assignedDeviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "lastSyncedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "MdmDepStatus": {
+        "required": [
+          "hasPublicKey",
+          "customers"
+        ],
+        "type": "object",
+        "properties": {
+          "hasPublicKey": {
+            "type": "boolean"
+          },
+          "customers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MdmDepCustomerStatus"
+            }
+          }
+        }
+      },
+      "MdmDeviceResponse": {
+        "required": [
+          "assetId",
+          "enrollmentId",
+          "platform",
+          "state",
+          "isSupervised",
+          "udid",
+          "serialNumber",
+          "imei",
+          "productName",
+          "osVersion",
+          "enrolledAt",
+          "lastCheckInAt",
+          "recentCommands"
+        ],
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "enrollmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/MdmPlatform"
+          },
+          "state": {
+            "$ref": "#/components/schemas/MdmEnrollmentState"
+          },
+          "isSupervised": {
+            "type": "boolean"
+          },
+          "udid": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "serialNumber": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "imei": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "productName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "osVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "enrolledAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastCheckInAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "recentCommands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MdmCommandResponse"
+            }
+          },
+          "lockPin": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "deviceKind": {
+            "$ref": "#/components/schemas/DeviceKind"
+          },
+          "supervisedOnlyCommands": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MdmCommandKind"
+            }
+          },
+          "securityInfo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MdmSecurityInfo"
+              }
+            ]
+          },
+          "latestLockCommand": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MdmCommandResponse"
+              }
+            ]
+          },
+          "supportsManualReplacement": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "MdmEnrollmentState": {
+        "enum": [
+          "None",
+          "Pending",
+          "Enrolled",
+          "Retired"
+        ],
+        "default": "None"
+      },
+      "MdmManagedAppActionRequest": {
+        "required": [
+          "enrollmentId",
+          "bundleId",
+          "adamId"
+        ],
+        "type": "object",
+        "properties": {
+          "enrollmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bundleId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "adamId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "MdmManagedAppActionResponse": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "MdmManagedAppDeploymentResponse": {
+        "required": [
+          "adamId",
+          "name",
+          "bundleId",
+          "state",
+          "version",
+          "isRequired"
+        ],
+        "type": "object",
+        "properties": {
+          "adamId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bundleId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "state": {
+            "$ref": "#/components/schemas/AppleManagedAppDeploymentState"
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "canUninstall": {
+            "type": "boolean",
+            "default": false
+          },
+          "canReclaimLicense": {
+            "type": "boolean",
+            "default": false
+          },
+          "uninstallStatus": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MdmCommandStatus"
+              }
+            ]
+          },
+          "licenseReleaseStatus": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AppleLicenseReleaseState"
+              }
+            ]
+          }
+        }
+      },
+      "MdmManagedAppsResponse": {
+        "required": [
+          "items",
+          "inventoryUpdatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MdmManagedAppDeploymentResponse"
+            }
+          },
+          "inventoryUpdatedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "enrollmentId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "canManageApps": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "MdmPlatform": {
+        "enum": [
+          "Apple"
+        ]
+      },
+      "MdmPlatformPolicySettings": { },
+      "MdmPolicyFieldInfo": {
+        "required": [
+          "field",
+          "platform",
+          "requirement"
+        ],
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/MdmPolicyPlatform"
+          },
+          "requirement": {
+            "$ref": "#/components/schemas/MdmPolicyRequirement"
+          }
+        }
+      },
+      "MdmPolicyPlatform": {
+        "enum": [
+          "All",
+          "AppleIos",
+          "AppleMacOs",
+          "Apple"
+        ]
+      },
+      "MdmPolicyRequirement": {
+        "enum": [
+          "None",
+          "Supervised",
+          "BecomingSupervised"
+        ]
+      },
+      "MdmSecurityInfo": {
+        "type": "object",
+        "properties": {
+          "passcodePresent": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "passcodeCompliant": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "fileVaultEnabled": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "fileVaultHasPersonalRecoveryKey": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "fileVaultHasInstitutionalRecoveryKey": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "systemIntegrityProtectionEnabled": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "firewallEnabled": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "firewallBlockAllIncoming": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "firewallStealthMode": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "remoteDesktopEnabled": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "recoveryLockEnabled": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "enrolledViaDep": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "userApprovedEnrollment": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "updatedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "MdmVppCustomerStatus": {
+        "required": [
+          "customerId",
+          "customerName",
+          "organisationName",
+          "expiresAt",
+          "appCount",
+          "lastSyncedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "organisationName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "appCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "lastSyncedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "MdmVppStatus": {
+        "required": [
+          "customers"
+        ],
+        "type": "object",
+        "properties": {
+          "customers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MdmVppCustomerStatus"
+            }
+          }
+        }
+      },
+      "MdmWipePinResponse": {
+        "required": [
+          "commandId",
+          "pin",
+          "status",
+          "deliveredAt"
+        ],
+        "type": "object",
+        "properties": {
+          "commandId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pin": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MdmCommandStatus"
+          },
+          "deliveredAt": {
             "type": [
               "null",
               "string"
@@ -56427,6 +60947,12 @@
               "null",
               "string"
             ]
+          },
+          "textTranslations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
           },
           "date": {
             "type": [
@@ -56987,6 +61513,25 @@
           }
         }
       },
+      "OdooMatchedLocations": {
+        "required": [
+          "customerId",
+          "locations"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OdooPartner"
+            }
+          }
+        }
+      },
       "OdooPartner": {
         "required": [
           "id",
@@ -57235,6 +61780,84 @@
           "Pending",
           "Skipped"
         ]
+      },
+      "OutdatedAgentResponse": {
+        "required": [
+          "assetId",
+          "deviceName",
+          "customerName",
+          "agentVersion",
+          "lastSeenAt",
+          "lastInventoryAt",
+          "lastDeviceCheckResultAt",
+          "deviceCheckCount"
+        ],
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "deviceName": {
+            "type": "string"
+          },
+          "customerName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "agentVersion": {
+            "type": "string"
+          },
+          "lastSeenAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastInventoryAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastDeviceCheckResultAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "deviceCheckCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "OutdatedAgentsResponse": {
+        "required": [
+          "targetVersion",
+          "devices"
+        ],
+        "type": "object",
+        "properties": {
+          "targetVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutdatedAgentResponse"
+            }
+          }
+        }
       },
       "OutputFieldDefinition": {
         "type": "object",
@@ -57559,6 +62182,13 @@
             "format": "int32"
           }
         }
+      },
+      "PatchActionAfterPatching": {
+        "enum": [
+          "None",
+          "Shutdown",
+          "Restart"
+        ]
       },
       "PatchApprovalAction": {
         "enum": [
@@ -58004,6 +62634,145 @@
           "Updates"
         ]
       },
+      "PatchCycleFailedDevice": {
+        "required": [
+          "assetId",
+          "deviceName",
+          "customerName",
+          "customerSiteName",
+          "errorMessage"
+        ],
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "deviceName": {
+            "type": "string"
+          },
+          "customerName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "customerSiteName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errorMessage": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "PatchCycleFailedUpdate": {
+        "required": [
+          "updateId",
+          "title",
+          "kbArticleIds",
+          "deviceCount",
+          "reasons"
+        ],
+        "type": "object",
+        "properties": {
+          "updateId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kbArticleIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchCycleFailureReason"
+            }
+          }
+        }
+      },
+      "PatchCycleFailureReason": {
+        "required": [
+          "errorCode",
+          "errorMessage",
+          "deviceCount",
+          "key"
+        ],
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errorMessage": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "deviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchCycleFailuresResponse": {
+        "required": [
+          "deviceCount",
+          "updates",
+          "stoppedDevices"
+        ],
+        "type": "object",
+        "properties": {
+          "deviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "updates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchCycleFailedUpdate"
+            }
+          },
+          "stoppedDevices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchCycleStoppedDevices"
+            }
+          }
+        }
+      },
       "PatchCycleListItem": {
         "type": "object",
         "properties": {
@@ -58063,6 +62832,14 @@
             "format": "int32"
           },
           "deviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "failedDeviceCount": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
               "integer",
@@ -58190,6 +62967,13 @@
             "type": "string",
             "format": "date-time"
           },
+          "catchUpUntilUtc": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
           "status": {
             "$ref": "#/components/schemas/PatchCycleStatus"
           },
@@ -58233,49 +63017,6 @@
           "id": {
             "type": "string",
             "format": "uuid"
-          }
-        }
-      },
-      "PatchCycleResultCoverage": {
-        "required": [
-          "reporting",
-          "missed",
-          "completed",
-          "unfinished"
-        ],
-        "type": "object",
-        "properties": {
-          "reporting": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "missed": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "completed": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "unfinished": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
           }
         }
       },
@@ -58422,6 +63163,10 @@
                 "$ref": "#/components/schemas/PatchMaintenanceHold"
               }
             ]
+          },
+          "isCatchUp": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -58440,7 +63185,6 @@
           "incomplete",
           "inProgress",
           "pending",
-          "coverage",
           "updates"
         ],
         "type": "object",
@@ -58493,9 +63237,6 @@
             ],
             "format": "int32"
           },
-          "coverage": {
-            "$ref": "#/components/schemas/PatchCycleResultCoverage"
-          },
           "updates": {
             "type": "array",
             "items": {
@@ -58523,6 +63264,44 @@
           "Cancelled",
           "Missed"
         ]
+      },
+      "PatchCycleStoppedDevices": {
+        "required": [
+          "stopReason",
+          "errorMessage",
+          "deviceCount",
+          "key"
+        ],
+        "type": "object",
+        "properties": {
+          "stopReason": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PatchDeviceStopReason"
+              }
+            ]
+          },
+          "errorMessage": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "deviceCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
       },
       "PatchCycleUpdateSummary": {
         "required": [
@@ -58901,6 +63680,9 @@
           "excludeKnownProblems": {
             "type": "boolean"
           },
+          "excludePreviewUpdates": {
+            "type": "boolean"
+          },
           "knownProblemHoldLimit": {
             "oneOf": [
               {
@@ -58914,8 +63696,8 @@
           "timeZoneId": {
             "type": "string"
           },
-          "disableWindowsUpdateUi": {
-            "type": "boolean"
+          "windowsUpdateAccess": {
+            "$ref": "#/components/schemas/WindowsUpdateAccess"
           },
           "automaticMaintenanceMode": {
             "type": "boolean"
@@ -59002,8 +63784,8 @@
           "excludeKnownProblems": {
             "type": "boolean"
           },
-          "disableWindowsUpdateUi": {
-            "type": "boolean"
+          "windowsUpdateAccess": {
+            "$ref": "#/components/schemas/WindowsUpdateAccess"
           },
           "automaticMaintenanceMode": {
             "type": "boolean"
@@ -59042,6 +63824,12 @@
             ],
             "format": "date-time",
             "x-ts-date": true
+          },
+          "requestedByUser": {
+            "type": [
+              "null",
+              "boolean"
+            ]
           }
         }
       },
@@ -59164,6 +63952,12 @@
           },
           "keepFinalRestartPrompt": {
             "type": "boolean"
+          },
+          "catchUpMissedDevices": {
+            "type": "boolean"
+          },
+          "actionAfterPatching": {
+            "$ref": "#/components/schemas/PatchActionAfterPatching"
           }
         }
       },
@@ -59396,7 +64190,8 @@
           "MicrosoftIssue",
           "CommunityReport",
           "CrossTenant",
-          "PolicyExclusion"
+          "PolicyExclusion",
+          "PreviewUpdate"
         ]
       },
       "PatchSafetySnapshot": {
@@ -59622,8 +64417,22 @@
         "enum": [
           "GlobalBlock",
           "KnownProblem",
-          "PolicyExclusion"
+          "PolicyExclusion",
+          "PreviewUpdate"
         ]
+      },
+      "PauseActionConfig": {
+        "type": "object",
+        "properties": {
+          "durationMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
       },
       "PendingTimeEntryNoteResponse": {
         "required": [
@@ -59812,6 +64621,66 @@
               "type": "string",
               "format": "uuid"
             }
+          }
+        }
+      },
+      "PreviewConfigPackageAppRemovalRequest": {
+        "type": "object",
+        "properties": {
+          "update": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UpdateConfigPackageRequest"
+              }
+            ]
+          },
+          "skip": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 0
+          },
+          "take": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 100
+          }
+        }
+      },
+      "PreviewConfigPackageAppRemovalResponse": {
+        "required": [
+          "items",
+          "nextSkip",
+          "hasMore"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigPackageAppRemovalItem"
+            }
+          },
+          "nextSkip": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
           }
         }
       },
@@ -61004,7 +65873,11 @@
           "SoftwareUninstallNoUninstaller",
           "LocalUserDeleted",
           "LocalUserLoggedOff",
-          "LocalUserNotSignedIn"
+          "LocalUserNotSignedIn",
+          "FileTransferCopied",
+          "FileTransferCopyFailed",
+          "FileTransferMoved",
+          "FileTransferMoveFailed"
         ]
       },
       "RealtimeActionResult": {
@@ -61983,7 +66856,8 @@
         "enum": [
           "Windows",
           "MacOs",
-          "Unsupported"
+          "Unsupported",
+          "Ios"
         ]
       },
       "RemoteDesktopQosFeedback": {
@@ -62079,7 +66953,9 @@
           "AltF4",
           "PrintScreen",
           "LockWorkstation",
-          "RevealDownloadsFile"
+          "RevealDownloadsFile",
+          "OpenElevatedShell",
+          "CtrlAltEnd"
         ]
       },
       "RemoteDesktopSpecialActionRequest": {
@@ -62328,6 +67204,168 @@
           "skippedCount": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "RemoteFileAccessRule": {
+        "required": [
+          "identity",
+          "rights",
+          "allow",
+          "inherited"
+        ],
+        "type": "object",
+        "properties": {
+          "identity": {
+            "type": "string"
+          },
+          "rights": {
+            "type": "string"
+          },
+          "allow": {
+            "type": "boolean"
+          },
+          "inherited": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RemoteFileAttribute": {
+        "enum": [
+          "ReadOnly",
+          "Hidden",
+          "System",
+          "Archive",
+          "Temporary",
+          "Compressed",
+          "Encrypted",
+          "Offline",
+          "NotContentIndexed",
+          "SparseFile",
+          "ReparsePoint"
+        ]
+      },
+      "RemoteFileHashAlgorithm": {
+        "enum": [
+          "Md5",
+          "Sha1",
+          "Sha256",
+          "Sha512"
+        ]
+      },
+      "RemoteFileProperties": {
+        "required": [
+          "path",
+          "name",
+          "kind",
+          "sizeBytes",
+          "fileCount",
+          "directoryCount",
+          "sizeIncomplete",
+          "createdUtc",
+          "lastModifiedUtc",
+          "lastAccessedUtc",
+          "attributes",
+          "linkTarget",
+          "owner",
+          "group",
+          "unixPermissions",
+          "accessRules"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RemoteFileSystemEntryKind"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fileCount": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "directoryCount": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "sizeIncomplete": {
+            "type": "boolean"
+          },
+          "createdUtc": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time",
+            "x-ts-date": true
+          },
+          "lastModifiedUtc": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time",
+            "x-ts-date": true
+          },
+          "lastAccessedUtc": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time",
+            "x-ts-date": true
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RemoteFileAttribute"
+            }
+          },
+          "linkTarget": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "owner": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "group": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "unixPermissions": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "accessRules": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/RemoteFileAccessRule"
+            }
           }
         }
       },
@@ -63680,7 +68718,9 @@
           "CustomerCustomField",
           "ServerFeature",
           "CustomerName",
-          "HasCustomerSite"
+          "HasCustomerSite",
+          "IsSupervised",
+          "FileVaultEnabled"
         ]
       },
       "RuleItem": {
@@ -64096,6 +69136,61 @@
           }
         }
       },
+      "SaveDepProfileRequest": {
+        "required": [
+          "customerId",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "supportEmail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "supportPhone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "customerSiteId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "skipSetupItems": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "isDefault": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
       "SavedLayoutState": {
         "type": "object",
         "properties": {
@@ -64466,6 +69561,23 @@
             "$ref": "#/components/schemas/LocalizedString"
           },
           "value": { }
+        }
+      },
+      "SendMdmCommandRequest": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/MdmCommandKind"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
         }
       },
       "SendTestEmailResponse": {
@@ -65467,6 +70579,9 @@
               "integer"
             ],
             "format": "int32"
+          },
+          "accessContext": {
+            "$ref": "#/components/schemas/RemoteFileSystemAccessContext"
           }
         }
       },
@@ -65506,6 +70621,13 @@
               "null",
               "string"
             ]
+          },
+          "receiveWindowBytes": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
           }
         }
       },
@@ -66771,6 +71893,9 @@
           }
         }
       },
+      "StartAssistedMdmEnrollmentRequest": {
+        "type": "object"
+      },
       "StartComputerSessionRequest": {
         "required": [
           "sessionKey",
@@ -66890,6 +72015,12 @@
             ]
           },
           "lockOnlyConsoleSessionOnTerminalServers": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "allowElevatedShell": {
             "type": [
               "null",
               "boolean"
@@ -67125,6 +72256,30 @@
           "truncated": {
             "type": "boolean",
             "default": false
+          }
+        }
+      },
+      "SyncDepDevicesRequest": {
+        "required": [
+          "customerId"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "SyncVppAppsRequest": {
+        "required": [
+          "customerId"
+        ],
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -68055,27 +73210,6 @@
           },
           "platform": {
             "$ref": "#/components/schemas/RemoteDesktopPlatform"
-          }
-        }
-      },
-      "TestDeployCustomPackageHttpRequest": {
-        "required": [
-          "assetId"
-        ],
-        "type": "object",
-        "properties": {
-          "assetId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "parameterValues": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "additionalProperties": {
-              "type": "string"
-            }
           }
         }
       },
@@ -70362,6 +75496,16 @@
                 "$ref": "#/components/schemas/UpdateValueOfListOfAlertChannelInput"
               }
             ]
+          },
+          "newWoasiAlertTexts": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UpdateValueOfWoasiAlertTexts"
+              }
+            ]
           }
         }
       },
@@ -70623,6 +75767,16 @@
               },
               {
                 "$ref": "#/components/schemas/UpdateValueOfListOfstring"
+              }
+            ]
+          },
+          "skipTotpForSso": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UpdateValueOfboolean"
               }
             ]
           }
@@ -71187,6 +76341,7 @@
           "kbArticleIds",
           "categories",
           "releasedAt",
+          "isPreview",
           "safety",
           "advisory",
           "pendingDeviceCount",
@@ -71227,6 +76382,9 @@
               "string"
             ],
             "format": "date-time"
+          },
+          "isPreview": {
+            "type": "boolean"
           },
           "safety": {
             "$ref": "#/components/schemas/PatchSafetyEvaluation"
@@ -71411,6 +76569,16 @@
                 "$ref": "#/components/schemas/UpdateValueOfGuid"
               }
             ]
+          },
+          "woasiAlertTexts": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UpdateValueOfWoasiAlertTexts"
+              }
+            ]
           }
         }
       },
@@ -71513,6 +76681,25 @@
                 "$ref": "#/components/schemas/UpdateValueOfListOfMaintenanceWindow"
               }
             ]
+          },
+          "mdmSettings": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UpdateValueOfMdmPlatformPolicySettings"
+              }
+            ]
+          },
+          "uninstallManagedApps": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ConfigPackageAppRemovalTarget"
+            }
           }
         }
       },
@@ -72619,6 +77806,16 @@
                 "$ref": "#/components/schemas/UpdateValueOfstring"
               }
             ]
+          },
+          "defaultAlertConfigId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UpdateValueOfGuid"
+              }
+            ]
           }
         }
       },
@@ -73636,13 +78833,13 @@
               }
             ]
           },
-          "newDisableWindowsUpdateUi": {
+          "newWindowsUpdateAccess": {
             "oneOf": [
               {
                 "type": "null"
               },
               {
-                "$ref": "#/components/schemas/UpdateValueOfboolean"
+                "$ref": "#/components/schemas/UpdateValueOfWindowsUpdateAccess"
               }
             ]
           },
@@ -73667,6 +78864,16 @@
             ]
           },
           "newExcludeKnownProblems": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UpdateValueOfboolean"
+              }
+            ]
+          },
+          "newExcludePreviewUpdates": {
             "oneOf": [
               {
                 "type": "null"
@@ -75017,6 +80224,21 @@
           }
         }
       },
+      "UpdateValueOfDateTimeOffset": {
+        "type": "object",
+        "properties": {
+          "hasValue": {
+            "type": "boolean"
+          },
+          "value": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "UpdateValueOfDeviceKind": {
         "type": "object",
         "properties": {
@@ -75514,6 +80736,24 @@
           }
         }
       },
+      "UpdateValueOfMdmPlatformPolicySettings": {
+        "type": "object",
+        "properties": {
+          "hasValue": {
+            "type": "boolean"
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MdmPlatformPolicySettings"
+              }
+            ]
+          }
+        }
+      },
       "UpdateValueOfMobileNotificationType": {
         "type": "object",
         "properties": {
@@ -75840,6 +81080,35 @@
           }
         }
       },
+      "UpdateValueOfWindowsUpdateAccess": {
+        "type": "object",
+        "properties": {
+          "hasValue": {
+            "type": "boolean"
+          },
+          "value": {
+            "$ref": "#/components/schemas/WindowsUpdateAccess"
+          }
+        }
+      },
+      "UpdateValueOfWoasiAlertTexts": {
+        "type": "object",
+        "properties": {
+          "hasValue": {
+            "type": "boolean"
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WoasiAlertTexts"
+              }
+            ]
+          }
+        }
+      },
       "UpdateWebhookRequest": {
         "type": "object",
         "properties": {
@@ -76007,6 +81276,32 @@
           }
         }
       },
+      "UploadDepTokenRequest": {
+        "required": [
+          "serverTokenBase64",
+          "customerId"
+        ],
+        "type": "object",
+        "properties": {
+          "serverTokenBase64": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "identityRecovery": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/DepIdentityRecovery"
+              }
+            ]
+          }
+        }
+      },
       "UploadPartUrl": {
         "required": [
           "partNumber",
@@ -76033,6 +81328,26 @@
               "string"
             ],
             "format": "int64"
+          }
+        }
+      },
+      "UploadPushCertificateRequest": {
+        "required": [
+          "certificatePem",
+          "customerId"
+        ],
+        "type": "object",
+        "properties": {
+          "certificatePem": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "confirmTopicChange": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -76065,6 +81380,22 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "UploadVppTokenRequest": {
+        "required": [
+          "sToken",
+          "customerId"
+        ],
+        "type": "object",
+        "properties": {
+          "sToken": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -77572,6 +82903,126 @@
           }
         }
       },
+      "VppApp": {
+        "type": "object",
+        "properties": {
+          "adamId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bundleId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "availableCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "supportsIos": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "supportsMacOs": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          }
+        }
+      },
+      "VppAppResponse": {
+        "required": [
+          "adamId",
+          "name",
+          "bundleId",
+          "availableCount",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "adamId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bundleId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "availableCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "supportsIos": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "supportsMacOs": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "hasUnlimitedLicenses": {
+            "type": "boolean"
+          }
+        }
+      },
       "VulnerabilityAffectedDevice": {
         "required": [
           "deviceId",
@@ -78235,6 +83686,47 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "WindowsUpdateAccess": {
+        "enum": [
+          "UsersMayInstall",
+          "ReadOnly",
+          "Hidden"
+        ]
+      },
+      "WipeMdmDeviceRequest": {
+        "required": [
+          "confirm"
+        ],
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "type": "boolean"
+          },
+          "deviceName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "WoasiAlertTexts": {
+        "type": "object",
+        "properties": {
+          "warning": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "critical": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

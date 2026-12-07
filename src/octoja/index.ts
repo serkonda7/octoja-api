@@ -45,6 +45,7 @@ import {
 } from './resources/integrations/index'
 import { createInventoryResource, type InventoryResource } from './resources/inventory'
 import { createMcpClientsResource, type McpClientsResource } from './resources/mcpClients'
+import { createMdmResource, type MdmResource } from './resources/mdm'
 import {
 	createMobileNotificationGroupsResource,
 	type MobileNotificationGroupsResource,
@@ -121,6 +122,7 @@ export class OctojaClient {
 	readonly integrations: IntegrationsResource
 	readonly inventory: InventoryResource
 	readonly mcpClients: McpClientsResource
+	readonly mdm: MdmResource
 	readonly mobileNotificationGroups: MobileNotificationGroupsResource
 	readonly monitoringChecks: MonitoringChecksResource
 	readonly networkDiscovery: NetworkDiscoveryResource
@@ -168,6 +170,7 @@ export class OctojaClient {
 		this.integrations = createIntegrationsResource(client)
 		this.inventory = createInventoryResource(client)
 		this.mcpClients = createMcpClientsResource(client)
+		this.mdm = createMdmResource(client)
 		this.mobileNotificationGroups = createMobileNotificationGroupsResource(client)
 		this.monitoringChecks = createMonitoringChecksResource(client)
 		this.networkDiscovery = createNetworkDiscoveryResource(client)

@@ -18,7 +18,6 @@ import {
 	postCustomPackagesByIdVersionsByVersionidCompanionFilesByFileidUploadComplete,
 	postCustomPackagesByIdVersionsByVersionidCompanionFilesUploadInit,
 	postCustomPackagesByIdVersionsByVersionidPublish,
-	postCustomPackagesByIdVersionsByVersionidTestDeploy,
 } from '../../generated/sdk.gen'
 import type {
 	GetCustomPackagesByIdResponse,
@@ -36,8 +35,6 @@ import type {
 	PostCustomPackagesByIdVersionsByVersionidCompanionFilesUploadInitData,
 	PostCustomPackagesByIdVersionsByVersionidCompanionFilesUploadInitResponse,
 	PostCustomPackagesByIdVersionsByVersionidPublishResponse,
-	PostCustomPackagesByIdVersionsByVersionidTestDeployData,
-	PostCustomPackagesByIdVersionsByVersionidTestDeployResponse,
 	PostCustomPackagesByIdVersionsData,
 	PostCustomPackagesByIdVersionsResponse,
 	PostCustomPackagesData,
@@ -57,12 +54,10 @@ export type InitCompanionFileUploadBody =
 	PostCustomPackagesByIdVersionsByVersionidCompanionFilesUploadInitData['body']
 export type CompleteCompanionFileUploadBody =
 	PostCustomPackagesByIdVersionsByVersionidCompanionFilesByFileidUploadCompleteData['body']
-export type TestDeployCustomPackageBody =
-	PostCustomPackagesByIdVersionsByVersionidTestDeployData['body']
 
 /**
  * Custom packages: package and version CRUD, artifact and companion-file
- * uploads, publishing/test deployment and the Chocolatey feed.
+ * uploads, publishing and the Chocolatey feed.
  */
 export function createCustomPackagesResource(client: Client) {
 	return {
@@ -193,23 +188,6 @@ export function createCustomPackagesResource(client: Client) {
 						client,
 					}),
 					'octoja.customPackages.versions.publish',
-				)
-			},
-			/**
-			 * Test-deploy version `versionId` of the custom package identified by `id`.
-			 */
-			async testDeploy(
-				id: string,
-				versionId: string,
-				body: TestDeployCustomPackageBody,
-			): Promise<PostCustomPackagesByIdVersionsByVersionidTestDeployResponse> {
-				return ensureData(
-					await postCustomPackagesByIdVersionsByVersionidTestDeploy({
-						path: { id, versionId },
-						body,
-						client,
-					}),
-					'octoja.customPackages.versions.testDeploy',
 				)
 			},
 		},

@@ -54,7 +54,7 @@ code { font-family: ui-monospace, monospace; }
 <body>
 <header class="top">
 <h1>Agent client (<code>createAgentClient</code>)</h1>
-<p class="sub">10 resources, 37 methods. All methods return the success body directly and throw <code>OctojaApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
+<p class="sub">11 resources, 39 methods. All methods return the success body directly and throw <code>OctojaApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
 <div class="controls">
 <input id="q" type="search" placeholder="Filter methods, e.g. tickets, check-results, POST /api/agents/..." autocomplete="off">
 <button type="button" id="expand">Expand all</button>
@@ -75,6 +75,7 @@ code { font-family: ui-monospace, monospace; }
 <a class="nav-link" href="#agent-branding" data-target="agent-branding"><code>agent.branding</code><span>3</span></a>
 <a class="nav-link" href="#agent-checkAssignments" data-target="agent-checkAssignments"><code>agent.checkAssignments</code><span>2</span></a>
 <a class="nav-link" href="#agent-customPackages" data-target="agent-customPackages"><code>agent.customPackages</code><span>3</span></a>
+<a class="nav-link" href="#agent-mdm" data-target="agent-mdm"><code>agent.mdm</code><span>2</span></a>
 <a class="nav-link" href="#agent-networkDiscovery" data-target="agent-networkDiscovery"><code>agent.networkDiscovery</code><span>2</span></a>
 <a class="nav-link" href="#agent-patchManagement" data-target="agent-patchManagement"><code>agent.patchManagement</code><span>3</span></a>
 <a class="nav-link" href="#agent-softwareDeployment" data-target="agent-softwareDeployment"><code>agent.softwareDeployment</code><span>3</span></a>
@@ -247,6 +248,20 @@ access token on the client. postauthrefresh post /api/auth/refresh">
 <h4><code>agent.customPackages.resolvedDeployment(assignmentId: string): Promise&lt;GetAgentsMeSoftwareDeploymentsByAssignmentidResolvedResponse&gt;</code></h4>
 <p>Get the resolved deployment for assignment `assignmentId`.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/agents/me/software-deployments/{assignmentId}/resolved</code></span><span class="sdk">SDK: <code>getAgentsMeSoftwareDeploymentsByAssignmentidResolved</code></span></div>
+</article>
+</details>
+<details class="resource" id="agent-mdm" open>
+<summary><code>agent.mdm</code><span class="count">2 methods</span><span class="src">src/agent/resources/mdm.ts</span></summary>
+<p>Assisted MDM enrollment initiated by the agent on the device.</p>
+<article class="method" data-search="agent.mdm.enrollmentstatus(): promise&lt;getagentsmdmenrollmentresponse&gt; read the assisted mdm enrollment status of this device. getagentsmdmenrollment get /api/agents/mdm-enrollment">
+<h4><code>agent.mdm.enrollmentStatus(): Promise&lt;GetAgentsMdmEnrollmentResponse&gt;</code></h4>
+<p>Read the assisted MDM enrollment status of this device.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/agents/mdm-enrollment</code></span><span class="sdk">SDK: <code>getAgentsMdmEnrollment</code></span></div>
+</article>
+<article class="method" data-search="agent.mdm.startenrollment(body: agentstartmdmenrollmentbody): promise&lt;postagentsmdmenrollmentresponse&gt; start an assisted mdm enrollment for this device. postagentsmdmenrollment post /api/agents/mdm-enrollment">
+<h4><code>agent.mdm.startEnrollment(body: AgentStartMdmEnrollmentBody): Promise&lt;PostAgentsMdmEnrollmentResponse&gt;</code></h4>
+<p>Start an assisted MDM enrollment for this device.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/agents/mdm-enrollment</code></span><span class="sdk">SDK: <code>postAgentsMdmEnrollment</code></span></div>
 </article>
 </details>
 <details class="resource" id="agent-networkDiscovery" open>

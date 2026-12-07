@@ -5,6 +5,7 @@ import {
 	getIntegrationsOdooCustomerLocations,
 	getIntegrationsOdooCustomers,
 	getIntegrationsOdooDeliveries,
+	getIntegrationsOdooMatchedLocations,
 	getIntegrationsOdooStages,
 	getIntegrationsOdooTeams,
 	postIntegrationsOdoo,
@@ -19,6 +20,7 @@ import type {
 	GetIntegrationsOdooCustomersResponse,
 	GetIntegrationsOdooDeliveriesData,
 	GetIntegrationsOdooDeliveriesResponse,
+	GetIntegrationsOdooMatchedLocationsResponse,
 	GetIntegrationsOdooResponse,
 	GetIntegrationsOdooStagesResponse,
 	GetIntegrationsOdooTeamsResponse,
@@ -160,6 +162,15 @@ export function createOdooIntegrationResource(client: Client) {
 			ensureSuccess(
 				await putIntegrationsOdooSettings({ body, client }),
 				'octoja.integrations.odoo.updateSettings',
+			)
+		},
+		/**
+		 * List Odoo locations matched to Octoja customers.
+		 */
+		async matchedLocations(): Promise<GetIntegrationsOdooMatchedLocationsResponse> {
+			return ensureData(
+				await getIntegrationsOdooMatchedLocations({ client }),
+				'octoja.integrations.odoo.matchedLocations',
 			)
 		},
 	}

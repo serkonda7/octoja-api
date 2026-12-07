@@ -11,6 +11,8 @@ import {
 	postConfigPackages,
 	postConfigPackagesById,
 	postConfigPackagesByIdChecksByCheckconfigidRevertOverrides,
+	postConfigPackagesByIdDeleteWithAppRemoval,
+	postConfigPackagesByIdPreviewAppRemoval,
 	postConfigPackagesPreviewAssignmentSummary,
 } from '../../generated/sdk.gen'
 import type {
@@ -24,6 +26,9 @@ import type {
 	GetConfigPackagesTemplatesResponse,
 	PostConfigPackagesByIdChecksByCheckconfigidRevertOverridesResponse,
 	PostConfigPackagesByIdData,
+	PostConfigPackagesByIdDeleteWithAppRemovalData,
+	PostConfigPackagesByIdPreviewAppRemovalData,
+	PostConfigPackagesByIdPreviewAppRemovalResponse,
 	PostConfigPackagesByIdResponse,
 	PostConfigPackagesData,
 	PostConfigPackagesPreviewAssignmentSummaryData,
@@ -36,10 +41,13 @@ export type ConfigPackagesListQuery = GetConfigPackagesData['query']
 export type CreateConfigPackageBody = PostConfigPackagesData['body']
 export type UpdateConfigPackageBody = PostConfigPackagesByIdData['body']
 export type PreviewAssignmentSummaryBody = PostConfigPackagesPreviewAssignmentSummaryData['body']
+export type PreviewConfigPackageAppRemovalBody = PostConfigPackagesByIdPreviewAppRemovalData['body']
+export type RemoveConfigPackageWithAppRemovalBody =
+	PostConfigPackagesByIdDeleteWithAppRemovalData['body']
 
 /**
- * Configuration packages: CRUD, templates, automation/check lookups and
- * assignment previews.
+ * Configuration packages: CRUD, templates, automation/check lookups,
+ * assignment previews and deletion with app removal.
  */
 export function createConfigPackagesResource(client: Client) {
 	return {
@@ -164,6 +172,30 @@ export function createConfigPackagesResource(client: Client) {
 					client,
 				}),
 				'octoja.configPackages.revertOverrides',
+			)
+		},
+		/**
+		 * Preview which apps would be uninstalled when deleting config package `id`.
+		 */
+		async previewAppRemoval(
+			id: string,
+			body: PreviewConfigPackageAppRemovalBody,
+		): Promise<PostConfigPackagesByIdPreviewAppRemovalResponse> {
+			return ensureData(
+				await postConfigPackagesByIdPreviewAppRemoval({ path: { id }, body, client }),
+				'octoja.configPackages.previewAppRemoval',
+			)
+		},
+		/**
+		 * Delete config package `id` and uninstall the apps it deployed.
+		 */
+		async removeWithAppRemoval(
+			id: string,
+			body: RemoveConfigPackageWithAppRemovalBody,
+		): Promise<void> {
+			ensureSuccess(
+				await postConfigPackagesByIdDeleteWithAppRemoval({ path: { id }, body, client }),
+				'octoja.configPackages.removeWithAppRemoval',
 			)
 		},
 	}

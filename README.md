@@ -32,7 +32,7 @@ The package ships three layers:
 | --------------------- | ----------------------------------------------------- | ---------------------------------- |
 | Technician/API facade | `createOctojaClient` → `OctojaClient`                 | user access token                  |
 | Device-agent facade   | `createAgentClient` → `OctojaAgentClient`             | agent access token                 |
-| Raw generated SDK     | `getCustomers`, `postAuthLogin`, ... (610+ functions) | `client` singleton or `{ client }` |
+| Raw generated SDK     | `getCustomers`, `postAuthLogin`, ... (650+ functions) | `client` singleton or `{ client }` |
 
 The facades return response bodies directly and throw an `OctojaApiError` on non-2xx responses.
 

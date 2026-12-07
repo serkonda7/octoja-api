@@ -5,6 +5,7 @@ import {
 	getIntegrationsDocbeeCustomerLocations,
 	getIntegrationsDocbeeCustomers,
 	getIntegrationsDocbeeDeliveries,
+	getIntegrationsDocbeeMatchedLocations,
 	getIntegrationsDocbeeObjectCategories,
 	getIntegrationsDocbeePriorities,
 	getIntegrationsDocbeeTicketStatuses,
@@ -20,6 +21,7 @@ import type {
 	GetIntegrationsDocbeeCustomersResponse,
 	GetIntegrationsDocbeeDeliveriesData,
 	GetIntegrationsDocbeeDeliveriesResponse,
+	GetIntegrationsDocbeeMatchedLocationsResponse,
 	GetIntegrationsDocbeeObjectCategoriesResponse,
 	GetIntegrationsDocbeePrioritiesResponse,
 	GetIntegrationsDocbeeResponse,
@@ -171,6 +173,15 @@ export function createDocbeeIntegrationResource(client: Client) {
 			ensureSuccess(
 				await putIntegrationsDocbeeSettings({ body, client }),
 				'octoja.integrations.docbee.updateSettings',
+			)
+		},
+		/**
+		 * List DocBee locations matched to Octoja customers.
+		 */
+		async matchedLocations(): Promise<GetIntegrationsDocbeeMatchedLocationsResponse> {
+			return ensureData(
+				await getIntegrationsDocbeeMatchedLocations({ client }),
+				'octoja.integrations.docbee.matchedLocations',
 			)
 		},
 	}

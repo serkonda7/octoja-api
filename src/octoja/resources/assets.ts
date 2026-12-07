@@ -11,6 +11,7 @@ import {
 	getAssetsByAssetidWebConsoleBySessionkeyOpen,
 	getAssetsById,
 	getAssetsInventoryState,
+	getAssetsOutdatedAgents,
 	getAssetsQuickSupport,
 	getAssetsSearch,
 	patchAssetsByAssetidChecksByAssignmentid,
@@ -27,6 +28,7 @@ import {
 	postAssetsById,
 	postAssetsByIdMaintenance,
 	postAssetsByIdSupportLogs,
+	postAssetsDeletionWarnings,
 	postAssetsInventory,
 	postAssetsInventoryHistoryFilter,
 	putAssetsById,
@@ -41,6 +43,7 @@ import type {
 	GetAssetsByIdResponse,
 	GetAssetsData,
 	GetAssetsInventoryStateResponse,
+	GetAssetsOutdatedAgentsResponse,
 	GetAssetsQuickSupportResponse,
 	GetAssetsResponse,
 	GetAssetsSearchData,
@@ -69,6 +72,7 @@ import type {
 	PostAssetsByIdSupportLogsData,
 	PostAssetsByIdSupportLogsResponse,
 	PostAssetsData,
+	PostAssetsDeletionWarningsResponse,
 	PostAssetsInventoryData,
 	PostAssetsInventoryHistoryFilterData,
 	PostAssetsInventoryHistoryFilterResponse,
@@ -420,6 +424,26 @@ export function createAssetsResource(client: Client) {
 					'octoja.assets.webConsole.open',
 				)
 			},
+		},
+		/**
+		 * Check for deletion warnings (e.g. a macOS lock PIN) before bulk-deleting the given assets.
+		 */
+		async deletionWarnings(
+			body: BulkDeleteAssetsBody,
+		): Promise<PostAssetsDeletionWarningsResponse> {
+			return ensureData(
+				await postAssetsDeletionWarnings({ body, client }),
+				'octoja.assets.deletionWarnings',
+			)
+		},
+		/**
+		 * List assets whose agent is running an outdated version.
+		 */
+		async outdatedAgents(): Promise<GetAssetsOutdatedAgentsResponse> {
+			return ensureData(
+				await getAssetsOutdatedAgents({ client }),
+				'octoja.assets.outdatedAgents',
+			)
 		},
 	}
 }

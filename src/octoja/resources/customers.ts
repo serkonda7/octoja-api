@@ -4,6 +4,7 @@ import {
 	getCustomers,
 	getCustomersById,
 	getCustomersByIdDashboard,
+	getCustomersByIdDashboardAlarmHistory,
 	getCustomersOptions,
 	getCustomersOverview,
 	postCustomers,
@@ -11,6 +12,7 @@ import {
 	postCustomersImport,
 } from '../../generated/sdk.gen'
 import type {
+	GetCustomersByIdDashboardAlarmHistoryResponse,
 	GetCustomersByIdDashboardResponse,
 	GetCustomersByIdResponse,
 	GetCustomersData,
@@ -104,6 +106,15 @@ export function createCustomersResource(client: Client) {
 			return ensureData(
 				await postCustomersImport({ body, client }),
 				'octoja.customers.import',
+			)
+		},
+		/**
+		 * Daily alarm history for the dashboard of customer `id`.
+		 */
+		async alarmHistory(id: string): Promise<GetCustomersByIdDashboardAlarmHistoryResponse> {
+			return ensureData(
+				await getCustomersByIdDashboardAlarmHistory({ path: { id }, client }),
+				'octoja.customers.alarmHistory',
 			)
 		},
 	}

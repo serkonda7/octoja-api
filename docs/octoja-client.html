@@ -54,7 +54,7 @@ code { font-family: ui-monospace, monospace; }
 <body>
 <header class="top">
 <h1>Octoja client (<code>createOctojaClient</code>)</h1>
-<p class="sub">59 resources, 578 methods. All methods return the success body directly and throw <code>OctojaApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
+<p class="sub">60 resources, 622 methods. All methods return the success body directly and throw <code>OctojaApiError</code> on non-2xx. Regenerate with <code>bun run docs</code>.</p>
 <div class="controls">
 <input id="q" type="search" placeholder="Filter methods, e.g. customers, jira, POST /api/webhooks..." autocomplete="off">
 <button type="button" id="expand">Expand all</button>
@@ -74,35 +74,35 @@ code { font-family: ui-monospace, monospace; }
 <a class="nav-link" href="#octoja-agents" data-target="octoja-agents"><code>octoja.agents</code><span>6</span></a>
 <a class="nav-link" href="#octoja-alerts" data-target="octoja-alerts"><code>octoja.alerts</code><span>10</span></a>
 <a class="nav-link" href="#octoja-assetLogs" data-target="octoja-assetLogs"><code>octoja.assetLogs</code><span>2</span></a>
-<a class="nav-link" href="#octoja-assets" data-target="octoja-assets"><code>octoja.assets</code><span>30</span></a>
+<a class="nav-link" href="#octoja-assets" data-target="octoja-assets"><code>octoja.assets</code><span>32</span></a>
 <a class="nav-link" href="#octoja-audit" data-target="octoja-audit"><code>octoja.audit</code><span>1</span></a>
 <a class="nav-link" href="#octoja-auth" data-target="octoja-auth"><code>octoja.auth</code><span>16</span></a>
 <a class="nav-link" href="#octoja-automations" data-target="octoja-automations"><code>octoja.automations</code><span>15</span></a>
 <a class="nav-link" href="#octoja-branding" data-target="octoja-branding"><code>octoja.branding</code><span>10</span></a>
 <a class="nav-link" href="#octoja-checkAssignments" data-target="octoja-checkAssignments"><code>octoja.checkAssignments</code><span>1</span></a>
-<a class="nav-link" href="#octoja-configPackages" data-target="octoja-configPackages"><code>octoja.configPackages</code><span>12</span></a>
-<a class="nav-link" href="#octoja-customChecks" data-target="octoja-customChecks"><code>octoja.customChecks</code><span>14</span></a>
+<a class="nav-link" href="#octoja-configPackages" data-target="octoja-configPackages"><code>octoja.configPackages</code><span>14</span></a>
+<a class="nav-link" href="#octoja-customChecks" data-target="octoja-customChecks"><code>octoja.customChecks</code><span>13</span></a>
 <a class="nav-link" href="#octoja-customFields" data-target="octoja-customFields"><code>octoja.customFields</code><span>4</span></a>
-<a class="nav-link" href="#octoja-customPackages" data-target="octoja-customPackages"><code>octoja.customPackages</code><span>19</span></a>
-<a class="nav-link" href="#octoja-customers" data-target="octoja-customers"><code>octoja.customers</code><span>9</span></a>
+<a class="nav-link" href="#octoja-customPackages" data-target="octoja-customPackages"><code>octoja.customPackages</code><span>18</span></a>
+<a class="nav-link" href="#octoja-customers" data-target="octoja-customers"><code>octoja.customers</code><span>10</span></a>
 <a class="nav-link" href="#octoja-dashboard" data-target="octoja-dashboard"><code>octoja.dashboard</code><span>4</span></a>
 <a class="nav-link" href="#octoja-groups" data-target="octoja-groups"><code>octoja.groups</code><span>5</span></a>
 <a class="nav-link" href="#octoja-instanceSettings" data-target="octoja-instanceSettings"><code>octoja.instanceSettings</code><span>5</span></a>
 <a class="nav-link" href="#octoja-integrations.acronis" data-target="octoja-integrations.acronis"><code>octoja.integrations.acronis</code><span>7</span></a>
-<a class="nav-link" href="#octoja-integrations.autotask" data-target="octoja-integrations.autotask"><code>octoja.integrations.autotask</code><span>14</span></a>
+<a class="nav-link" href="#octoja-integrations.autotask" data-target="octoja-integrations.autotask"><code>octoja.integrations.autotask</code><span>15</span></a>
 <a class="nav-link" href="#octoja-integrations.bitdefender" data-target="octoja-integrations.bitdefender"><code>octoja.integrations.bitdefender</code><span>7</span></a>
 <a class="nav-link" href="#octoja-integrations.codemeta" data-target="octoja-integrations.codemeta"><code>octoja.integrations.codemeta</code><span>11</span></a>
-<a class="nav-link" href="#octoja-integrations.docbee" data-target="octoja-integrations.docbee"><code>octoja.integrations.docbee</code><span>13</span></a>
+<a class="nav-link" href="#octoja-integrations.docbee" data-target="octoja-integrations.docbee"><code>octoja.integrations.docbee</code><span>14</span></a>
 <a class="nav-link" href="#octoja-integrations.freshservice" data-target="octoja-integrations.freshservice"><code>octoja.integrations.freshservice</code><span>10</span></a>
-<a class="nav-link" href="#octoja-integrations.halopsa" data-target="octoja-integrations.halopsa"><code>octoja.integrations.halopsa</code><span>14</span></a>
+<a class="nav-link" href="#octoja-integrations.halopsa" data-target="octoja-integrations.halopsa"><code>octoja.integrations.halopsa</code><span>15</span></a>
 <a class="nav-link" href="#octoja-integrations.hudu" data-target="octoja-integrations.hudu"><code>octoja.integrations.hudu</code><span>11</span></a>
 <a class="nav-link" href="#octoja-integrations" data-target="octoja-integrations"><code>octoja.integrations</code><span>0</span></a>
-<a class="nav-link" href="#octoja-integrations.inserve" data-target="octoja-integrations.inserve"><code>octoja.integrations.inserve</code><span>13</span></a>
-<a class="nav-link" href="#octoja-integrations.itglue" data-target="octoja-integrations.itglue"><code>octoja.integrations.itglue</code><span>12</span></a>
+<a class="nav-link" href="#octoja-integrations.inserve" data-target="octoja-integrations.inserve"><code>octoja.integrations.inserve</code><span>14</span></a>
+<a class="nav-link" href="#octoja-integrations.itglue" data-target="octoja-integrations.itglue"><code>octoja.integrations.itglue</code><span>13</span></a>
 <a class="nav-link" href="#octoja-integrations.jira" data-target="octoja-integrations.jira"><code>octoja.integrations.jira</code><span>17</span></a>
 <a class="nav-link" href="#octoja-integrations.lywand" data-target="octoja-integrations.lywand"><code>octoja.integrations.lywand</code><span>7</span></a>
 <a class="nav-link" href="#octoja-integrations.novastor" data-target="octoja-integrations.novastor"><code>octoja.integrations.novastor</code><span>7</span></a>
-<a class="nav-link" href="#octoja-integrations.odoo" data-target="octoja-integrations.odoo"><code>octoja.integrations.odoo</code><span>12</span></a>
+<a class="nav-link" href="#octoja-integrations.odoo" data-target="octoja-integrations.odoo"><code>octoja.integrations.odoo</code><span>13</span></a>
 <a class="nav-link" href="#octoja-integrations.securepoint" data-target="octoja-integrations.securepoint"><code>octoja.integrations.securepoint</code><span>10</span></a>
 <a class="nav-link" href="#octoja-integrations.serviceboard" data-target="octoja-integrations.serviceboard"><code>octoja.integrations.serviceboard</code><span>13</span></a>
 <a class="nav-link" href="#octoja-integrations.tanss" data-target="octoja-integrations.tanss"><code>octoja.integrations.tanss</code><span>14</span></a>
@@ -112,11 +112,12 @@ code { font-family: ui-monospace, monospace; }
 <a class="nav-link" href="#octoja-integrations.zammad" data-target="octoja-integrations.zammad"><code>octoja.integrations.zammad</code><span>12</span></a>
 <a class="nav-link" href="#octoja-inventory" data-target="octoja-inventory"><code>octoja.inventory</code><span>8</span></a>
 <a class="nav-link" href="#octoja-mcpClients" data-target="octoja-mcpClients"><code>octoja.mcpClients</code><span>2</span></a>
+<a class="nav-link" href="#octoja-mdm" data-target="octoja-mdm"><code>octoja.mdm</code><span>33</span></a>
 <a class="nav-link" href="#octoja-mobileNotificationGroups" data-target="octoja-mobileNotificationGroups"><code>octoja.mobileNotificationGroups</code><span>5</span></a>
 <a class="nav-link" href="#octoja-monitoringChecks" data-target="octoja-monitoringChecks"><code>octoja.monitoringChecks</code><span>7</span></a>
 <a class="nav-link" href="#octoja-networkDiscovery" data-target="octoja-networkDiscovery"><code>octoja.networkDiscovery</code><span>9</span></a>
 <a class="nav-link" href="#octoja-notifications" data-target="octoja-notifications"><code>octoja.notifications</code><span>12</span></a>
-<a class="nav-link" href="#octoja-patchManagement" data-target="octoja-patchManagement"><code>octoja.patchManagement</code><span>34</span></a>
+<a class="nav-link" href="#octoja-patchManagement" data-target="octoja-patchManagement"><code>octoja.patchManagement</code><span>36</span></a>
 <a class="nav-link" href="#octoja-reports" data-target="octoja-reports"><code>octoja.reports</code><span>16</span></a>
 <a class="nav-link" href="#octoja-rules" data-target="octoja-rules"><code>octoja.rules</code><span>2</span></a>
 <a class="nav-link" href="#octoja-savedLayouts" data-target="octoja-savedLayouts"><code>octoja.savedLayouts</code><span>4</span></a>
@@ -302,7 +303,7 @@ await octoja.auth.refresh(refreshToken) // rotate without rebuilding</code></pre
 </article>
 </details>
 <details class="resource" id="octoja-assets" open>
-<summary><code>octoja.assets</code><span class="count">30 methods</span><span class="src">src/octoja/resources/assets.ts</span></summary>
+<summary><code>octoja.assets</code><span class="count">32 methods</span><span class="src">src/octoja/resources/assets.ts</span></summary>
 <p>Assets: CRUD, search, bulk operations and the per-asset check, vulnerability,<br>inventory and web-console sub-routes.</p>
 <article class="method" data-search="octoja.assets.list(query?: assetslistquery): promise&lt;getassetsresponse&gt; list assets, optionally filtered and paginated. getassets get /api/assets">
 <h4><code>octoja.assets.list(query?: AssetsListQuery): Promise&lt;GetAssetsResponse&gt;</code></h4>
@@ -453,6 +454,16 @@ await octoja.auth.refresh(refreshToken) // rotate without rebuilding</code></pre
 <h4><code>octoja.assets.webConsole.open(assetId: string, sessionKey: string): Promise&lt;GetAssetsByAssetidWebConsoleBySessionkeyOpenResponse&gt;</code></h4>
 <p>Open the web console session identified by `sessionKey` on asset `assetId`.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/assets/{assetId}/web-console/{sessionKey}/open</code></span><span class="sdk">SDK: <code>getAssetsByAssetidWebConsoleBySessionkeyOpen</code></span></div>
+</article>
+<article class="method" data-search="octoja.assets.deletionwarnings(body: bulkdeleteassetsbody): promise&lt;postassetsdeletionwarningsresponse&gt; check for deletion warnings (e.g. a macos lock pin) before bulk-deleting the given assets. postassetsdeletionwarnings post /api/assets/deletion-warnings">
+<h4><code>octoja.assets.deletionWarnings(body: BulkDeleteAssetsBody): Promise&lt;PostAssetsDeletionWarningsResponse&gt;</code></h4>
+<p>Check for deletion warnings (e.g. a macOS lock PIN) before bulk-deleting the given assets.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/assets/deletion-warnings</code></span><span class="sdk">SDK: <code>postAssetsDeletionWarnings</code></span></div>
+</article>
+<article class="method" data-search="octoja.assets.outdatedagents(): promise&lt;getassetsoutdatedagentsresponse&gt; list assets whose agent is running an outdated version. getassetsoutdatedagents get /api/assets/outdated-agents">
+<h4><code>octoja.assets.outdatedAgents(): Promise&lt;GetAssetsOutdatedAgentsResponse&gt;</code></h4>
+<p>List assets whose agent is running an outdated version.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/assets/outdated-agents</code></span><span class="sdk">SDK: <code>getAssetsOutdatedAgents</code></span></div>
 </article>
 </details>
 <details class="resource" id="octoja-audit" open>
@@ -698,8 +709,8 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 </article>
 </details>
 <details class="resource" id="octoja-configPackages" open>
-<summary><code>octoja.configPackages</code><span class="count">12 methods</span><span class="src">src/octoja/resources/configPackages.ts</span></summary>
-<p>Configuration packages: CRUD, templates, automation/check lookups and<br>assignment previews.</p>
+<summary><code>octoja.configPackages</code><span class="count">14 methods</span><span class="src">src/octoja/resources/configPackages.ts</span></summary>
+<p>Configuration packages: CRUD, templates, automation/check lookups,<br>assignment previews and deletion with app removal.</p>
 <article class="method" data-search="octoja.configpackages.create(body: createconfigpackagebody): promise&lt;postconfigpackagesresponse&gt; create a new configuration package. postconfigpackages post /api/config-packages">
 <h4><code>octoja.configPackages.create(body: CreateConfigPackageBody): Promise&lt;PostConfigPackagesResponse&gt;</code></h4>
 <p>Create a new configuration package.</p>
@@ -760,10 +771,20 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <p>Revert check overrides for check `checkConfigId` in package `id`.</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/config-packages/{id}/checks/{checkConfigId}/revert-overrides</code></span><span class="sdk">SDK: <code>postConfigPackagesByIdChecksByCheckconfigidRevertOverrides</code></span></div>
 </article>
+<article class="method" data-search="octoja.configpackages.previewappremoval(id: string, body: previewconfigpackageappremovalbody): promise&lt;postconfigpackagesbyidpreviewappremovalresponse&gt; preview which apps would be uninstalled when deleting config package `id`. postconfigpackagesbyidpreviewappremoval post /api/config-packages/{id}/preview-app-removal">
+<h4><code>octoja.configPackages.previewAppRemoval(id: string, body: PreviewConfigPackageAppRemovalBody): Promise&lt;PostConfigPackagesByIdPreviewAppRemovalResponse&gt;</code></h4>
+<p>Preview which apps would be uninstalled when deleting config package `id`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/config-packages/{id}/preview-app-removal</code></span><span class="sdk">SDK: <code>postConfigPackagesByIdPreviewAppRemoval</code></span></div>
+</article>
+<article class="method" data-search="octoja.configpackages.removewithappremoval(id: string, body: removeconfigpackagewithappremovalbody): promise&lt;void&gt; delete config package `id` and uninstall the apps it deployed. postconfigpackagesbyiddeletewithappremoval post /api/config-packages/{id}/delete-with-app-removal">
+<h4><code>octoja.configPackages.removeWithAppRemoval(id: string, body: RemoveConfigPackageWithAppRemovalBody): Promise&lt;void&gt;</code></h4>
+<p>Delete config package `id` and uninstall the apps it deployed.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/config-packages/{id}/delete-with-app-removal</code></span><span class="sdk">SDK: <code>postConfigPackagesByIdDeleteWithAppRemoval</code></span></div>
+</article>
 </details>
 <details class="resource" id="octoja-customChecks" open>
-<summary><code>octoja.customChecks</code><span class="count">14 methods</span><span class="src">src/octoja/resources/customChecks.ts</span></summary>
-<p>Custom checks: check definitions, repository credentials, script retrieval<br>and layout/text/SNMP previews.</p>
+<summary><code>octoja.customChecks</code><span class="count">13 methods</span><span class="src">src/octoja/resources/customChecks.ts</span></summary>
+<p>Custom checks: check definitions, repository credentials and<br>layout/text/SNMP previews.</p>
 <article class="method" data-search="octoja.customchecks.snmpconverttoscript(body: convertsnmptoscriptbody): promise&lt;postcustomcheckssnmpconverttoscriptresponse&gt; convert an snmp check definition to a script. postcustomcheckssnmpconverttoscript post /api/custom-checks/snmp/convert-to-script">
 <h4><code>octoja.customChecks.snmpConvertToScript(body: ConvertSnmpToScriptBody): Promise&lt;PostCustomChecksSnmpConvertToScriptResponse&gt;</code></h4>
 <p>Convert an SNMP check definition to a script.</p>
@@ -814,11 +835,6 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <p>Replace repository credential `id`.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/custom-check-repository-credentials/{id}</code></span><span class="sdk">SDK: <code>putCustomCheckRepositoryCredentialsById</code></span></div>
 </article>
-<article class="method" data-search="octoja.customchecks.script(id: string, platform: string): promise&lt;getcustomchecksbyidscriptbyplatformresponse&gt; render the script of check `id` for the given `platform`. getcustomchecksbyidscriptbyplatform get /api/custom-checks/{id}/script/{platform}">
-<h4><code>octoja.customChecks.script(id: string, platform: string): Promise&lt;GetCustomChecksByIdScriptByPlatformResponse&gt;</code></h4>
-<p>Render the script of check `id` for the given `platform`.</p>
-<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/custom-checks/{id}/script/{platform}</code></span><span class="sdk">SDK: <code>getCustomChecksByIdScriptByPlatform</code></span></div>
-</article>
 <article class="method" data-search="octoja.customchecks.layoutpreview(body: previewcustomchecklayoutbody): promise&lt;postcustomcheckslayoutpreviewresponse&gt; preview the layout rendering of a custom check. postcustomcheckslayoutpreview post /api/custom-checks/layout-preview">
 <h4><code>octoja.customChecks.layoutPreview(body: PreviewCustomCheckLayoutBody): Promise&lt;PostCustomChecksLayoutPreviewResponse&gt;</code></h4>
 <p>Preview the layout rendering of a custom check.</p>
@@ -860,8 +876,8 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 </article>
 </details>
 <details class="resource" id="octoja-customPackages" open>
-<summary><code>octoja.customPackages</code><span class="count">19 methods</span><span class="src">src/octoja/resources/customPackages.ts</span></summary>
-<p>Custom packages: package and version CRUD, artifact and companion-file<br>uploads, publishing/test deployment and the Chocolatey feed.</p>
+<summary><code>octoja.customPackages</code><span class="count">18 methods</span><span class="src">src/octoja/resources/customPackages.ts</span></summary>
+<p>Custom packages: package and version CRUD, artifact and companion-file<br>uploads, publishing and the Chocolatey feed.</p>
 <article class="method" data-search="octoja.custompackages.list(): promise&lt;getcustompackagesresponse&gt; list custom packages. getcustompackages get /api/custom-packages">
 <h4><code>octoja.customPackages.list(): Promise&lt;GetCustomPackagesResponse&gt;</code></h4>
 <p>List custom packages.</p>
@@ -917,11 +933,6 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <p>Publish version `versionId` of the custom package identified by `id`.</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/custom-packages/{id}/versions/{versionId}/publish</code></span><span class="sdk">SDK: <code>postCustomPackagesByIdVersionsByVersionidPublish</code></span></div>
 </article>
-<article class="method" data-search="octoja.custompackages.versions.testdeploy(id: string, versionid: string, body: testdeploycustompackagebody): promise&lt;postcustompackagesbyidversionsbyversionidtestdeployresponse&gt; test-deploy version `versionid` of the custom package identified by `id`. postcustompackagesbyidversionsbyversionidtestdeploy post /api/custom-packages/{id}/versions/{versionid}/test-deploy">
-<h4><code>octoja.customPackages.versions.testDeploy(id: string, versionId: string, body: TestDeployCustomPackageBody): Promise&lt;PostCustomPackagesByIdVersionsByVersionidTestDeployResponse&gt;</code></h4>
-<p>Test-deploy version `versionId` of the custom package identified by `id`.</p>
-<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/custom-packages/{id}/versions/{versionId}/test-deploy</code></span><span class="sdk">SDK: <code>postCustomPackagesByIdVersionsByVersionidTestDeploy</code></span></div>
-</article>
 <article class="method" data-search="octoja.custompackages.artifacts.uploadinit(id: string, versionid: string, body: initartifactuploadbody): promise&lt;postcustompackagesbyidversionsbyversionidartifactsuploadinitresponse&gt; initialize an artifact upload for version `versionid` of package `id`. postcustompackagesbyidversionsbyversionidartifactsuploadinit post /api/custom-packages/{id}/versions/{versionid}/artifacts/upload-init">
 <h4><code>octoja.customPackages.artifacts.uploadInit(id: string, versionId: string, body: InitArtifactUploadBody): Promise&lt;PostCustomPackagesByIdVersionsByVersionidArtifactsUploadInitResponse&gt;</code></h4>
 <p>Initialize an artifact upload for version `versionId` of package `id`.</p>
@@ -959,7 +970,7 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 </article>
 </details>
 <details class="resource" id="octoja-customers" open>
-<summary><code>octoja.customers</code><span class="count">9 methods</span><span class="src">src/octoja/resources/customers.ts</span></summary>
+<summary><code>octoja.customers</code><span class="count">10 methods</span><span class="src">src/octoja/resources/customers.ts</span></summary>
 <p>Customers (tenants managed by the MSP): CRUD, overview/options lookups,<br>per-customer dashboard and bulk import.</p>
 <article class="method" data-search="octoja.customers.list(query?: customerslistquery): promise&lt;getcustomersresponse&gt; list customers, optionally filtered by a `search` term. getcustomers get /api/customers">
 <h4><code>octoja.customers.list(query?: CustomersListQuery): Promise&lt;GetCustomersResponse&gt;</code></h4>
@@ -1005,6 +1016,11 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <h4><code>octoja.customers.import(body: ImportCustomersBody): Promise&lt;PostCustomersImportResponse&gt;</code></h4>
 <p>Bulk-import customers.</p>
 <div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/customers/import</code></span><span class="sdk">SDK: <code>postCustomersImport</code></span></div>
+</article>
+<article class="method" data-search="octoja.customers.alarmhistory(id: string): promise&lt;getcustomersbyiddashboardalarmhistoryresponse&gt; daily alarm history for the dashboard of customer `id`. getcustomersbyiddashboardalarmhistory get /api/customers/{id}/dashboard/alarm-history">
+<h4><code>octoja.customers.alarmHistory(id: string): Promise&lt;GetCustomersByIdDashboardAlarmHistoryResponse&gt;</code></h4>
+<p>Daily alarm history for the dashboard of customer `id`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/customers/{id}/dashboard/alarm-history</code></span><span class="sdk">SDK: <code>getCustomersByIdDashboardAlarmHistory</code></span></div>
 </article>
 </details>
 <details class="resource" id="octoja-dashboard" open>
@@ -1129,7 +1145,7 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 </article>
 </details>
 <details class="resource" id="octoja-integrations.autotask" open>
-<summary><code>octoja.integrations.autotask</code><span class="count">14 methods</span><span class="src">src/octoja/resources/integrations/autotask.ts</span></summary>
+<summary><code>octoja.integrations.autotask</code><span class="count">15 methods</span><span class="src">src/octoja/resources/integrations/autotask.ts</span></summary>
 <p>Autotask integration: connection, settings, reference data, customer import and delivery<br>history.</p>
 <article class="method" data-search="octoja.integrations.autotask.testconnection(body: autotaskcheckconnectionbody): promise&lt;postintegrationsautotaskcheckconnectionresponse&gt; check the autotask connection using the supplied credentials. postintegrationsautotaskcheckconnection post /api/integrations/autotask/check-connection">
 <h4><code>octoja.integrations.autotask.testConnection(body: AutotaskCheckConnectionBody): Promise&lt;PostIntegrationsAutotaskCheckConnectionResponse&gt;</code></h4>
@@ -1201,6 +1217,11 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <p>Update the Autotask integration settings.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/integrations/autotask/settings</code></span><span class="sdk">SDK: <code>putIntegrationsAutotaskSettings</code></span></div>
 </article>
+<article class="method" data-search="octoja.integrations.autotask.matchedlocations(): promise&lt;getintegrationsautotaskmatchedlocationsresponse&gt; list autotask locations matched to octoja customers. getintegrationsautotaskmatchedlocations get /api/integrations/autotask/matched-locations">
+<h4><code>octoja.integrations.autotask.matchedLocations(): Promise&lt;GetIntegrationsAutotaskMatchedLocationsResponse&gt;</code></h4>
+<p>List Autotask locations matched to Octoja customers.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/integrations/autotask/matched-locations</code></span><span class="sdk">SDK: <code>getIntegrationsAutotaskMatchedLocations</code></span></div>
+</article>
 </details>
 <details class="resource" id="octoja-integrations.bitdefender" open>
 <summary><code>octoja.integrations.bitdefender</code><span class="count">7 methods</span><span class="src">src/octoja/resources/integrations/bitdefender.ts</span></summary>
@@ -1269,11 +1290,6 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <p>List Codemeta parties.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/integrations/codemeta/parties</code></span><span class="sdk">SDK: <code>getIntegrationsCodemetaParties</code></span></div>
 </article>
-<article class="method" data-search="octoja.integrations.codemeta.partylocations(partyid: string): promise&lt;getintegrationscodemetapartiesbypartyidlocationsresponse&gt; list locations for the codemeta party `partyid`. getintegrationscodemetapartiesbypartyidlocations get /api/integrations/codemeta/parties/{partyid}/locations">
-<h4><code>octoja.integrations.codemeta.partyLocations(partyId: string): Promise&lt;GetIntegrationsCodemetaPartiesByPartyidLocationsResponse&gt;</code></h4>
-<p>List locations for the Codemeta party `partyId`.</p>
-<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/integrations/codemeta/parties/{partyId}/locations</code></span><span class="sdk">SDK: <code>getIntegrationsCodemetaPartiesByPartyidLocations</code></span></div>
-</article>
 <article class="method" data-search="octoja.integrations.codemeta.tickettypes(): promise&lt;getintegrationscodemetatickettypesresponse&gt; list ticket types from the codemeta account. getintegrationscodemetatickettypes get /api/integrations/codemeta/ticket-types">
 <h4><code>octoja.integrations.codemeta.ticketTypes(): Promise&lt;GetIntegrationsCodemetaTicketTypesResponse&gt;</code></h4>
 <p>List ticket types from the Codemeta account.</p>
@@ -1299,9 +1315,14 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <p>Update the Codemeta integration settings.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/integrations/codemeta/settings</code></span><span class="sdk">SDK: <code>putIntegrationsCodemetaSettings</code></span></div>
 </article>
+<article class="method" data-search="octoja.integrations.codemeta.matchedlocations(): promise&lt;getintegrationscodemetamatchedlocationsresponse&gt; list codemeta locations matched to octoja customers. getintegrationscodemetamatchedlocations get /api/integrations/codemeta/matched-locations">
+<h4><code>octoja.integrations.codemeta.matchedLocations(): Promise&lt;GetIntegrationsCodemetaMatchedLocationsResponse&gt;</code></h4>
+<p>List Codemeta locations matched to Octoja customers.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/integrations/codemeta/matched-locations</code></span><span class="sdk">SDK: <code>getIntegrationsCodemetaMatchedLocations</code></span></div>
+</article>
 </details>
 <details class="resource" id="octoja-integrations.docbee" open>
-<summary><code>octoja.integrations.docbee</code><span class="count">13 methods</span><span class="src">src/octoja/resources/integrations/docbee.ts</span></summary>
+<summary><code>octoja.integrations.docbee</code><span class="count">14 methods</span><span class="src">src/octoja/resources/integrations/docbee.ts</span></summary>
 <p>DocBee integration: connection, settings, reference data, customer import and delivery<br>history.</p>
 <article class="method" data-search="octoja.integrations.docbee.testconnection(body: docbeecheckconnectionbody): promise&lt;postintegrationsdocbeecheckconnectionresponse&gt; check the docbee connection using the supplied credentials. postintegrationsdocbeecheckconnection post /api/integrations/docbee/check-connection">
 <h4><code>octoja.integrations.docbee.testConnection(body: DocbeeCheckConnectionBody): Promise&lt;PostIntegrationsDocbeeCheckConnectionResponse&gt;</code></h4>
@@ -1368,6 +1389,11 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <p>Update the DocBee integration settings.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/integrations/docbee/settings</code></span><span class="sdk">SDK: <code>putIntegrationsDocbeeSettings</code></span></div>
 </article>
+<article class="method" data-search="octoja.integrations.docbee.matchedlocations(): promise&lt;getintegrationsdocbeematchedlocationsresponse&gt; list docbee locations matched to octoja customers. getintegrationsdocbeematchedlocations get /api/integrations/docbee/matched-locations">
+<h4><code>octoja.integrations.docbee.matchedLocations(): Promise&lt;GetIntegrationsDocbeeMatchedLocationsResponse&gt;</code></h4>
+<p>List DocBee locations matched to Octoja customers.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/integrations/docbee/matched-locations</code></span><span class="sdk">SDK: <code>getIntegrationsDocbeeMatchedLocations</code></span></div>
+</article>
 </details>
 <details class="resource" id="octoja-integrations.freshservice" open>
 <summary><code>octoja.integrations.freshservice</code><span class="count">10 methods</span><span class="src">src/octoja/resources/integrations/freshservice.ts</span></summary>
@@ -1424,7 +1450,7 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 </article>
 </details>
 <details class="resource" id="octoja-integrations.halopsa" open>
-<summary><code>octoja.integrations.halopsa</code><span class="count">14 methods</span><span class="src">src/octoja/resources/integrations/halopsa.ts</span></summary>
+<summary><code>octoja.integrations.halopsa</code><span class="count">15 methods</span><span class="src">src/octoja/resources/integrations/halopsa.ts</span></summary>
 <p>HaloPSA integration: connection, settings, reference data, customer import and delivery<br>history.</p>
 <article class="method" data-search="octoja.integrations.halopsa.testconnection(body: halopsacheckconnectionbody): promise&lt;postintegrationshalopsacheckconnectionresponse&gt; check the halopsa connection using the supplied credentials. postintegrationshalopsacheckconnection post /api/integrations/halopsa/check-connection">
 <h4><code>octoja.integrations.halopsa.testConnection(body: HalopsaCheckConnectionBody): Promise&lt;PostIntegrationsHalopsaCheckConnectionResponse&gt;</code></h4>
@@ -1496,6 +1522,11 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <p>Update the HaloPSA integration settings.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/integrations/halopsa/settings</code></span><span class="sdk">SDK: <code>putIntegrationsHalopsaSettings</code></span></div>
 </article>
+<article class="method" data-search="octoja.integrations.halopsa.matchedlocations(): promise&lt;getintegrationshalopsamatchedlocationsresponse&gt; list halopsa locations matched to octoja customers. getintegrationshalopsamatchedlocations get /api/integrations/halopsa/matched-locations">
+<h4><code>octoja.integrations.halopsa.matchedLocations(): Promise&lt;GetIntegrationsHalopsaMatchedLocationsResponse&gt;</code></h4>
+<p>List HaloPSA locations matched to Octoja customers.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/integrations/halopsa/matched-locations</code></span><span class="sdk">SDK: <code>getIntegrationsHalopsaMatchedLocations</code></span></div>
+</article>
 </details>
 <details class="resource" id="octoja-integrations.hudu" open>
 <summary><code>octoja.integrations.hudu</code><span class="count">11 methods</span><span class="src">src/octoja/resources/integrations/hudu.ts</span></summary>
@@ -1562,7 +1593,7 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 
 </details>
 <details class="resource" id="octoja-integrations.inserve" open>
-<summary><code>octoja.integrations.inserve</code><span class="count">13 methods</span><span class="src">src/octoja/resources/integrations/inserve.ts</span></summary>
+<summary><code>octoja.integrations.inserve</code><span class="count">14 methods</span><span class="src">src/octoja/resources/integrations/inserve.ts</span></summary>
 <p>Inserve integration: connection, settings, customer import, delivery history and reference<br>data lookups.</p>
 <article class="method" data-search="octoja.integrations.inserve.testconnection(body: inservetestconnectionbody): promise&lt;postintegrationsinservecheckconnectionresponse&gt; check the connection to the inserve api with the supplied credentials. postintegrationsinservecheckconnection post /api/integrations/inserve/check-connection">
 <h4><code>octoja.integrations.inserve.testConnection(body: InserveTestConnectionBody): Promise&lt;PostIntegrationsInserveCheckConnectionResponse&gt;</code></h4>
@@ -1629,9 +1660,14 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <p>Update the Inserve integration settings.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/integrations/inserve/settings</code></span><span class="sdk">SDK: <code>putIntegrationsInserveSettings</code></span></div>
 </article>
+<article class="method" data-search="octoja.integrations.inserve.matchedlocations(): promise&lt;getintegrationsinservematchedlocationsresponse&gt; list inserve locations matched to octoja customers. getintegrationsinservematchedlocations get /api/integrations/inserve/matched-locations">
+<h4><code>octoja.integrations.inserve.matchedLocations(): Promise&lt;GetIntegrationsInserveMatchedLocationsResponse&gt;</code></h4>
+<p>List Inserve locations matched to Octoja customers.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/integrations/inserve/matched-locations</code></span><span class="sdk">SDK: <code>getIntegrationsInserveMatchedLocations</code></span></div>
+</article>
 </details>
 <details class="resource" id="octoja-integrations.itglue" open>
-<summary><code>octoja.integrations.itglue</code><span class="count">12 methods</span><span class="src">src/octoja/resources/integrations/itglue.ts</span></summary>
+<summary><code>octoja.integrations.itglue</code><span class="count">13 methods</span><span class="src">src/octoja/resources/integrations/itglue.ts</span></summary>
 <p>IT Glue integration: connection, settings, customer import, delivery history and reference<br>data lookups.</p>
 <article class="method" data-search="octoja.integrations.itglue.testconnection(body: itgluetestconnectionbody): promise&lt;postintegrationsitgluecheckconnectionresponse&gt; check the connection to the it glue api with the supplied credentials. postintegrationsitgluecheckconnection post /api/integrations/itglue/check-connection">
 <h4><code>octoja.integrations.itglue.testConnection(body: ItglueTestConnectionBody): Promise&lt;PostIntegrationsItglueCheckConnectionResponse&gt;</code></h4>
@@ -1692,6 +1728,11 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <h4><code>octoja.integrations.itglue.updateSettings(body: ItglueUpdateSettingsBody): Promise&lt;void&gt;</code></h4>
 <p>Update the IT Glue integration settings.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/integrations/itglue/settings</code></span><span class="sdk">SDK: <code>putIntegrationsItglueSettings</code></span></div>
+</article>
+<article class="method" data-search="octoja.integrations.itglue.matchedlocations(): promise&lt;getintegrationsitgluematchedlocationsresponse&gt; list it glue locations matched to octoja customers. getintegrationsitgluematchedlocations get /api/integrations/itglue/matched-locations">
+<h4><code>octoja.integrations.itglue.matchedLocations(): Promise&lt;GetIntegrationsItglueMatchedLocationsResponse&gt;</code></h4>
+<p>List IT Glue locations matched to Octoja customers.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/integrations/itglue/matched-locations</code></span><span class="sdk">SDK: <code>getIntegrationsItglueMatchedLocations</code></span></div>
 </article>
 </details>
 <details class="resource" id="octoja-integrations.jira" open>
@@ -1862,7 +1903,7 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 </article>
 </details>
 <details class="resource" id="octoja-integrations.odoo" open>
-<summary><code>octoja.integrations.odoo</code><span class="count">12 methods</span><span class="src">src/octoja/resources/integrations/odoo.ts</span></summary>
+<summary><code>octoja.integrations.odoo</code><span class="count">13 methods</span><span class="src">src/octoja/resources/integrations/odoo.ts</span></summary>
 <p>Odoo integration: connection, settings, customer import, delivery history and reference data<br>lookups.</p>
 <article class="method" data-search="octoja.integrations.odoo.testconnection(body: odootestconnectionbody): promise&lt;postintegrationsodoocheckconnectionresponse&gt; check the connection to the odoo api with the supplied credentials. postintegrationsodoocheckconnection post /api/integrations/odoo/check-connection">
 <h4><code>octoja.integrations.odoo.testConnection(body: OdooTestConnectionBody): Promise&lt;PostIntegrationsOdooCheckConnectionResponse&gt;</code></h4>
@@ -1923,6 +1964,11 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <h4><code>octoja.integrations.odoo.updateSettings(body: OdooUpdateSettingsBody): Promise&lt;void&gt;</code></h4>
 <p>Update the Odoo integration settings.</p>
 <div class="meta"><span class="ep"><span class="badge put">PUT</span><code>/api/integrations/odoo/settings</code></span><span class="sdk">SDK: <code>putIntegrationsOdooSettings</code></span></div>
+</article>
+<article class="method" data-search="octoja.integrations.odoo.matchedlocations(): promise&lt;getintegrationsodoomatchedlocationsresponse&gt; list odoo locations matched to octoja customers. getintegrationsodoomatchedlocations get /api/integrations/odoo/matched-locations">
+<h4><code>octoja.integrations.odoo.matchedLocations(): Promise&lt;GetIntegrationsOdooMatchedLocationsResponse&gt;</code></h4>
+<p>List Odoo locations matched to Octoja customers.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/integrations/odoo/matched-locations</code></span><span class="sdk">SDK: <code>getIntegrationsOdooMatchedLocations</code></span></div>
 </article>
 </details>
 <details class="resource" id="octoja-integrations.securepoint" open>
@@ -2461,6 +2507,175 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/settings/mcp/clients/{id}</code></span><span class="sdk">SDK: <code>deleteSettingsMcpClientsById</code></span></div>
 </article>
 </details>
+<details class="resource" id="octoja-mdm" open>
+<summary><code>octoja.mdm</code><span class="count">33 methods</span><span class="src">src/octoja/resources/mdm.ts</span></summary>
+<p>Mobile device management (Apple MDM): status, enrollments, device commands,<br>managed apps, assisted enrollment, APNs push certificates, DEP (Apple<br>Business Manager) and VPP.</p>
+<article class="method" data-search="octoja.mdm.status(): promise&lt;getmdmstatusresponse&gt; read the mdm feature status of this instance (e.g. vendor certificate availability). getmdmstatus get /api/mdm/status">
+<h4><code>octoja.mdm.status(): Promise&lt;GetMdmStatusResponse&gt;</code></h4>
+<p>Read the MDM feature status of this instance (e.g. vendor certificate availability).</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/status</code></span><span class="sdk">SDK: <code>getMdmStatus</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.policyfields(): promise&lt;getmdmpolicyfieldsresponse&gt; list the mdm policy fields available for config packages. getmdmpolicyfields get /api/mdm/policy-fields">
+<h4><code>octoja.mdm.policyFields(): Promise&lt;GetMdmPolicyFieldsResponse&gt;</code></h4>
+<p>List the MDM policy fields available for config packages.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/policy-fields</code></span><span class="sdk">SDK: <code>getMdmPolicyFields</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.createenrollment(body: createmdmenrollmentbody): promise&lt;postmdmenrollmentsresponse&gt; create an mdm enrollment (e.g. an enrollment profile for a customer). postmdmenrollments post /api/mdm/enrollments">
+<h4><code>octoja.mdm.createEnrollment(body: CreateMdmEnrollmentBody): Promise&lt;PostMdmEnrollmentsResponse&gt;</code></h4>
+<p>Create an MDM enrollment (e.g. an enrollment profile for a customer).</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/enrollments</code></span><span class="sdk">SDK: <code>postMdmEnrollments</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.get(assetid: string): promise&lt;getmdmdevicesbyassetidresponse&gt; read the mdm state of the device `assetid`. getmdmdevicesbyassetid get /api/mdm/devices/{assetid}">
+<h4><code>octoja.mdm.devices.get(assetId: string): Promise&lt;GetMdmDevicesByAssetidResponse&gt;</code></h4>
+<p>Read the MDM state of the device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/devices/{assetId}</code></span><span class="sdk">SDK: <code>getMdmDevicesByAssetid</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.commands(assetid: string, query?: mdmcommandhistoryquery): promise&lt;getmdmdevicesbyassetidcommandsresponse&gt; list the mdm command history of device `assetid`. getmdmdevicesbyassetidcommands get /api/mdm/devices/{assetid}/commands">
+<h4><code>octoja.mdm.devices.commands(assetId: string, query?: MdmCommandHistoryQuery): Promise&lt;GetMdmDevicesByAssetidCommandsResponse&gt;</code></h4>
+<p>List the MDM command history of device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/devices/{assetId}/commands</code></span><span class="sdk">SDK: <code>getMdmDevicesByAssetidCommands</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.sendcommand(assetid: string, body: sendmdmcommandbody): promise&lt;postmdmdevicesbyassetidcommandsresponse&gt; send an mdm command to device `assetid`. postmdmdevicesbyassetidcommands post /api/mdm/devices/{assetid}/commands">
+<h4><code>octoja.mdm.devices.sendCommand(assetId: string, body: SendMdmCommandBody): Promise&lt;PostMdmDevicesByAssetidCommandsResponse&gt;</code></h4>
+<p>Send an MDM command to device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/devices/{assetId}/commands</code></span><span class="sdk">SDK: <code>postMdmDevicesByAssetidCommands</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.cancelcommand(assetid: string, commandid: string): promise&lt;postmdmdevicesbyassetidcommandsbycommandidcancelresponse&gt; cancel the pending mdm command `commandid` of device `assetid`. postmdmdevicesbyassetidcommandsbycommandidcancel post /api/mdm/devices/{assetid}/commands/{commandid}/cancel">
+<h4><code>octoja.mdm.devices.cancelCommand(assetId: string, commandId: string): Promise&lt;PostMdmDevicesByAssetidCommandsByCommandidCancelResponse&gt;</code></h4>
+<p>Cancel the pending MDM command `commandId` of device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/devices/{assetId}/commands/{commandId}/cancel</code></span><span class="sdk">SDK: <code>postMdmDevicesByAssetidCommandsByCommandidCancel</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.wipepin(assetid: string, commandid: string): promise&lt;getmdmdevicesbyassetidcommandsbycommandidwipepinresponse&gt; read the unlock pin of the wipe command `commandid` sent to device `assetid`. getmdmdevicesbyassetidcommandsbycommandidwipepin get /api/mdm/devices/{assetid}/commands/{commandid}/wipe-pin">
+<h4><code>octoja.mdm.devices.wipePin(assetId: string, commandId: string): Promise&lt;GetMdmDevicesByAssetidCommandsByCommandidWipePinResponse&gt;</code></h4>
+<p>Read the unlock PIN of the wipe command `commandId` sent to device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/devices/{assetId}/commands/{commandId}/wipe-pin</code></span><span class="sdk">SDK: <code>getMdmDevicesByAssetidCommandsByCommandidWipePin</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.wipe(assetid: string, body: wipemdmdevicebody): promise&lt;postmdmdevicesbyassetidwiperesponse&gt; wipe device `assetid` (requires explicit confirmation in the body). postmdmdevicesbyassetidwipe post /api/mdm/devices/{assetid}/wipe">
+<h4><code>octoja.mdm.devices.wipe(assetId: string, body: WipeMdmDeviceBody): Promise&lt;PostMdmDevicesByAssetidWipeResponse&gt;</code></h4>
+<p>Wipe device `assetId` (requires explicit confirmation in the body).</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/devices/{assetId}/wipe</code></span><span class="sdk">SDK: <code>postMdmDevicesByAssetidWipe</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.replacementprofile(assetid: string, body: createmdmreplacementprofilebody): promise&lt;postmdmdevicesbyassetidreplacementprofileresponse&gt; download a replacement enrollment profile for device `assetid`. postmdmdevicesbyassetidreplacementprofile post /api/mdm/devices/{assetid}/replacement-profile">
+<h4><code>octoja.mdm.devices.replacementProfile(assetId: string, body: CreateMdmReplacementProfileBody): Promise&lt;PostMdmDevicesByAssetidReplacementProfileResponse&gt;</code></h4>
+<p>Download a replacement enrollment profile for device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/devices/{assetId}/replacement-profile</code></span><span class="sdk">SDK: <code>postMdmDevicesByAssetidReplacementProfile</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.managedapps(assetid: string): promise&lt;getmdmdevicesbyassetidmanagedappsresponse&gt; list the mdm-managed apps installed on device `assetid`. getmdmdevicesbyassetidmanagedapps get /api/mdm/devices/{assetid}/managed-apps">
+<h4><code>octoja.mdm.devices.managedApps(assetId: string): Promise&lt;GetMdmDevicesByAssetidManagedAppsResponse&gt;</code></h4>
+<p>List the MDM-managed apps installed on device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/devices/{assetId}/managed-apps</code></span><span class="sdk">SDK: <code>getMdmDevicesByAssetidManagedApps</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.uninstallapp(assetid: string, body: mdmmanagedappactionbody): promise&lt;postmdmdevicesbyassetidmanagedappsuninstallresponse&gt; uninstall a managed app from device `assetid`. postmdmdevicesbyassetidmanagedappsuninstall post /api/mdm/devices/{assetid}/managed-apps/uninstall">
+<h4><code>octoja.mdm.devices.uninstallApp(assetId: string, body: MdmManagedAppActionBody): Promise&lt;PostMdmDevicesByAssetidManagedAppsUninstallResponse&gt;</code></h4>
+<p>Uninstall a managed app from device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/devices/{assetId}/managed-apps/uninstall</code></span><span class="sdk">SDK: <code>postMdmDevicesByAssetidManagedAppsUninstall</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.devices.reclaimapplicense(assetid: string, body: mdmmanagedappactionbody): promise&lt;postmdmdevicesbyassetidmanagedappsreclaimlicenseresponse&gt; reclaim the vpp license of a managed app on device `assetid`. postmdmdevicesbyassetidmanagedappsreclaimlicense post /api/mdm/devices/{assetid}/managed-apps/reclaim-license">
+<h4><code>octoja.mdm.devices.reclaimAppLicense(assetId: string, body: MdmManagedAppActionBody): Promise&lt;PostMdmDevicesByAssetidManagedAppsReclaimLicenseResponse&gt;</code></h4>
+<p>Reclaim the VPP license of a managed app on device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/devices/{assetId}/managed-apps/reclaim-license</code></span><span class="sdk">SDK: <code>postMdmDevicesByAssetidManagedAppsReclaimLicense</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.assistedenrollment.get(assetid: string, attemptid: string): promise&lt;getmdmassistedenrollmentbyassetidbyattemptidresponse&gt; read the assisted enrollment attempt `attemptid` of device `assetid`. getmdmassistedenrollmentbyassetidbyattemptid get /api/mdm/assisted-enrollment/{assetid}/{attemptid}">
+<h4><code>octoja.mdm.assistedEnrollment.get(assetId: string, attemptId: string): Promise&lt;GetMdmAssistedEnrollmentByAssetidByAttemptidResponse&gt;</code></h4>
+<p>Read the assisted enrollment attempt `attemptId` of device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/assisted-enrollment/{assetId}/{attemptId}</code></span><span class="sdk">SDK: <code>getMdmAssistedEnrollmentByAssetidByAttemptid</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.assistedenrollment.profile(assetid: string, attemptid: string, body: downloadassistedmdmenrollmentbody): promise&lt;postmdmassistedenrollmentbyassetidbyattemptidprofileresponse&gt; download the enrollment profile for assisted enrollment attempt `attemptid` of device `assetid`. postmdmassistedenrollmentbyassetidbyattemptidprofile post /api/mdm/assisted-enrollment/{assetid}/{attemptid}/profile">
+<h4><code>octoja.mdm.assistedEnrollment.profile(assetId: string, attemptId: string, body: DownloadAssistedMdmEnrollmentBody): Promise&lt;PostMdmAssistedEnrollmentByAssetidByAttemptidProfileResponse&gt;</code></h4>
+<p>Download the enrollment profile for assisted enrollment attempt `attemptId` of device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/assisted-enrollment/{assetId}/{attemptId}/profile</code></span><span class="sdk">SDK: <code>postMdmAssistedEnrollmentByAssetidByAttemptidProfile</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.assistedenrollment.cancel(assetid: string, attemptid: string, body: cancelassistedmdmenrollmentbody): promise&lt;void&gt; cancel the assisted enrollment attempt `attemptid` of device `assetid`. postmdmassistedenrollmentbyassetidbyattemptidcancel post /api/mdm/assisted-enrollment/{assetid}/{attemptid}/cancel">
+<h4><code>octoja.mdm.assistedEnrollment.cancel(assetId: string, attemptId: string, body: CancelAssistedMdmEnrollmentBody): Promise&lt;void&gt;</code></h4>
+<p>Cancel the assisted enrollment attempt `attemptId` of device `assetId`.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/assisted-enrollment/{assetId}/{attemptId}/cancel</code></span><span class="sdk">SDK: <code>postMdmAssistedEnrollmentByAssetidByAttemptidCancel</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.pushcertificate.request(body: createpushcertificaterequestbody): promise&lt;postmdmapplepushcertificaterequestresponse&gt; create a certificate signing request for an apple push certificate (apns). postmdmapplepushcertificaterequest post /api/mdm/apple/push-certificate/request">
+<h4><code>octoja.mdm.pushCertificate.request(body: CreatePushCertificateRequestBody): Promise&lt;PostMdmApplePushCertificateRequestResponse&gt;</code></h4>
+<p>Create a certificate signing request for an Apple push certificate (APNs).</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/apple/push-certificate/request</code></span><span class="sdk">SDK: <code>postMdmApplePushCertificateRequest</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.pushcertificate.upload(body: uploadpushcertificatebody): promise&lt;void&gt; upload the apple push certificate (apns) issued by apple. postmdmapplepushcertificate post /api/mdm/apple/push-certificate">
+<h4><code>octoja.mdm.pushCertificate.upload(body: UploadPushCertificateBody): Promise&lt;void&gt;</code></h4>
+<p>Upload the Apple push certificate (APNs) issued by Apple.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/apple/push-certificate</code></span><span class="sdk">SDK: <code>postMdmApplePushCertificate</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.pushcertificate.remove(customerid: string): promise&lt;void&gt; remove the apple push certificate of customer `customerid`. deletemdmapplepushcertificatebycustomerid delete /api/mdm/apple/push-certificate/{customerid}">
+<h4><code>octoja.mdm.pushCertificate.remove(customerId: string): Promise&lt;void&gt;</code></h4>
+<p>Remove the Apple push certificate of customer `customerId`.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/mdm/apple/push-certificate/{customerId}</code></span><span class="sdk">SDK: <code>deleteMdmApplePushCertificateByCustomerid</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.connection(query?: depcustomerquery): promise&lt;getmdmappledepconnectionresponse&gt; read the apple business manager (dep) connection, optionally for one customer. getmdmappledepconnection get /api/mdm/apple/dep/connection">
+<h4><code>octoja.mdm.dep.connection(query?: DepCustomerQuery): Promise&lt;GetMdmAppleDepConnectionResponse&gt;</code></h4>
+<p>Read the Apple Business Manager (DEP) connection, optionally for one customer.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/apple/dep/connection</code></span><span class="sdk">SDK: <code>getMdmAppleDepConnection</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.createpublickey(body: createdeppublickeybody): promise&lt;postmdmappledeppublickeyresponse&gt; create the public key to upload to apple business manager when requesting a dep token. postmdmappledeppublickey post /api/mdm/apple/dep/public-key">
+<h4><code>octoja.mdm.dep.createPublicKey(body: CreateDepPublicKeyBody): Promise&lt;PostMdmAppleDepPublicKeyResponse&gt;</code></h4>
+<p>Create the public key to upload to Apple Business Manager when requesting a DEP token.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/apple/dep/public-key</code></span><span class="sdk">SDK: <code>postMdmAppleDepPublicKey</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.uploadtoken(body: uploaddeptokenbody): promise&lt;void&gt; upload the dep server token downloaded from apple business manager. postmdmappledeptoken post /api/mdm/apple/dep/token">
+<h4><code>octoja.mdm.dep.uploadToken(body: UploadDepTokenBody): Promise&lt;void&gt;</code></h4>
+<p>Upload the DEP server token downloaded from Apple Business Manager.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/apple/dep/token</code></span><span class="sdk">SDK: <code>postMdmAppleDepToken</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.remove(customerid: string): promise&lt;void&gt; remove the dep connection of customer `customerid`. deletemdmappledepbycustomerid delete /api/mdm/apple/dep/{customerid}">
+<h4><code>octoja.mdm.dep.remove(customerId: string): Promise&lt;void&gt;</code></h4>
+<p>Remove the DEP connection of customer `customerId`.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/mdm/apple/dep/{customerId}</code></span><span class="sdk">SDK: <code>deleteMdmAppleDepByCustomerid</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.devices(query?: depcustomerquery): promise&lt;getmdmappledepdevicesresponse&gt; list devices assigned via dep, optionally for one customer. getmdmappledepdevices get /api/mdm/apple/dep/devices">
+<h4><code>octoja.mdm.dep.devices(query?: DepCustomerQuery): Promise&lt;GetMdmAppleDepDevicesResponse&gt;</code></h4>
+<p>List devices assigned via DEP, optionally for one customer.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/apple/dep/devices</code></span><span class="sdk">SDK: <code>getMdmAppleDepDevices</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.assigndevices(body: assigndepdevicesbody): promise&lt;void&gt; assign dep devices to an enrollment profile. postmdmappledepdevicesassign post /api/mdm/apple/dep/devices/assign">
+<h4><code>octoja.mdm.dep.assignDevices(body: AssignDepDevicesBody): Promise&lt;void&gt;</code></h4>
+<p>Assign DEP devices to an enrollment profile.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/apple/dep/devices/assign</code></span><span class="sdk">SDK: <code>postMdmAppleDepDevicesAssign</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.sync(body: syncdepdevicesbody): promise&lt;postmdmappledepsyncresponse&gt; sync devices from apple business manager. postmdmappledepsync post /api/mdm/apple/dep/sync">
+<h4><code>octoja.mdm.dep.sync(body: SyncDepDevicesBody): Promise&lt;PostMdmAppleDepSyncResponse&gt;</code></h4>
+<p>Sync devices from Apple Business Manager.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/apple/dep/sync</code></span><span class="sdk">SDK: <code>postMdmAppleDepSync</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.profiles(query?: depcustomerquery): promise&lt;getmdmappledepprofilesresponse&gt; list dep enrollment profiles, optionally for one customer. getmdmappledepprofiles get /api/mdm/apple/dep/profiles">
+<h4><code>octoja.mdm.dep.profiles(query?: DepCustomerQuery): Promise&lt;GetMdmAppleDepProfilesResponse&gt;</code></h4>
+<p>List DEP enrollment profiles, optionally for one customer.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/apple/dep/profiles</code></span><span class="sdk">SDK: <code>getMdmAppleDepProfiles</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.saveprofile(body: savedepprofilebody): promise&lt;void&gt; create or update a dep enrollment profile. postmdmappledepprofile post /api/mdm/apple/dep/profile">
+<h4><code>octoja.mdm.dep.saveProfile(body: SaveDepProfileBody): Promise&lt;void&gt;</code></h4>
+<p>Create or update a DEP enrollment profile.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/apple/dep/profile</code></span><span class="sdk">SDK: <code>postMdmAppleDepProfile</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.dep.removeprofile(profileid: string): promise&lt;void&gt; delete the dep enrollment profile `profileid`. deletemdmappledepprofilesbyprofileid delete /api/mdm/apple/dep/profiles/{profileid}">
+<h4><code>octoja.mdm.dep.removeProfile(profileId: string): Promise&lt;void&gt;</code></h4>
+<p>Delete the DEP enrollment profile `profileId`.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/mdm/apple/dep/profiles/{profileId}</code></span><span class="sdk">SDK: <code>deleteMdmAppleDepProfilesByProfileid</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.vpp.upload(body: uploadvpptokenbody): promise&lt;postmdmapplevppresponse&gt; upload an apple volume purchase program (vpp) content token. postmdmapplevpp post /api/mdm/apple/vpp">
+<h4><code>octoja.mdm.vpp.upload(body: UploadVppTokenBody): Promise&lt;PostMdmAppleVppResponse&gt;</code></h4>
+<p>Upload an Apple Volume Purchase Program (VPP) content token.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/apple/vpp</code></span><span class="sdk">SDK: <code>postMdmAppleVpp</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.vpp.remove(customerid: string): promise&lt;void&gt; remove the vpp token of customer `customerid`. deletemdmapplevppbycustomerid delete /api/mdm/apple/vpp/{customerid}">
+<h4><code>octoja.mdm.vpp.remove(customerId: string): Promise&lt;void&gt;</code></h4>
+<p>Remove the VPP token of customer `customerId`.</p>
+<div class="meta"><span class="ep"><span class="badge del">DELETE</span><code>/api/mdm/apple/vpp/{customerId}</code></span><span class="sdk">SDK: <code>deleteMdmAppleVppByCustomerid</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.vpp.apps(query?: vppcustomerquery): promise&lt;getmdmapplevppappsresponse&gt; list apps licensed via vpp, optionally for one customer. getmdmapplevppapps get /api/mdm/apple/vpp/apps">
+<h4><code>octoja.mdm.vpp.apps(query?: VppCustomerQuery): Promise&lt;GetMdmAppleVppAppsResponse&gt;</code></h4>
+<p>List apps licensed via VPP, optionally for one customer.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/mdm/apple/vpp/apps</code></span><span class="sdk">SDK: <code>getMdmAppleVppApps</code></span></div>
+</article>
+<article class="method" data-search="octoja.mdm.vpp.sync(body: syncvppappsbody): promise&lt;postmdmapplevppsyncresponse&gt; sync licensed apps from apple vpp. postmdmapplevppsync post /api/mdm/apple/vpp/sync">
+<h4><code>octoja.mdm.vpp.sync(body: SyncVppAppsBody): Promise&lt;PostMdmAppleVppSyncResponse&gt;</code></h4>
+<p>Sync licensed apps from Apple VPP.</p>
+<div class="meta"><span class="ep"><span class="badge post">POST</span><code>/api/mdm/apple/vpp/sync</code></span><span class="sdk">SDK: <code>postMdmAppleVppSync</code></span></div>
+</article>
+</details>
 <details class="resource" id="octoja-mobileNotificationGroups" open>
 <summary><code>octoja.mobileNotificationGroups</code><span class="count">5 methods</span><span class="src">src/octoja/resources/mobileNotificationGroups.ts</span></summary>
 <p>Mobile notification groups: CRUD and delivery history.</p>
@@ -2643,7 +2858,7 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 </article>
 </details>
 <details class="resource" id="octoja-patchManagement" open>
-<summary><code>octoja.patchManagement</code><span class="count">34 methods</span><span class="src">src/octoja/resources/patchManagement.ts</span></summary>
+<summary><code>octoja.patchManagement</code><span class="count">36 methods</span><span class="src">src/octoja/resources/patchManagement.ts</span></summary>
 <p>Patch management: update catalog, patch cycles, patch policies, global<br>approvals, blocked updates and safeguard overrides.</p>
 <article class="method" data-search="octoja.patchmanagement.assets.patchstatus(assetid: string): promise&lt;getassetsbyassetidpatchstatusresponse&gt; patch status of the asset identified by `assetid`. getassetsbyassetidpatchstatus get /api/assets/{assetid}/patch-status">
 <h4><code>octoja.patchManagement.assets.patchStatus(assetId: string): Promise&lt;GetAssetsByAssetidPatchStatusResponse&gt;</code></h4>
@@ -2699,6 +2914,16 @@ returned access token on the client. postauthoidctotp post /api/auth/oidc/totp">
 <h4><code>octoja.patchManagement.cycles.resultsSummary(id: string): Promise&lt;GetPatchCyclesByIdResultsSummaryResponse&gt;</code></h4>
 <p>Summary of the results of the patch cycle identified by `id`.</p>
 <div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/patch-cycles/{id}/results/summary</code></span><span class="sdk">SDK: <code>getPatchCyclesByIdResultsSummary</code></span></div>
+</article>
+<article class="method" data-search="octoja.patchmanagement.cycles.resultsfailures(id: string): promise&lt;getpatchcyclesbyidresultsfailuresresponse&gt; failed updates of the patch cycle identified by `id`, grouped by failure. getpatchcyclesbyidresultsfailures get /api/patch-cycles/{id}/results/failures">
+<h4><code>octoja.patchManagement.cycles.resultsFailures(id: string): Promise&lt;GetPatchCyclesByIdResultsFailuresResponse&gt;</code></h4>
+<p>Failed updates of the patch cycle identified by `id`, grouped by failure.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/patch-cycles/{id}/results/failures</code></span><span class="sdk">SDK: <code>getPatchCyclesByIdResultsFailures</code></span></div>
+</article>
+<article class="method" data-search="octoja.patchmanagement.cycles.resultsfaileddevices(id: string, query?: patchcyclefaileddevicesquery): promise&lt;getpatchcyclesbyidresultsfailuresdevicesresponse&gt; devices that failed in the patch cycle identified by `id`, optionally filtered by failure `key`. getpatchcyclesbyidresultsfailuresdevices get /api/patch-cycles/{id}/results/failures/devices">
+<h4><code>octoja.patchManagement.cycles.resultsFailedDevices(id: string, query?: PatchCycleFailedDevicesQuery): Promise&lt;GetPatchCyclesByIdResultsFailuresDevicesResponse&gt;</code></h4>
+<p>Devices that failed in the patch cycle identified by `id`, optionally filtered by failure `key`.</p>
+<div class="meta"><span class="ep"><span class="badge get">GET</span><code>/api/patch-cycles/{id}/results/failures/devices</code></span><span class="sdk">SDK: <code>getPatchCyclesByIdResultsFailuresDevices</code></span></div>
 </article>
 <article class="method" data-search="octoja.patchmanagement.cycles.adhoc(body: createadhocpatchcyclebody): promise&lt;postpatchcyclesadhocresponse&gt; create an ad-hoc patch cycle. postpatchcyclesadhoc post /api/patch-cycles/ad-hoc">
 <h4><code>octoja.patchManagement.cycles.adHoc(body: CreateAdHocPatchCycleBody): Promise&lt;PostPatchCyclesAdHocResponse&gt;</code></h4>

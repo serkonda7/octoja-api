@@ -66,6 +66,7 @@ export type AdComputerInfo = {
   organizationalUnit: null | string;
   enabled: boolean;
   lastLogonAt: null | string;
+  distinguishedName?: null | string;
 };
 
 export type AddAgentTicketCommentRequest = {
@@ -102,6 +103,7 @@ export type AdGroupInfo = {
   memberCount: number | string;
   organizationalUnit: null | string;
   distinguishedName?: null | string;
+  memberDistinguishedNames?: null | Array<string>;
 };
 
 export type AdGroupMemberInfo = {
@@ -152,6 +154,7 @@ export type AdUserInfo = {
   enabled: boolean;
   lastLogonAt: null | string;
   passwordLastSetAt: null | string;
+  distinguishedName?: null | string;
 };
 
 export type AgentCheckAssignmentResponse = {
@@ -176,6 +179,9 @@ export type AgentCheckExecutableInfo = {
   basicAuthUsername?: null | string;
   basicAuthPassword?: null | string;
   powerShellVersion?: null | string;
+  files?: null | {
+    [key: string]: string;
+  };
 };
 
 export type AgentConnectionTestResult = {
@@ -260,8 +266,8 @@ export type AgentManifest = {
 };
 
 export type AgentPatchUiPolicyResponse = {
-  blockUpdateUi: boolean;
-  isPatchManaged?: boolean;
+  isPatchManaged: boolean;
+  windowsUpdateAccess: WindowsUpdateAccess;
 };
 
 export type AgentProxmoxCreateSnapshotRequest = {
@@ -522,6 +528,7 @@ export type AlertChannelType = 'Webhook' | 'Teams' | 'Woasi' | 'Ticket' | 'Email
 export type AlertConfig = {
   name?: string;
   channels?: Array<AlertChannel>;
+  woasiAlertTexts?: null | WoasiAlertTexts;
   createdAt?: string;
   deleted?: boolean;
   deletedAt?: null | string;
@@ -560,6 +567,23 @@ export type AlertScheduleInput = {
 };
 
 export type AlertWindowMode = 'Count' | 'Time';
+
+export type AppleAdeMembershipStatus = 'NotConfigured' | 'TokenExpired' | 'IdentityUnverified' | 'InitialSyncIncomplete' | 'NeverSynced' | 'SnapshotStale' | 'Current';
+
+export type AppleLicenseReleaseState = 'Reserved' | 'Unconfirmed' | 'Released' | 'Failed' | 'Cancelled';
+
+export type AppleManagedAppDeploymentState = 'InstallRequired' | 'Queued' | 'Accepted' | 'InventoryRequired' | 'Installed' | 'Failed' | 'Unknown' | 'LicenseFailed' | 'LicenseUnconfirmed';
+
+export type AppleVppToken = {
+  customerId?: string;
+  organisationName?: null | string;
+  expiresAt?: null | string;
+  uploadedAt?: null | string;
+  lastSyncedAt?: null | string;
+  apps?: Array<VppApp>;
+  isConfigured?: boolean;
+  id?: string;
+};
 
 export type ApproveUpdateGloballyRequest = {
   updateId: string;
@@ -626,6 +650,7 @@ export type AssetBitLockerSnapshot = {
   lockStatus?: null | string;
   keyProtectorTypes?: null | Array<string>;
   recoveryPassword?: null | string;
+  recoveryPasswordProtectorId?: null | string;
 };
 
 export type AssetCheckManifest = {
@@ -666,6 +691,7 @@ export type AssetConfigPackageResponse = {
   softwareDeploymentCount: number | string;
   automationCount: number | string;
   managesAgentSettings: boolean;
+  managesMobileSettings: boolean;
 };
 
 export type AssetConnectedMonitorSnapshot = {
@@ -684,6 +710,10 @@ export type AssetCpuSnapshot = {
   maxClockSpeedMhz?: null | number | string;
   l2CacheBytes?: null | number | string;
   l3CacheBytes?: null | number | string;
+};
+
+export type AssetDeletionWarningsResponse = {
+  hasMacLockPin: boolean;
 };
 
 export type AssetDetailsResponse = {
@@ -812,12 +842,17 @@ export type AssetHeaderResponse = {
   hasBattery?: null | boolean;
   enrolledAt?: null | string;
   inventory?: null | AssetInventoryColumns;
+  managementSource?: ManagementSource;
+  mdmEnrollmentState?: MdmEnrollmentState;
+  udid?: null | string;
+  imei?: null | string;
   externalSource?: null | AssetExternalSource;
   customFields?: null | {
     [key: string]: unknown;
   };
   quickSupport?: boolean;
   customerReference?: null | string;
+  mdmLastCheckIn?: null | string;
 };
 
 export type AssetHealth = 'Ok' | 'Warning' | 'Critical';
@@ -917,6 +952,15 @@ export type AssetIdentitySnapshot = {
   loggedInUser?: null | string;
   loggedInUserDisplayName?: null | string;
   systemUuid?: null | string;
+  hyperVVirtualMachineId?: null | string;
+};
+
+export type AssetInstalledUpdateSnapshot = {
+  updateId?: string;
+  title?: string;
+  kbArticleIds?: Array<string>;
+  installedAt?: string;
+  installedBy?: null | string;
 };
 
 export type AssetInventoryChangeType = 'Software' | 'Services' | 'PendingUpdates' | 'LocalUsers' | 'NetworkAdapters' | 'Device' | 'Hardware' | 'Security';
@@ -964,6 +1008,7 @@ export type AssetInventoryHistoryEntryResponse = {
   localUsersRemoved: Array<string>;
   networkAdaptersAdded: Array<string>;
   networkAdaptersRemoved: Array<string>;
+  networkAdapterChanges: Array<FieldChange>;
   deviceChanges: Array<FieldChange>;
   hardwareChanges: Array<FieldChange>;
   lywandChanged: boolean;
@@ -978,6 +1023,8 @@ export type AssetInventoryPatch = {
   servicesRemoved?: null | Array<string>;
   pendingUpdatesAdded?: null | Array<AssetPendingUpdateSnapshot>;
   pendingUpdatesRemoved?: null | Array<string>;
+  installedUpdatesAdded?: null | Array<AssetInstalledUpdateSnapshot>;
+  installedUpdatesRemoved?: null | Array<string>;
   localUsersAdded?: null | Array<AssetLocalUserSnapshot>;
   localUsersRemoved?: null | Array<string>;
   localAdministrators?: null | AssetLocalAdministratorsSnapshot;
@@ -1006,6 +1053,7 @@ export type AssetInventorySnapshot = {
   installedSoftware?: null | Array<AssetSoftwareSnapshot>;
   services?: null | Array<AssetServiceSnapshot>;
   pendingUpdates?: null | Array<AssetPendingUpdateSnapshot>;
+  installedUpdates?: null | Array<AssetInstalledUpdateSnapshot>;
   users?: null | AssetUsersSnapshot;
   networkAdapters?: null | Array<AssetNetworkAdapterSnapshot>;
   serverFeatures?: null | Array<AssetServerFeatureSnapshot>;
@@ -1074,7 +1122,7 @@ export type AssetLogSource = {
   sourceType: AssetLogSourceType;
 };
 
-export type AssetLogSourceType = 'WindowsPatchManagement' | 'SoftwareDeployment' | 'Task' | 'RealtimeAction' | 'DirectSession' | 'MacOSPatchManagement' | 'Configuration';
+export type AssetLogSourceType = 'WindowsPatchManagement' | 'SoftwareDeployment' | 'Task' | 'RealtimeAction' | 'DirectSession' | 'MacOSPatchManagement' | 'Configuration' | 'Mdm';
 
 export type AssetLywandSnapshot = {
   identifier?: null | string;
@@ -1412,6 +1460,37 @@ export type AssetVmwareSettings = {
   verifySsl?: null | boolean;
 };
 
+export type AssignDepDevicesRequest = {
+  customerId: string;
+  serialNumbers: Array<string>;
+  profileId?: null | string;
+};
+
+export type AssistedMdmEnrollmentAgentStatusResponse = {
+  canEnroll: boolean;
+  isEnrolled: boolean;
+};
+
+export type AssistedMdmEnrollmentResponse = {
+  assetId: string;
+  attemptId: string;
+  deviceName: string;
+  customerName: string;
+  siteName: null | string;
+  serialNumber: string;
+  expiresAt: string;
+  profileDownloaded: boolean;
+  isEnrolled: boolean;
+  isCancelled: boolean;
+  isExpired: boolean;
+};
+
+export type AssistedMdmEnrollmentStartResponse = {
+  attemptId: string;
+  authorizationUrl: string;
+  expiresAt: string;
+};
+
 export type AudioAsset = {
   contentType?: string;
   fileName?: string;
@@ -1448,6 +1527,7 @@ export type AuditSourceType = 'EnrollmentSettings' | 'Branding' | 'ConfigPackage
 export type AuthenticationSettings = {
   ssoOnly?: boolean;
   requireTotp?: boolean;
+  skipTotpForSso?: boolean;
   allowedNetworks?: Array<string>;
   disabledOidcProviders?: Array<string>;
 };
@@ -1470,7 +1550,7 @@ export type Automation = {
   id?: string;
 };
 
-export type AutomationActionKind = 'RunScript' | 'InstallSoftware' | 'RestartDevice' | 'ShutdownDevice' | 'SendWebhook' | 'SendTeamsMessage' | 'CreateTicket' | 'EnsureLywandAgent' | 'ManageTag' | 'WriteCustomField' | 'EnableBitLocker' | 'CreateUserAccount' | 'WakeDevice' | 'EnsureBitdefenderAgent' | 'SendUserNotification' | 'PromptUser' | 'ManageService' | 'SetRegistryValue' | 'DisableLocalUser' | 'KillProcess' | 'SetMaintenanceMode' | 'UpdateTicket' | 'DeployBrowserExtensions' | 'UninstallSoftware';
+export type AutomationActionKind = 'RunScript' | 'InstallSoftware' | 'RestartDevice' | 'ShutdownDevice' | 'SendWebhook' | 'SendTeamsMessage' | 'CreateTicket' | 'EnsureLywandAgent' | 'ManageTag' | 'WriteCustomField' | 'EnableBitLocker' | 'CreateUserAccount' | 'WakeDevice' | 'EnsureBitdefenderAgent' | 'SendUserNotification' | 'PromptUser' | 'ManageService' | 'SetRegistryValue' | 'DisableLocalUser' | 'KillProcess' | 'SetMaintenanceMode' | 'UpdateTicket' | 'DeployBrowserExtensions' | 'UninstallSoftware' | 'Pause';
 
 export type AutomationAgentActionKind = 'RunScript' | 'InstallSoftware' | 'PowerAction' | 'ManageService';
 
@@ -1590,6 +1670,7 @@ export type AutomationStep = {
   maintenance?: null | MaintenanceActionConfig;
   updateTicket?: null | UpdateTicketActionConfig;
   browserExtensions?: null | DeployBrowserExtensionsConfig;
+  pause?: null | PauseActionConfig;
   condition?: null | AutomationStepCondition;
   failureBehavior?: StepFailureBehavior;
   offlineBehavior?: StepOfflineBehavior;
@@ -1625,7 +1706,7 @@ export type AutomationStepLateResult = {
   errorDetails?: null | string;
 };
 
-export type AutomationStepMessageKey = 'Interrupted' | 'DeviceOffline' | 'DeviceDisconnected' | 'ActionTimedOut' | 'AgentActionUnsupported' | 'ActionFailed' | 'UnknownAction' | 'NotificationTimedOut' | 'NotificationFailed' | 'WebhookNotSelected' | 'WebhookNotFound' | 'WebhookDisabled' | 'TeamsNotSelected' | 'TeamsNotFound' | 'TeamsDisabled' | 'LywandNotConnected' | 'LywandCustomerNotMatched' | 'LywandApiUnavailable' | 'LywandLicenseKeyUnavailable' | 'LywandUnsupportedOs' | 'TagNotSpecified' | 'InvalidTargetAsset' | 'TargetAssetNotFound' | 'CustomFieldNotSelected' | 'CustomFieldNotFound' | 'CustomFieldValueInvalid' | 'BitLockerUnsupportedOs' | 'UserAccountNameInvalid' | 'UserAccountPasswordInvalid' | 'WakeDeviceMissingTopology' | 'WakeDeviceAlreadyOnline' | 'WakeDeviceNoMatchingRelay' | 'WakeDeviceIncompatibleRelays' | 'WakeDeviceAttemptsExhausted' | 'BitdefenderNotConnected' | 'BitdefenderCustomerNotMatched' | 'BitdefenderApiUnavailable' | 'BitdefenderPackageNotFound' | 'BitdefenderPackageAmbiguous' | 'BitdefenderInstallLinkUnavailable' | 'BitdefenderUnsupportedOs' | 'TargetCustomerNotFound' | 'UserNotificationDelivered' | 'UserNotificationNoInteractiveUser' | 'UserNotificationTitleRequired' | 'UserNotificationMessageRequired' | 'UserPromptAnsweredYes' | 'UserPromptAnsweredNo' | 'UserPromptCancelled' | 'UserPromptTimedOut' | 'UserPromptTitleRequired' | 'UserPromptMessageRequired' | 'ServiceNameRequired' | 'ServiceStarted' | 'ServiceStopped' | 'ServiceRestarted' | 'ServiceStartTypeChanged' | 'RegistryPathRequired' | 'RegistryValueInvalid' | 'RegistryValueSet' | 'RegistryNotSupportedOnPlatform' | 'RegistryAccessDenied' | 'LocalUserNameRequired' | 'LocalUserDisabled' | 'LocalUserProtectedAccount' | 'ProcessNameRequired' | 'ProcessKilled' | 'ProcessNotRunning' | 'ProcessKillFailed' | 'InvalidTargetTicket' | 'TargetTicketNotFound' | 'DeviceDidNotRestart' | 'SoftwareNameRequired' | 'SoftwareUninstalled' | 'SoftwareUninstalledRebootRequired' | 'SoftwareUninstallNotSupportedOnPlatform' | 'SoftwareUninstallNotFound' | 'SoftwareUninstallNoSilentMethod' | 'SoftwareUninstallUserNotSignedIn' | 'SoftwareUninstallFailed' | 'SoftwareUninstallTimedOut' | 'SoftwareUninstallStillPresent' | 'SoftwareUninstallNoUninstaller' | 'ActionCancelled';
+export type AutomationStepMessageKey = 'Interrupted' | 'DeviceOffline' | 'DeviceDisconnected' | 'ActionTimedOut' | 'AgentActionUnsupported' | 'ActionFailed' | 'UnknownAction' | 'NotificationTimedOut' | 'NotificationFailed' | 'WebhookNotSelected' | 'WebhookNotFound' | 'WebhookDisabled' | 'TeamsNotSelected' | 'TeamsNotFound' | 'TeamsDisabled' | 'LywandNotConnected' | 'LywandCustomerNotMatched' | 'LywandApiUnavailable' | 'LywandLicenseKeyUnavailable' | 'LywandUnsupportedOs' | 'TagNotSpecified' | 'InvalidTargetAsset' | 'TargetAssetNotFound' | 'CustomFieldNotSelected' | 'CustomFieldNotFound' | 'CustomFieldValueInvalid' | 'BitLockerUnsupportedOs' | 'UserAccountNameInvalid' | 'UserAccountPasswordInvalid' | 'WakeDeviceMissingTopology' | 'WakeDeviceAlreadyOnline' | 'WakeDeviceNoMatchingRelay' | 'WakeDeviceIncompatibleRelays' | 'WakeDeviceAttemptsExhausted' | 'BitdefenderNotConnected' | 'BitdefenderCustomerNotMatched' | 'BitdefenderApiUnavailable' | 'BitdefenderPackageNotFound' | 'BitdefenderPackageAmbiguous' | 'BitdefenderInstallLinkUnavailable' | 'BitdefenderUnsupportedOs' | 'TargetCustomerNotFound' | 'UserNotificationDelivered' | 'UserNotificationNoInteractiveUser' | 'UserNotificationTitleRequired' | 'UserNotificationMessageRequired' | 'UserPromptAnsweredYes' | 'UserPromptAnsweredNo' | 'UserPromptCancelled' | 'UserPromptTimedOut' | 'UserPromptTitleRequired' | 'UserPromptMessageRequired' | 'ServiceNameRequired' | 'ServiceStarted' | 'ServiceStopped' | 'ServiceRestarted' | 'ServiceStartTypeChanged' | 'RegistryPathRequired' | 'RegistryValueInvalid' | 'RegistryValueSet' | 'RegistryNotSupportedOnPlatform' | 'RegistryAccessDenied' | 'LocalUserNameRequired' | 'LocalUserDisabled' | 'LocalUserProtectedAccount' | 'ProcessNameRequired' | 'ProcessKilled' | 'ProcessNotRunning' | 'ProcessKillFailed' | 'InvalidTargetTicket' | 'TargetTicketNotFound' | 'DeviceDidNotRestart' | 'SoftwareNameRequired' | 'SoftwareUninstalled' | 'SoftwareUninstalledRebootRequired' | 'SoftwareUninstallNotSupportedOnPlatform' | 'SoftwareUninstallNotFound' | 'SoftwareUninstallNoSilentMethod' | 'SoftwareUninstallUserNotSignedIn' | 'SoftwareUninstallFailed' | 'SoftwareUninstallTimedOut' | 'SoftwareUninstallStillPresent' | 'SoftwareUninstallNoUninstaller' | 'ActionCancelled' | 'ConditionNotMet';
 
 export type AutomationStepRun = {
   stepId?: string;
@@ -1736,6 +1817,11 @@ export type AutotaskIntegrationResponse = {
   consecutiveFailures: number | string;
   lastSuccessAt: null | string;
   lastDeliveryAt: null | string;
+};
+
+export type AutotaskMatchedLocations = {
+  customerId: string;
+  locations: Array<AutotaskCompanyLocation>;
 };
 
 export type AutotaskPicklistValue = {
@@ -1950,6 +2036,10 @@ export type BulkSetMaintenanceResponse = {
   updatedCount: number | string;
 };
 
+export type CancelAssistedMdmEnrollmentRequest = {
+  [key: string]: unknown;
+};
+
 export type ChangeMyPasswordRequest = {
   currentPassword: string;
   newPassword: string;
@@ -2038,6 +2128,9 @@ export type CheckExecutableDefinition = {
   fileType?: CheckFileType;
   executionType?: CheckExecutionType;
   powerShellVersion?: PowerShellVersion;
+  files?: null | {
+    [key: string]: string;
+  };
 };
 
 export type CheckExecutionLocation = 'Device' | 'Server';
@@ -2398,6 +2491,11 @@ export type CodemetaLocation = {
   isActive?: boolean;
 };
 
+export type CodemetaMatchedLocations = {
+  customerId: string;
+  locations: Array<CodemetaLocation>;
+};
+
 export type CodemetaParty = {
   _id: string;
   name: string;
@@ -2430,6 +2528,9 @@ export type CommunityReportAdvisory = {
   releaseDate?: null | string;
   flag?: null | string;
   summary?: null | string;
+  summaryTranslations?: {
+    [key: string]: string;
+  };
   sources?: Array<CommunityReportSource>;
 };
 
@@ -2512,6 +2613,7 @@ export type ConfigPackage = {
   automations?: Array<ConfigPackageAutomationLink>;
   agentSettings?: ConfigPackageAgentSettings;
   maintenanceWindows?: Array<MaintenanceWindow>;
+  mdmSettings?: null | MdmPlatformPolicySettings;
   deploymentSchedule?: null | string;
   createdAt?: string;
   deleted?: boolean;
@@ -2530,6 +2632,21 @@ export type ConfigPackageAgentSettings = {
   lockOnlyConsoleSessionOnTerminalServers?: boolean;
   uninstallProtection?: boolean;
   fileExplorerRequiresRemoteDesktop?: boolean;
+};
+
+export type ConfigPackageAppRemovalItem = {
+  target: ConfigPackageAppRemovalTarget;
+  deviceName: string;
+  appName: string;
+  awaitingFreshInventory: boolean;
+};
+
+export type ConfigPackageAppRemovalTarget = {
+  assetId: string;
+  customerId: string;
+  enrollmentId: string;
+  adamId: number | string;
+  bundleId: string;
 };
 
 export type ConfigPackageAssignmentRule = {
@@ -2577,6 +2694,7 @@ export type ConfigPackageCheckConfig = {
     [key: string]: unknown;
   };
   alertConfigId?: null | string;
+  woasiAlertTexts?: null | WoasiAlertTexts;
 };
 
 export type ConfigPackageCheckOverrideResponse = {
@@ -2610,6 +2728,7 @@ export type ConfigPackageResponse = {
   automations?: Array<ConfigPackageAutomationLink>;
   agentSettings?: ConfigPackageAgentSettings;
   maintenanceWindows?: Array<MaintenanceWindow>;
+  mdmSettings?: null | MdmPlatformPolicySettings;
   deploymentSchedule?: null | string;
   createdAt?: string;
   deleted?: boolean;
@@ -2840,6 +2959,7 @@ export type CreateAgentTicketRequest = {
 export type CreateAlertConfigRequest = {
   name: string;
   channels?: null | Array<AlertChannelInput>;
+  woasiAlertTexts?: null | WoasiAlertTexts;
 };
 
 export type CreateAutomationRequest = {
@@ -2861,6 +2981,7 @@ export type CreateConfigPackageRequest = {
   softwareDeployments?: null | Array<ConfigPackageSoftwareDeployment>;
   agentSettings?: null | ConfigPackageAgentSettings;
   maintenanceWindows?: null | Array<MaintenanceWindow>;
+  mdmSettings?: unknown;
 };
 
 export type CreateCustomCheckRepositoryCredentialRequest = {
@@ -2940,6 +3061,15 @@ export type CreateCustomPackageVersionResponse = {
   storageKey: string;
 };
 
+export type CreateDepPublicKeyRequest = {
+  [key: string]: unknown;
+};
+
+export type CreateDepPublicKeyResponse = {
+  certificatePem: string;
+  fileName: string;
+};
+
 export type CreateEmailRecipientRequest = {
   name: string;
   addresses: Array<string>;
@@ -2971,11 +3101,13 @@ export type CreateEventLogExportSessionRequest = {
   keyword?: null | string;
   xml?: boolean;
   source?: null | string;
+  receiveWindowBytes?: null | number;
 };
 
 export type CreateFileDownloadSessionRequest = {
   paths: Array<string>;
   accessContext?: RemoteFileSystemAccessContext;
+  receiveWindowBytes?: null | number;
 };
 
 export type CreateFileUploadSessionRequest = {
@@ -3007,7 +3139,7 @@ export type CreateLocalUserRequest = {
 };
 
 export type CreateLogDownloadSessionRequest = {
-  [key: string]: unknown;
+  receiveWindowBytes?: null | number;
 };
 
 export type CreateManualTimeEntryRequest = {
@@ -3016,6 +3148,25 @@ export type CreateManualTimeEntryRequest = {
   endedAt: string;
   assetId?: null | string;
   note?: null | string;
+};
+
+export type CreateMdmEnrollmentRequest = {
+  platform: MdmPlatform;
+  customerId?: null | string;
+  customerSiteId?: null | string;
+  expiresAt?: null | UpdateValueOfDateTimeOffset;
+};
+
+export type CreateMdmEnrollmentResponse = {
+  id: string;
+  token: string;
+  platform: MdmPlatform;
+  enrollmentUrl: null | string;
+  expiresAt: null | string;
+};
+
+export type CreateMdmReplacementEnrollmentRequest = {
+  enrollmentId: string;
 };
 
 export type CreateMobileNotificationGroupRequest = {
@@ -3041,10 +3192,11 @@ export type CreatePatchPolicyRequest = {
   exclusions?: null | Array<PatchExclusionRule>;
   timeZoneId?: null | string;
   cloneFromTemplateId?: null | string;
-  disableWindowsUpdateUi?: null | boolean;
+  windowsUpdateAccess?: null | WindowsUpdateAccess;
   approvalMode?: null | PatchApprovalMode;
   autoApprovalRules?: null | Array<PatchApprovalRule>;
   excludeKnownProblems?: null | boolean;
+  excludePreviewUpdates?: null | boolean;
   automaticMaintenanceMode?: null | boolean;
   cloneFromPatchPolicyId?: null | string;
 };
@@ -3060,12 +3212,24 @@ export type CreatePatchRingRequest = {
   rebootDeferralMinutes?: null | number | string;
   promptResponseTimeoutMinutes?: number | string;
   keepFinalRestartPrompt?: null | boolean;
+  catchUpMissedDevices?: boolean;
+  actionAfterPatching?: null | PatchActionAfterPatching;
 };
 
 export type CreatePatchScheduleRequest = {
   cron: null | string;
   durationMinutes: number | string;
   offsetDays: number | string;
+};
+
+export type CreatePushCertificateRequestRequest = {
+  appleId: string;
+  customerId: string;
+};
+
+export type CreatePushCertificateRequestResponse = {
+  signedRequestBase64: string;
+  fileName: string;
 };
 
 export type CreateRegistryKeyRequest = {
@@ -3291,7 +3455,6 @@ export type CustomerDashboardResponse = {
   networkDeviceCount: number | string;
   warningCount: number | string;
   criticalCount: number | string;
-  alarmHistory: Array<AlarmHistoryDay>;
   sites: Array<CustomerDashboardSite>;
   topCriticalDevices: Array<TopCriticalDevice>;
   newDevices: Array<NewDevice>;
@@ -3323,6 +3486,7 @@ export type CustomerOverviewItem = {
   deviceKindCounts: {
     [key: string]: number | string;
   };
+  mobileDeviceCount: number | string;
   lywandScore: null | LywandScoreSet;
   customFields: {
     [key: string]: unknown;
@@ -3590,6 +3754,10 @@ export type DashboardSortBy = 'Health' | 'DeviceName' | 'LastSeen' | 'Customer' 
 
 export type DashboardUpdatesState = 'Pending' | 'UpToDate' | 'Unknown';
 
+export type DeleteConfigPackageWithAppRemovalRequest = {
+  uninstallManagedApps: Array<ConfigPackageAppRemovalTarget>;
+};
+
 export type DeleteRegistryKeyRequest = {
   path: string;
 };
@@ -3601,11 +3769,74 @@ export type DeleteRegistryValueRequest = {
 
 export type DeliveryHistorySortBy = 'Timestamp' | 'Kind' | 'Outcome' | 'Attempt' | 'Duration' | 'User' | 'Customer' | 'Check';
 
+export type DepConnectionResponse = {
+  isConfigured: boolean;
+  organisationId: null | string;
+  serverUuid: null | string;
+  organisationName: null | string;
+  serverName: null | string;
+  accessTokenExpiry: null | string;
+  verifiedAt: null | string;
+  lastSyncAttemptAt: null | string;
+  lastSuccessfulDeviceSyncAt: null | string;
+  lastSyncError: null | string;
+  lastProfileError: null | string;
+  connectionId?: null | string;
+  connectionVersion?: null | string;
+  membershipStatus?: AppleAdeMembershipStatus;
+};
+
+export type DepCustomerSyncResult = {
+  customerId: string;
+  lastAttemptAt: null | string;
+  lastSuccessfulDeviceSyncAt: null | string;
+  deviceSyncError: null | string;
+  profileError: null | string;
+  deviceListComplete: boolean;
+};
+
+export type DepDeviceResponse = {
+  serialNumber: string;
+  model: null | string;
+  description: null | string;
+  profileId: null | string;
+  isAssigned: boolean;
+  assignmentStatus?: string;
+  assignmentError?: null | string;
+  desiredProfileId?: null | string;
+  assignedProfileUuid?: null | string;
+};
+
+export type DepIdentityRecovery = {
+  connectionId: string;
+  connectionVersion: string;
+  organisationId: string;
+  serverUuid: string;
+  evidenceReference: string;
+};
+
 export type DeployBrowserExtensionsConfig = {
   extensions?: Array<BrowserExtensionDeployment>;
 };
 
-export type DeviceAction = 'ServiceControl' | 'ProcessControl' | 'RemoteDesktop' | 'Terminal' | 'Registry' | 'FileBrowser' | 'SoftwareManagement' | 'EventLog' | 'RunScript' | 'RunMaintenance' | 'EditAsset' | 'DeleteAsset' | 'SendNotification' | 'RemoteDesktopBypassConsent' | 'ActiveDirectory' | 'VmwareManagement' | 'WakeDevice' | 'LocalUserManagement' | 'ManageMaintenance' | 'HyperVManagement' | 'ProxmoxManagement';
+export type DepProfileResponse = {
+  id: string;
+  customerId: string;
+  name: string;
+  isDefault: boolean;
+  customerSiteId: null | string;
+  supportEmail: null | string;
+  supportPhone: null | string;
+  skipSetupItems: Array<string>;
+  isRegistered: boolean;
+  deviceCount: number | string;
+};
+
+export type DepSyncResponse = {
+  customers: Array<DepCustomerSyncResult>;
+};
+
+export type DeviceAction = 'ServiceControl' | 'ProcessControl' | 'RemoteDesktop' | 'Terminal' | 'Registry' | 'FileBrowser' | 'SoftwareManagement' | 'EventLog' | 'RunScript' | 'RunMaintenance' | 'EditAsset' | 'DeleteAsset' | 'SendNotification' | 'RemoteDesktopBypassConsent' | 'ActiveDirectory' | 'VmwareManagement' | 'WakeDevice' | 'LocalUserManagement' | 'ManageMaintenance' | 'HyperVManagement' | 'ProxmoxManagement' | 'MdmCommand' | 'MdmWipe';
 
 export type DeviceClass = 'Server' | 'Workstation' | 'NetworkDevice';
 
@@ -3656,11 +3887,11 @@ export type DeviceInventoryResponse = {
 
 export type DeviceJoinType = 'Unknown' | 'Workgroup' | 'Domain' | 'AzureAd' | 'Hybrid';
 
-export type DeviceKind = 'Unknown' | 'WindowsServer' | 'WindowsWorkstation' | 'LinuxServer' | 'LinuxDesktop' | 'MacOS' | 'Switch' | 'Router' | 'Firewall' | 'AccessPoint' | 'Printer' | 'Nas' | 'Ups' | 'Esx' | 'VCenter' | 'IpCamera' | 'Phone' | 'Tablet' | 'MacOSServer';
+export type DeviceKind = 'Unknown' | 'WindowsServer' | 'WindowsWorkstation' | 'LinuxServer' | 'LinuxDesktop' | 'MacOS' | 'Switch' | 'Router' | 'Firewall' | 'AccessPoint' | 'Printer' | 'Nas' | 'Ups' | 'Esx' | 'VCenter' | 'IpCamera' | 'Phone' | 'Tablet' | 'MacOSServer' | 'IPhone' | 'IPad' | 'Other' | 'ServerManagement' | 'PhoneSystem' | 'VoipPhone' | 'VideoRecorder' | 'Pdu' | 'EnvironmentSensor' | 'ThinClient';
 
 export type DirectSessionKind = 'Terminal' | 'RemoteDesktop' | 'FileDownload' | 'FileUpload' | 'StorageAnalyzerScan' | 'LogDownload' | 'RegistrySearch' | 'EventLogExport' | 'ComputerUse';
 
-export type DirectSessionMessageType = 'PtyInput' | 'PtyOutput' | 'PtyResize' | 'PtyExit' | 'PtyCwd' | 'FileChunk' | 'FileTransferComplete' | 'FileTransferError' | 'DesktopVideoConfig' | 'DesktopVideoChunk' | 'DesktopInput' | 'DesktopRestartCapture' | 'DesktopSpecialAction' | 'DesktopUpdateConfig' | 'DesktopLatencyProbe' | 'DesktopClipboardText' | 'DesktopDownloadsPath' | 'StorageAnalyzerScanFolders' | 'StorageAnalyzerScanProgress' | 'StorageAnalyzerScanComplete' | 'StorageAnalyzerScanError' | 'DesktopSetLockOnDisconnect' | 'DesktopDisplays' | 'DesktopVideoAck' | 'DesktopAdaptiveQuality' | 'DesktopPasteText' | 'RegistrySearchMatches' | 'RegistrySearchProgress' | 'RegistrySearchComplete' | 'RegistrySearchError' | 'DesktopCursorShape' | 'ComputerRequest' | 'ComputerResponse' | 'DesktopQosProbe' | 'DesktopQosFeedback' | 'DesktopOpenMonitor' | 'DesktopCloseMonitor' | 'DesktopMonitorClosed';
+export type DirectSessionMessageType = 'PtyInput' | 'PtyOutput' | 'PtyResize' | 'PtyExit' | 'PtyCwd' | 'FileChunk' | 'FileTransferComplete' | 'FileTransferError' | 'DesktopVideoConfig' | 'DesktopVideoChunk' | 'DesktopInput' | 'DesktopRestartCapture' | 'DesktopSpecialAction' | 'DesktopUpdateConfig' | 'DesktopLatencyProbe' | 'DesktopClipboardText' | 'DesktopDownloadsPath' | 'StorageAnalyzerScanFolders' | 'StorageAnalyzerScanProgress' | 'StorageAnalyzerScanComplete' | 'StorageAnalyzerScanError' | 'DesktopSetLockOnDisconnect' | 'DesktopDisplays' | 'DesktopVideoAck' | 'DesktopAdaptiveQuality' | 'DesktopPasteText' | 'RegistrySearchMatches' | 'RegistrySearchProgress' | 'RegistrySearchComplete' | 'RegistrySearchError' | 'DesktopCursorShape' | 'ComputerRequest' | 'ComputerResponse' | 'DesktopQosProbe' | 'DesktopQosFeedback' | 'DesktopOpenMonitor' | 'DesktopCloseMonitor' | 'DesktopMonitorClosed' | 'FileTransferAck' | 'DesktopElevatedShellAvailable';
 
 export type DiscoveredDeviceReport = {
   ipAddress: string;
@@ -3776,6 +4007,11 @@ export type DocBeeIntegrationResponse = {
   lastDeliveryAt: null | string;
 };
 
+export type DocBeeMatchedLocations = {
+  customerId: string;
+  locations: Array<DocBeeCustomerLocation>;
+};
+
 export type DocBeeObjectCategory = {
   id: number | string;
   name: string;
@@ -3797,6 +4033,10 @@ export type DocBeeTicketStatus = {
   id: number | string;
   name: string;
   behaviour: null | string;
+};
+
+export type DownloadAssistedMdmEnrollmentRequest = {
+  [key: string]: unknown;
 };
 
 export type EmailDeliveryOutcome = 'Success' | 'Failed' | 'DeadLettered' | 'NotConfigured';
@@ -3925,7 +4165,7 @@ export type EventLogQueryResult = {
   hasMore: boolean;
 };
 
-export type FeatureFlag = 'MacOsRemoteDesktop' | 'SecurepointIntegration' | 'HyperVManagement' | 'UnifiIntegration' | 'PatchManagementSaga' | 'ProxmoxHostManagement' | 'LauncherUpdates' | 'QuickSupport' | 'NetworkDiscovery' | 'WindowsMaintenanceDesktop' | 'TanssTimeSync';
+export type FeatureFlag = 'MacOsRemoteDesktop' | 'SecurepointIntegration' | 'HyperVManagement' | 'UnifiIntegration' | 'PatchManagementSaga' | 'ProxmoxHostManagement' | 'LauncherUpdates' | 'QuickSupport' | 'NetworkDiscovery' | 'WindowsMaintenanceDesktop' | 'TanssTimeSync' | 'MobileDeviceManagement';
 
 export type FeatureFlagSettings = {
   enabledFeatures?: null | Array<FeatureFlag>;
@@ -4010,6 +4250,7 @@ export type FreshserviceIntegrationResponse = {
 
 export type GeneralSettings = {
   customDomain?: null | string;
+  defaultAlertConfigId?: null | string;
 };
 
 export type GenerateReportRequest = {
@@ -4139,6 +4380,7 @@ export type GetInstanceSettingsResponse = {
   general: GeneralSettings;
   authentication: AuthenticationSettings;
   featureFlags: FeatureFlagSettings;
+  selfServiceFeatures: Array<FeatureFlag>;
   enrollment: EnrollmentSettings;
   branding: BrandingSettings;
   tv: TvSettings;
@@ -4169,6 +4411,21 @@ export type GetLywandIntegrationResponse = {
 export type GetManifestRequest = {
   platform: string;
   currentVersion?: null | string;
+};
+
+export type GetMdmPolicyFieldsResponse = {
+  fields: Array<MdmPolicyFieldInfo>;
+};
+
+export type GetMdmStatusResponse = {
+  vendorCertificateAvailable: boolean;
+  vendorCertificateNotAfter: null | string;
+  serverBaseUrl: null | string;
+  profileSigningConfigured: boolean;
+  apple: Array<MdmApplePushCertificateStatus>;
+  dep: MdmDepStatus;
+  vpp: MdmVppStatus;
+  enrolledDeviceCount: number | string;
 };
 
 export type GetMeResponse = {
@@ -4253,6 +4510,11 @@ export type GetRemoteDirectoryListingRequest = {
   sortBy?: RemoteFileSortBy;
   sortDir?: RemoteFileSortDir;
   includeNetworkDrives?: null | boolean;
+  accessContext?: RemoteFileSystemAccessContext;
+};
+
+export type GetRemoteFilePropertiesRequest = {
+  path: string;
   accessContext?: RemoteFileSystemAccessContext;
 };
 
@@ -4437,6 +4699,11 @@ export type HaloPsaIntegrationResponse = {
   lastDeliveryAt: null | string;
 };
 
+export type HaloPsaMatchedLocations = {
+  customerId: string;
+  locations: Array<HaloPsaSite>;
+};
+
 export type HaloPsaPriority = {
   priorityid: number | string;
   name: string;
@@ -4461,6 +4728,16 @@ export type HaloPsaStatus = {
 export type HaloPsaTicketType = {
   id: number | string;
   name: string;
+};
+
+export type HashRemoteFileRequest = {
+  path: string;
+  algorithm: RemoteFileHashAlgorithm;
+  accessContext?: RemoteFileSystemAccessContext;
+};
+
+export type HashRemoteFileResult = {
+  hash: null | string;
 };
 
 export type HttpHeaderPair = {
@@ -4686,6 +4963,8 @@ export type HyperVVolume = {
   freeSpaceBytes: null | number;
   isClusterSharedVolume: boolean;
 };
+
+export type IFormFile = Blob | File;
 
 export type ImportAutotaskCustomersRequest = {
   autotaskCompanyIds: Array<number | string>;
@@ -4969,6 +5248,11 @@ export type InserveLocationMatchDto = {
   locationName: string;
 };
 
+export type InserveMatchedLocations = {
+  customerId: string;
+  locations: Array<InserveLocation>;
+};
+
 export type InservePriority = {
   id: number | string;
   label: string;
@@ -5115,6 +5399,11 @@ export type ItGlueLocation = {
   name: string;
 };
 
+export type ItGlueMatchedLocations = {
+  customerId: string;
+  locations: Array<ItGlueLocation>;
+};
+
 export type ItGlueOrganization = {
   id: number | string;
   name: string;
@@ -5252,6 +5541,7 @@ export type LayoutSort = {
 export type LicenseDistributor = {
   name: null | string;
   email: null | string;
+  bookingUrl: null | string;
 };
 
 export type LicenseEndcustomer = {
@@ -5494,6 +5784,8 @@ export type MaintenanceWindowInput = {
 
 export type MaintenanceWindowKind = 'AdHoc' | 'OneTime' | 'Recurring';
 
+export type ManagementSource = 'OctoAgent' | 'Mdm' | 'Both';
+
 export type ManagePackageRequest = {
   packageManager: PackageManagerType;
   packageName: string;
@@ -5552,6 +5844,181 @@ export type McpConnectedClientResponse = {
   scopes: Array<string>;
   connectedAt: string;
   lastUsedAt: null | string;
+};
+
+export type MdmApplePushCertificateStatus = {
+  customerId: string;
+  customerName: string;
+  isConfigured: boolean;
+  topic: null | string;
+  subject: null | string;
+  appleId: null | string;
+  notAfter: null | string;
+  uploadedAt: null | string;
+  hasPendingRequest: boolean;
+  daysUntilExpiry: null | number | string;
+  isRenewal: boolean;
+  pendingAppleId?: null | string;
+};
+
+export type MdmCommandCancellationResponse = {
+  cancelled: boolean;
+};
+
+export type MdmCommandHistoryItem = {
+  id: string;
+  kind: MdmCommandKind;
+  status: MdmCommandStatus;
+  requestedAt: string;
+  completedAt: null | string;
+  resultSummary: null | string;
+  requestedByUserId: null | string;
+  requestedByName: null | string;
+  deliveredAt: null | string;
+  isCurrentEnrollment: boolean;
+  canCancel: boolean;
+  resultVerifiedAt: null | string;
+};
+
+export type MdmCommandHistoryResponse = {
+  items: Array<MdmCommandHistoryItem>;
+  total: number | string;
+  pendingCount: number | string;
+};
+
+export type MdmCommandKind = 'Lock' | 'ClearPasscode' | 'Restart' | 'Shutdown' | 'Wipe' | 'RemoveManagement' | 'InstallApp' | 'RemoveApp' | 'UpdateInventory' | 'EnableLostMode' | 'DisableLostMode' | 'InstallProfile' | 'RemoveProfile' | 'RotateFileVaultKey' | 'SecurityInfo' | 'ScheduleOsUpdate' | 'AvailableOsUpdates' | 'EnableRemoteDesktop' | 'DisableRemoteDesktop' | 'AppInventory' | 'ApplyAppConfig' | 'ManagedAppInventory';
+
+export type MdmCommandResponse = {
+  id: string;
+  kind: MdmCommandKind;
+  status: MdmCommandStatus;
+  requestedAt: string;
+  completedAt: null | string;
+  resultSummary: null | string;
+  lockPin?: null | string;
+};
+
+export type MdmCommandStatus = 'Pending' | 'Sent' | 'Acknowledged' | 'Failed' | 'NotNow' | 'Cancelled';
+
+export type MdmDepCustomerStatus = {
+  customerId: string;
+  customerName: string;
+  serverName: null | string;
+  organisationName: null | string;
+  accessTokenExpiry: null | string;
+  knownDeviceCount: number | string;
+  assignedDeviceCount: number | string;
+  lastSyncedAt: null | string;
+};
+
+export type MdmDepStatus = {
+  hasPublicKey: boolean;
+  customers: Array<MdmDepCustomerStatus>;
+};
+
+export type MdmDeviceResponse = {
+  assetId: string;
+  enrollmentId: string;
+  platform: MdmPlatform;
+  state: MdmEnrollmentState;
+  isSupervised: boolean;
+  udid: null | string;
+  serialNumber: null | string;
+  imei: null | string;
+  productName: null | string;
+  osVersion: null | string;
+  enrolledAt: string;
+  lastCheckInAt: null | string;
+  recentCommands: Array<MdmCommandResponse>;
+  lockPin?: null | string;
+  deviceKind?: DeviceKind;
+  supervisedOnlyCommands?: null | Array<MdmCommandKind>;
+  securityInfo?: null | MdmSecurityInfo;
+  latestLockCommand?: null | MdmCommandResponse;
+  supportsManualReplacement?: boolean;
+};
+
+export type MdmEnrollmentState = 'None' | 'Pending' | 'Enrolled' | 'Retired';
+
+export type MdmManagedAppActionRequest = {
+  enrollmentId: string;
+  bundleId: null | string;
+  adamId: null | number | string;
+};
+
+export type MdmManagedAppActionResponse = {
+  id: string;
+};
+
+export type MdmManagedAppDeploymentResponse = {
+  adamId: null | number | string;
+  name: null | string;
+  bundleId: null | string;
+  state: AppleManagedAppDeploymentState;
+  version: null | string;
+  isRequired: boolean;
+  canUninstall?: boolean;
+  canReclaimLicense?: boolean;
+  uninstallStatus?: null | MdmCommandStatus;
+  licenseReleaseStatus?: null | AppleLicenseReleaseState;
+};
+
+export type MdmManagedAppsResponse = {
+  items: Array<MdmManagedAppDeploymentResponse>;
+  inventoryUpdatedAt: null | string;
+  enrollmentId?: null | string;
+  canManageApps?: boolean;
+};
+
+export type MdmPlatform = 'Apple';
+
+export type MdmPlatformPolicySettings = unknown;
+
+export type MdmPolicyFieldInfo = {
+  field: string;
+  platform: MdmPolicyPlatform;
+  requirement: MdmPolicyRequirement;
+};
+
+export type MdmPolicyPlatform = 'All' | 'AppleIos' | 'AppleMacOs' | 'Apple';
+
+export type MdmPolicyRequirement = 'None' | 'Supervised' | 'BecomingSupervised';
+
+export type MdmSecurityInfo = {
+  passcodePresent?: null | boolean;
+  passcodeCompliant?: null | boolean;
+  fileVaultEnabled?: null | boolean;
+  fileVaultHasPersonalRecoveryKey?: null | boolean;
+  fileVaultHasInstitutionalRecoveryKey?: null | boolean;
+  systemIntegrityProtectionEnabled?: null | boolean;
+  firewallEnabled?: null | boolean;
+  firewallBlockAllIncoming?: null | boolean;
+  firewallStealthMode?: null | boolean;
+  remoteDesktopEnabled?: null | boolean;
+  recoveryLockEnabled?: null | boolean;
+  enrolledViaDep?: null | boolean;
+  userApprovedEnrollment?: null | boolean;
+  updatedAt?: null | string;
+};
+
+export type MdmVppCustomerStatus = {
+  customerId: string;
+  customerName: string;
+  organisationName: null | string;
+  expiresAt: null | string;
+  appCount: number | string;
+  lastSyncedAt: null | string;
+};
+
+export type MdmVppStatus = {
+  customers: Array<MdmVppCustomerStatus>;
+};
+
+export type MdmWipePinResponse = {
+  commandId: string;
+  pin: string;
+  status: MdmCommandStatus;
+  deliveredAt: null | string;
 };
 
 export type MobileNotificationDeliveryOutcome = 'Success' | 'Failed' | 'NotConfigured';
@@ -5670,6 +6137,9 @@ export type MsIssueAdvisory = {
   releaseDate?: null | string;
   status?: null | string;
   text?: null | string;
+  textTranslations?: {
+    [key: string]: string;
+  };
   date?: null | string;
   source?: null | string;
 };
@@ -5787,6 +6257,11 @@ export type OdooIntegrationResponse = {
   lastDeliveryAt: null | string;
 };
 
+export type OdooMatchedLocations = {
+  customerId: string;
+  locations: Array<OdooPartner>;
+};
+
 export type OdooPartner = {
   id: number | string;
   name: string;
@@ -5856,6 +6331,22 @@ export type OidcTotpRequest = {
 };
 
 export type OutboundDeliveryOutcome = 'Success' | 'Failed' | 'DeadLettered' | 'Pending' | 'Skipped';
+
+export type OutdatedAgentResponse = {
+  assetId: string;
+  deviceName: string;
+  customerName: null | string;
+  agentVersion: string;
+  lastSeenAt: string;
+  lastInventoryAt: null | string;
+  lastDeviceCheckResultAt: null | string;
+  deviceCheckCount: number | string;
+};
+
+export type OutdatedAgentsResponse = {
+  targetVersion: null | string;
+  devices: Array<OutdatedAgentResponse>;
+};
 
 export type OutputFieldDefinition = {
   key?: string;
@@ -5927,6 +6418,8 @@ export type PagedTicketListResponse = {
   items: Array<TicketListItemResponse>;
   total: number | string;
 };
+
+export type PatchActionAfterPatching = 'None' | 'Shutdown' | 'Restart';
 
 export type PatchApprovalAction = 'Approve' | 'Reject' | 'Defer' | 'UndoDeferral' | 'Clear';
 
@@ -6034,6 +6527,35 @@ export type PatchCycleDeviceResponse = {
 
 export type PatchCycleDeviceSortBy = 'Device' | 'Customer' | 'Updates';
 
+export type PatchCycleFailedDevice = {
+  assetId: string;
+  deviceName: string;
+  customerName: null | string;
+  customerSiteName: null | string;
+  errorMessage: null | string;
+};
+
+export type PatchCycleFailedUpdate = {
+  updateId: string;
+  title: string;
+  kbArticleIds: Array<string>;
+  deviceCount: number | string;
+  reasons: Array<PatchCycleFailureReason>;
+};
+
+export type PatchCycleFailureReason = {
+  errorCode: null | string;
+  errorMessage: null | string;
+  deviceCount: number | string;
+  key: string;
+};
+
+export type PatchCycleFailuresResponse = {
+  deviceCount: number | string;
+  updates: Array<PatchCycleFailedUpdate>;
+  stoppedDevices: Array<PatchCycleStoppedDevices>;
+};
+
 export type PatchCycleListItem = {
   id?: string;
   patchPolicyId?: string;
@@ -6048,6 +6570,7 @@ export type PatchCycleListItem = {
   status?: PatchCycleStatus;
   approvalCount?: number | string;
   deviceCount?: number | string;
+  failedDeviceCount?: number | string;
 };
 
 export type PatchCycleNoExecutionReason = 'NoExecutableUpdates' | 'NoTargetDevices' | 'ReconciliationFailed' | 'AllApprovedUpdatesBlocked';
@@ -6072,6 +6595,7 @@ export type PatchCycleResponse = {
   windowEnd?: string;
   windowEndDate?: string;
   windowEndAt?: string;
+  catchUpUntilUtc?: null | string;
   status?: PatchCycleStatus;
   isEmergency?: boolean;
   approvals?: Array<PatchApprovalResponse>;
@@ -6080,13 +6604,6 @@ export type PatchCycleResponse = {
   noExecutionReason?: null | PatchCycleNoExecutionReason;
   cancelledAt?: null | string;
   id?: string;
-};
-
-export type PatchCycleResultCoverage = {
-  reporting: number | string;
-  missed: number | string;
-  completed: number | string;
-  unfinished: number | string;
 };
 
 export type PatchCycleResultListResponse = {
@@ -6111,6 +6628,7 @@ export type PatchCycleResultResponse = {
   errorMessage: null | string;
   updateResults: Array<PatchUpdateResultResponse>;
   maintenanceHold: null | PatchMaintenanceHold;
+  isCatchUp?: boolean;
 };
 
 export type PatchCycleResultSortBy = 'Device' | 'Status' | 'Reboots';
@@ -6122,13 +6640,19 @@ export type PatchCycleResultSummaryResponse = {
   incomplete: number | string;
   inProgress: number | string;
   pending: number | string;
-  coverage: PatchCycleResultCoverage;
   updates: Array<PatchCycleUpdateSummary>;
 };
 
 export type PatchCycleSortBy = 'Date' | 'Name' | 'Ring' | 'Window' | 'Approvals' | 'Devices' | 'Status';
 
 export type PatchCycleStatus = 'Draft' | 'InProgress' | 'Completed' | 'Cancelled' | 'Missed';
+
+export type PatchCycleStoppedDevices = {
+  stopReason: null | PatchDeviceStopReason;
+  errorMessage: null | string;
+  deviceCount: number | string;
+  key: string;
+};
 
 export type PatchCycleUpdateSummary = {
   updateId: string;
@@ -6206,9 +6730,10 @@ export type PatchPolicyResponse = {
   autoPromotion?: null | PatchAutoPromotionConfig;
   exclusions?: Array<PatchExclusionRule>;
   excludeKnownProblems?: boolean;
+  excludePreviewUpdates?: boolean;
   knownProblemHoldLimit?: null | PatchKnownProblemHoldLimit;
   timeZoneId?: string;
-  disableWindowsUpdateUi?: boolean;
+  windowsUpdateAccess?: WindowsUpdateAccess;
   automaticMaintenanceMode?: boolean;
   createdAt?: string;
   deleted?: boolean;
@@ -6229,7 +6754,7 @@ export type PatchPolicyTemplate = {
   autoPromotion?: null | PatchAutoPromotionConfig;
   exclusions?: Array<PatchExclusionRule>;
   excludeKnownProblems?: boolean;
-  disableWindowsUpdateUi?: boolean;
+  windowsUpdateAccess?: WindowsUpdateAccess;
   automaticMaintenanceMode?: boolean;
 };
 
@@ -6239,6 +6764,7 @@ export type PatchRebootDispatch = {
   acceptUntilUtc: string;
   reason: string;
   expectedBootTimeUtc?: null | string;
+  requestedByUser?: null | boolean;
 };
 
 export type PatchRebootPromptDispatch = {
@@ -6266,6 +6792,8 @@ export type PatchRing = {
   rebootDeferralMinutes?: number | string;
   promptResponseTimeoutMinutes?: number | string;
   keepFinalRestartPrompt?: boolean;
+  catchUpMissedDevices?: boolean;
+  actionAfterPatching?: PatchActionAfterPatching;
 };
 
 export type PatchRingTemplate = {
@@ -6314,7 +6842,7 @@ export type PatchSafetyFinding = {
   holdEndedAt?: null | string;
 };
 
-export type PatchSafetyFindingKind = 'GlobalBlock' | 'MicrosoftIssue' | 'CommunityReport' | 'CrossTenant' | 'PolicyExclusion';
+export type PatchSafetyFindingKind = 'GlobalBlock' | 'MicrosoftIssue' | 'CommunityReport' | 'CrossTenant' | 'PolicyExclusion' | 'PreviewUpdate';
 
 export type PatchSafetySnapshot = {
   findings?: Array<PatchSafetyFinding>;
@@ -6368,7 +6896,11 @@ export type PatchUpdateResultResponse = {
 
 export type PatchUpdateResultStatus = 'Pending' | 'Succeeded' | 'Failed' | 'Skipped' | 'AlreadyInstalled' | 'NotApplicable' | 'Withdrawn' | 'AwaitingRestart' | 'AwaitingUserInstallation';
 
-export type PatchUpdateSkipReason = 'GlobalBlock' | 'KnownProblem' | 'PolicyExclusion';
+export type PatchUpdateSkipReason = 'GlobalBlock' | 'KnownProblem' | 'PolicyExclusion' | 'PreviewUpdate';
+
+export type PauseActionConfig = {
+  durationMinutes?: number | string;
+};
 
 export type PendingTimeEntryNoteResponse = {
   id: string;
@@ -6415,6 +6947,18 @@ export type PreviewClauseMatchesRequest = {
 
 export type PreviewClauseMatchesResponse = {
   matchedAssetIds: Array<string>;
+};
+
+export type PreviewConfigPackageAppRemovalRequest = {
+  update?: null | UpdateConfigPackageRequest;
+  skip?: number | string;
+  take?: number | string;
+};
+
+export type PreviewConfigPackageAppRemovalResponse = {
+  items: Array<ConfigPackageAppRemovalItem>;
+  nextSkip: number | string;
+  hasMore: boolean;
 };
 
 export type PreviewCustomCheckLayoutRequest = {
@@ -6645,7 +7189,7 @@ export type ReadRemoteFileResult = {
   bytes?: null | string;
 };
 
-export type RealtimeActionMessageKey = 'InventoryCompleted' | 'AgentUpdateRequested' | 'ExecuteCheckNotFound' | 'ExecuteCheckNotSupportedOnOs' | 'FileTransferRenameRoot' | 'FileTransferRenameFailed' | 'FileTransferRenamedFile' | 'FileTransferRenamedDirectory' | 'FileTransferPathNotFound' | 'FileTransferDeleteFailed' | 'FileTransferDeletedFile' | 'FileTransferDeletedDirectory' | 'FileTransferBulkDeleted' | 'FileTransferBulkDeleteAllFailed' | 'FileTransferBulkDeletePartial' | 'FileTransferDirectoryAlreadyExists' | 'FileTransferCreatedDirectory' | 'FileTransferCreateDirectoryFailed' | 'FileTransferNoPathsProvided' | 'ServiceNameRequired' | 'ServiceStarted' | 'ServiceStopped' | 'ServiceRestarted' | 'ServiceRestartFailed' | 'ProcessIdInvalid' | 'ProcessRefusingSelfTerminate' | 'ProcessAlreadyExited' | 'ProcessTerminated' | 'ProcessNotFound' | 'ProcessTerminateFailed' | 'RegistryNotAvailableOnPlatform' | 'RegistryKeyNameRequired' | 'RegistryKeyNameContainsSlash' | 'RegistryKeyNameInvalidCharacter' | 'RegistryKeyAlreadyExists' | 'RegistryKeyCreated' | 'RegistryAccessDenied' | 'RegistryKeyCreateFailed' | 'RegistryKeyDeleteRoot' | 'RegistryKeyDeleted' | 'RegistryKeyDeleteFailed' | 'RegistryKeyNewNameRequired' | 'RegistryKeyRenameRoot' | 'RegistryKeyRenamed' | 'RegistryKeyRenameFailed' | 'RegistryValueInvalidName' | 'RegistryValueSaved' | 'RegistryValueSetFailed' | 'RegistryValueDeleted' | 'RegistryValueDeleteFailed' | 'RegistryValueNewNameRequired' | 'RegistryValueNotFound' | 'RegistryValueAlreadyExists' | 'RegistryValueRenamed' | 'RegistryValueRenameFailed' | 'UserNotificationTitleRequired' | 'UserNotificationMessageRequired' | 'UserNotificationDelivered' | 'UserNotificationNoInteractiveUser' | 'DeviceRestartInitiated' | 'DeviceShutdownInitiated' | 'ServiceStartTypeInvalid' | 'ServiceStartTypeChanged' | 'AdUserNameRequired' | 'AdUserDisabled' | 'AdUserDeleted' | 'AdPasswordRequired' | 'AdUserPasswordReset' | 'AdUserCreated' | 'AdUserCreateFailed' | 'VmPoweredOn' | 'VmPoweredOff' | 'VmRestarted' | 'VmSuspended' | 'VmPowerFailed' | 'VmNotFound' | 'VmGuestShutdown' | 'VmGuestRebooted' | 'VmSnapshotCreated' | 'VmSnapshotReverted' | 'VmSnapshotDeleted' | 'VmSnapshotFailed' | 'FileTransferZipped' | 'FileTransferZipFailed' | 'FileTransferZipTargetExists' | 'FileTransferExtracted' | 'FileTransferExtractFailed' | 'FileTransferExtractTargetExists' | 'Tr064WakeSent' | 'Tr064WakeFailed' | 'ExecuteCheckDownloadFailed' | 'ExecuteCheckFailed' | 'WakeOnLanPacketSent' | 'WakeOnLanNoMatchingInterface' | 'WakeOnLanSendFailed' | 'AdGroupNameRequired' | 'AdGroupMembersRequired' | 'AdGroupMembersAdded' | 'AdGroupMembersRemoved' | 'AdGroupMembersUpdateFailed' | 'LocalUserNameRequired' | 'LocalUserPasswordRequired' | 'LocalUserProtectedAccount' | 'LocalUserCreated' | 'LocalUserEnabled' | 'LocalUserDisabled' | 'LocalUserPasswordChanged' | 'LocalUserActionFailed' | 'LocalUserElevationRequired' | 'HyperVVmStarted' | 'HyperVVmTurnedOff' | 'HyperVVmShutDown' | 'HyperVVmRestarted' | 'HyperVVmReset' | 'HyperVVmSaved' | 'HyperVVmPaused' | 'HyperVVmResumed' | 'HyperVVmPowerFailed' | 'HyperVVmInvalidState' | 'HyperVShutdownUnavailable' | 'HyperVCheckpointCreated' | 'HyperVCheckpointApplied' | 'HyperVCheckpointDeleted' | 'HyperVCheckpointFailed' | 'HyperVCheckpointNotFound' | 'HyperVCheckpointNameRequired' | 'HyperVCheckpointsDisabled' | 'HyperVOperationInProgress' | 'HyperVUnavailable' | 'HyperVModuleMissing' | 'HyperVBusy' | 'Tr064UpdateStarted' | 'Tr064UpdateFailed' | 'ProxmoxNotAvailable' | 'ProxmoxGuestNotFound' | 'ProxmoxGuestStarted' | 'ProxmoxGuestStopped' | 'ProxmoxGuestShutdown' | 'ProxmoxGuestRebooted' | 'ProxmoxGuestSuspended' | 'ProxmoxGuestResumed' | 'ProxmoxGuestActionFailed' | 'ProxmoxSnapshotCreated' | 'ProxmoxSnapshotReverted' | 'ProxmoxSnapshotDeleted' | 'ProxmoxSnapshotFailed' | 'ProxmoxSnapshotMemoryUnsupported' | 'SoftwareUninstalled' | 'SoftwareUninstalledRebootRequired' | 'SoftwareUninstallNotSupportedOnPlatform' | 'SoftwareUninstallNotFound' | 'SoftwareUninstallNoSilentMethod' | 'SoftwareUninstallUserNotSignedIn' | 'SoftwareUninstallFailed' | 'SoftwareUninstallTimedOut' | 'SoftwareUninstallStillPresent' | 'SoftwareUninstallNoUninstaller' | 'LocalUserDeleted' | 'LocalUserLoggedOff' | 'LocalUserNotSignedIn';
+export type RealtimeActionMessageKey = 'InventoryCompleted' | 'AgentUpdateRequested' | 'ExecuteCheckNotFound' | 'ExecuteCheckNotSupportedOnOs' | 'FileTransferRenameRoot' | 'FileTransferRenameFailed' | 'FileTransferRenamedFile' | 'FileTransferRenamedDirectory' | 'FileTransferPathNotFound' | 'FileTransferDeleteFailed' | 'FileTransferDeletedFile' | 'FileTransferDeletedDirectory' | 'FileTransferBulkDeleted' | 'FileTransferBulkDeleteAllFailed' | 'FileTransferBulkDeletePartial' | 'FileTransferDirectoryAlreadyExists' | 'FileTransferCreatedDirectory' | 'FileTransferCreateDirectoryFailed' | 'FileTransferNoPathsProvided' | 'ServiceNameRequired' | 'ServiceStarted' | 'ServiceStopped' | 'ServiceRestarted' | 'ServiceRestartFailed' | 'ProcessIdInvalid' | 'ProcessRefusingSelfTerminate' | 'ProcessAlreadyExited' | 'ProcessTerminated' | 'ProcessNotFound' | 'ProcessTerminateFailed' | 'RegistryNotAvailableOnPlatform' | 'RegistryKeyNameRequired' | 'RegistryKeyNameContainsSlash' | 'RegistryKeyNameInvalidCharacter' | 'RegistryKeyAlreadyExists' | 'RegistryKeyCreated' | 'RegistryAccessDenied' | 'RegistryKeyCreateFailed' | 'RegistryKeyDeleteRoot' | 'RegistryKeyDeleted' | 'RegistryKeyDeleteFailed' | 'RegistryKeyNewNameRequired' | 'RegistryKeyRenameRoot' | 'RegistryKeyRenamed' | 'RegistryKeyRenameFailed' | 'RegistryValueInvalidName' | 'RegistryValueSaved' | 'RegistryValueSetFailed' | 'RegistryValueDeleted' | 'RegistryValueDeleteFailed' | 'RegistryValueNewNameRequired' | 'RegistryValueNotFound' | 'RegistryValueAlreadyExists' | 'RegistryValueRenamed' | 'RegistryValueRenameFailed' | 'UserNotificationTitleRequired' | 'UserNotificationMessageRequired' | 'UserNotificationDelivered' | 'UserNotificationNoInteractiveUser' | 'DeviceRestartInitiated' | 'DeviceShutdownInitiated' | 'ServiceStartTypeInvalid' | 'ServiceStartTypeChanged' | 'AdUserNameRequired' | 'AdUserDisabled' | 'AdUserDeleted' | 'AdPasswordRequired' | 'AdUserPasswordReset' | 'AdUserCreated' | 'AdUserCreateFailed' | 'VmPoweredOn' | 'VmPoweredOff' | 'VmRestarted' | 'VmSuspended' | 'VmPowerFailed' | 'VmNotFound' | 'VmGuestShutdown' | 'VmGuestRebooted' | 'VmSnapshotCreated' | 'VmSnapshotReverted' | 'VmSnapshotDeleted' | 'VmSnapshotFailed' | 'FileTransferZipped' | 'FileTransferZipFailed' | 'FileTransferZipTargetExists' | 'FileTransferExtracted' | 'FileTransferExtractFailed' | 'FileTransferExtractTargetExists' | 'Tr064WakeSent' | 'Tr064WakeFailed' | 'ExecuteCheckDownloadFailed' | 'ExecuteCheckFailed' | 'WakeOnLanPacketSent' | 'WakeOnLanNoMatchingInterface' | 'WakeOnLanSendFailed' | 'AdGroupNameRequired' | 'AdGroupMembersRequired' | 'AdGroupMembersAdded' | 'AdGroupMembersRemoved' | 'AdGroupMembersUpdateFailed' | 'LocalUserNameRequired' | 'LocalUserPasswordRequired' | 'LocalUserProtectedAccount' | 'LocalUserCreated' | 'LocalUserEnabled' | 'LocalUserDisabled' | 'LocalUserPasswordChanged' | 'LocalUserActionFailed' | 'LocalUserElevationRequired' | 'HyperVVmStarted' | 'HyperVVmTurnedOff' | 'HyperVVmShutDown' | 'HyperVVmRestarted' | 'HyperVVmReset' | 'HyperVVmSaved' | 'HyperVVmPaused' | 'HyperVVmResumed' | 'HyperVVmPowerFailed' | 'HyperVVmInvalidState' | 'HyperVShutdownUnavailable' | 'HyperVCheckpointCreated' | 'HyperVCheckpointApplied' | 'HyperVCheckpointDeleted' | 'HyperVCheckpointFailed' | 'HyperVCheckpointNotFound' | 'HyperVCheckpointNameRequired' | 'HyperVCheckpointsDisabled' | 'HyperVOperationInProgress' | 'HyperVUnavailable' | 'HyperVModuleMissing' | 'HyperVBusy' | 'Tr064UpdateStarted' | 'Tr064UpdateFailed' | 'ProxmoxNotAvailable' | 'ProxmoxGuestNotFound' | 'ProxmoxGuestStarted' | 'ProxmoxGuestStopped' | 'ProxmoxGuestShutdown' | 'ProxmoxGuestRebooted' | 'ProxmoxGuestSuspended' | 'ProxmoxGuestResumed' | 'ProxmoxGuestActionFailed' | 'ProxmoxSnapshotCreated' | 'ProxmoxSnapshotReverted' | 'ProxmoxSnapshotDeleted' | 'ProxmoxSnapshotFailed' | 'ProxmoxSnapshotMemoryUnsupported' | 'SoftwareUninstalled' | 'SoftwareUninstalledRebootRequired' | 'SoftwareUninstallNotSupportedOnPlatform' | 'SoftwareUninstallNotFound' | 'SoftwareUninstallNoSilentMethod' | 'SoftwareUninstallUserNotSignedIn' | 'SoftwareUninstallFailed' | 'SoftwareUninstallTimedOut' | 'SoftwareUninstallStillPresent' | 'SoftwareUninstallNoUninstaller' | 'LocalUserDeleted' | 'LocalUserLoggedOff' | 'LocalUserNotSignedIn' | 'FileTransferCopied' | 'FileTransferCopyFailed' | 'FileTransferMoved' | 'FileTransferMoveFailed';
 
 export type RealtimeActionResult = {
   success: boolean;
@@ -6829,7 +7373,7 @@ export type RemoteDesktopInputModifier = 'Shift' | 'Control' | 'Alt' | 'Meta' | 
 
 export type RemoteDesktopKey = 'KeyA' | 'KeyB' | 'KeyC' | 'KeyD' | 'KeyE' | 'KeyF' | 'KeyG' | 'KeyH' | 'KeyI' | 'KeyJ' | 'KeyK' | 'KeyL' | 'KeyM' | 'KeyN' | 'KeyO' | 'KeyP' | 'KeyQ' | 'KeyR' | 'KeyS' | 'KeyT' | 'KeyU' | 'KeyV' | 'KeyW' | 'KeyX' | 'KeyY' | 'KeyZ' | 'Digit0' | 'Digit1' | 'Digit2' | 'Digit3' | 'Digit4' | 'Digit5' | 'Digit6' | 'Digit7' | 'Digit8' | 'Digit9' | 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6' | 'F7' | 'F8' | 'F9' | 'F10' | 'F11' | 'F12' | 'F13' | 'F14' | 'F15' | 'F16' | 'F17' | 'F18' | 'F19' | 'F20' | 'ShiftLeft' | 'ShiftRight' | 'ControlLeft' | 'ControlRight' | 'AltLeft' | 'AltRight' | 'MetaLeft' | 'MetaRight' | 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight' | 'Home' | 'End' | 'PageUp' | 'PageDown' | 'Insert' | 'Delete' | 'Backspace' | 'Tab' | 'Enter' | 'NumpadEnter' | 'Escape' | 'Space' | 'CapsLock' | 'NumLock' | 'ScrollLock' | 'PrintScreen' | 'Pause' | 'ContextMenu' | 'Minus' | 'Equal' | 'BracketLeft' | 'BracketRight' | 'Backslash' | 'Semicolon' | 'Quote' | 'Comma' | 'Period' | 'Slash' | 'Backquote' | 'IntlBackslash' | 'Numpad0' | 'Numpad1' | 'Numpad2' | 'Numpad3' | 'Numpad4' | 'Numpad5' | 'Numpad6' | 'Numpad7' | 'Numpad8' | 'Numpad9' | 'NumpadMultiply' | 'NumpadAdd' | 'NumpadSubtract' | 'NumpadDecimal' | 'NumpadDivide';
 
-export type RemoteDesktopPlatform = 'Windows' | 'MacOs' | 'Unsupported';
+export type RemoteDesktopPlatform = 'Windows' | 'MacOs' | 'Unsupported' | 'Ios';
 
 export type RemoteDesktopQosFeedback = {
   streamId: string;
@@ -6851,7 +7395,7 @@ export type RemoteDesktopSessionsResponse = {
   sessions: Array<RemoteDesktopTarget>;
 };
 
-export type RemoteDesktopSpecialAction = 'CtrlAltDel' | 'Escape' | 'ReleaseModifiers' | 'OpenStartMenu' | 'OpenRunDialog' | 'AltF4' | 'PrintScreen' | 'LockWorkstation' | 'RevealDownloadsFile';
+export type RemoteDesktopSpecialAction = 'CtrlAltDel' | 'Escape' | 'ReleaseModifiers' | 'OpenStartMenu' | 'OpenRunDialog' | 'AltF4' | 'PrintScreen' | 'LockWorkstation' | 'RevealDownloadsFile' | 'OpenElevatedShell' | 'CtrlAltEnd';
 
 export type RemoteDesktopSpecialActionRequest = {
   action: RemoteDesktopSpecialAction;
@@ -6905,6 +7449,36 @@ export type RemoteDirectoryListing = {
   items: Array<RemoteFileSystemEntry>;
   totalCount: number;
   skippedCount: number;
+};
+
+export type RemoteFileAccessRule = {
+  identity: string;
+  rights: string;
+  allow: boolean;
+  inherited: boolean;
+};
+
+export type RemoteFileAttribute = 'ReadOnly' | 'Hidden' | 'System' | 'Archive' | 'Temporary' | 'Compressed' | 'Encrypted' | 'Offline' | 'NotContentIndexed' | 'SparseFile' | 'ReparsePoint';
+
+export type RemoteFileHashAlgorithm = 'Md5' | 'Sha1' | 'Sha256' | 'Sha512';
+
+export type RemoteFileProperties = {
+  path: string;
+  name: string;
+  kind: RemoteFileSystemEntryKind;
+  sizeBytes: number;
+  fileCount: null | number;
+  directoryCount: null | number;
+  sizeIncomplete: boolean;
+  createdUtc: null | string;
+  lastModifiedUtc: null | string;
+  lastAccessedUtc: null | string;
+  attributes: Array<RemoteFileAttribute>;
+  linkTarget: null | string;
+  owner: null | string;
+  group: null | string;
+  unixPermissions: null | string;
+  accessRules: null | Array<RemoteFileAccessRule>;
 };
 
 export type RemoteFileSortBy = 'Name' | 'Type' | 'Size' | 'LastModified';
@@ -7233,7 +7807,7 @@ export type RotateWebhookSecretResponse = {
   secret: string;
 };
 
-export type RuleField = 'CustomerSiteName' | 'DeviceName' | 'Tags' | 'OperatingSystem' | 'DeviceKind' | 'Model' | 'Manufacturer' | 'CustomerTags' | 'DomainName' | 'Service' | 'Application' | 'SerialNumber' | 'ChassisType' | 'HasBattery' | 'AgentVersion' | 'Membership' | 'OsArchitecture' | 'AnyDevice' | 'CustomField' | 'CustomerCustomField' | 'ServerFeature' | 'CustomerName' | 'HasCustomerSite';
+export type RuleField = 'CustomerSiteName' | 'DeviceName' | 'Tags' | 'OperatingSystem' | 'DeviceKind' | 'Model' | 'Manufacturer' | 'CustomerTags' | 'DomainName' | 'Service' | 'Application' | 'SerialNumber' | 'ChassisType' | 'HasBattery' | 'AgentVersion' | 'Membership' | 'OsArchitecture' | 'AnyDevice' | 'CustomField' | 'CustomerCustomField' | 'ServerFeature' | 'CustomerName' | 'HasCustomerSite' | 'IsSupervised' | 'FileVaultEnabled';
 
 export type RuleItem = {
   type?: RuleItemType;
@@ -7330,6 +7904,17 @@ export type SaveAssetLogRequest = {
   content: string;
   timestamp: string;
   severity?: AssetLogSeverity;
+};
+
+export type SaveDepProfileRequest = {
+  customerId: string;
+  name: string;
+  id?: null | string;
+  supportEmail?: null | string;
+  supportPhone?: null | string;
+  customerSiteId?: null | string;
+  skipSetupItems?: null | Array<string>;
+  isDefault?: boolean;
 };
 
 export type SavedLayoutState = {
@@ -7430,6 +8015,11 @@ export type SecurepointUtmSiteOption = {
 export type SelectOption = {
   name: LocalizedString;
   value: unknown;
+};
+
+export type SendMdmCommandRequest = {
+  kind: MdmCommandKind;
+  message?: null | string;
 };
 
 export type SendTestEmailResponse = {
@@ -7634,6 +8224,7 @@ export type SessionMessage = {
   computerDisplayIndex?: null | number;
   qosFeedback?: RemoteDesktopQosFeedback;
   streamId?: null | number;
+  accessContext?: RemoteFileSystemAccessContext;
 };
 
 export type SessionOpenFailure = 'None' | 'ConsentNotGranted' | 'ConsentUnavailableSessionLocked' | 'ClosedWhileOpening';
@@ -7642,6 +8233,7 @@ export type SessionOpenResult = {
   sessionId: null | string;
   failure?: SessionOpenFailure | null;
   errorMessage?: null | string;
+  receiveWindowBytes?: null | number;
 };
 
 export type SetRegistryValueRequest = {
@@ -7904,6 +8496,10 @@ export type StandingSafeguardOverrideEntry = {
   canEdit: boolean;
 };
 
+export type StartAssistedMdmEnrollmentRequest = {
+  [key: string]: unknown;
+};
+
 export type StartComputerSessionRequest = {
   sessionKey: string;
   displayIndex: number;
@@ -7928,6 +8524,7 @@ export type StartRemoteDesktopSessionRequest = {
   bypassConsentReason?: null | string;
   allowRdsHostPhysicalConsoleWithoutConsent?: null | boolean;
   lockOnlyConsoleSessionOnTerminalServers?: null | boolean;
+  allowElevatedShell?: null | boolean;
 };
 
 export type StartTimeEntryRequest = {
@@ -7986,6 +8583,14 @@ export type SubmitCheckResultRequest = {
   status: CheckResultStatus;
   outputJson?: null | string;
   truncated?: boolean;
+};
+
+export type SyncDepDevicesRequest = {
+  customerId: string;
+};
+
+export type SyncVppAppsRequest = {
+  customerId: string;
 };
 
 export type TagActionConfig = {
@@ -8189,13 +8794,6 @@ export type TerminalUserContext = {
   displayName: string;
   username: string;
   platform: RemoteDesktopPlatform;
-};
-
-export type TestDeployCustomPackageHttpRequest = {
-  assetId: string;
-  parameterValues?: null | {
-    [key: string]: string;
-  };
 };
 
 export type TestDeployCustomPackageRequest = {
@@ -8666,6 +9264,7 @@ export type UpdateAgentlessAssetRequest = {
 export type UpdateAlertConfigRequest = {
   newName?: null | UpdateValueOfstring;
   newChannels?: null | UpdateValueOfListOfAlertChannelInput;
+  newWoasiAlertTexts?: null | UpdateValueOfWoasiAlertTexts;
 };
 
 export type UpdateAssetCheckRequest = {
@@ -8702,6 +9301,7 @@ export type UpdateAuthenticationSettingsRequest = {
   requireTotp?: null | UpdateValueOfboolean;
   allowedNetworks?: null | UpdateValueOfListOfstring;
   disabledOidcProviders?: null | UpdateValueOfListOfstring;
+  skipTotpForSso?: null | UpdateValueOfboolean;
 };
 
 export type UpdateAutomationRequest = {
@@ -8798,6 +9398,7 @@ export type UpdateCatalogEntry = {
   kbArticleIds: Array<string>;
   categories: Array<string>;
   releasedAt: null | string;
+  isPreview: boolean;
   safety: PatchSafetyEvaluation;
   advisory: null | UpdateAdvisoryInfo;
   pendingDeviceCount: number | string;
@@ -8832,6 +9433,7 @@ export type UpdateConfigPackageCheck = {
   checkReference?: null | UpdateValueOfMonitoringCheckRepositoryCheckReference;
   input?: null | UpdateValueOfDictionaryOfstringAndObject;
   alertConfigId?: null | UpdateValueOfGuid;
+  woasiAlertTexts?: null | UpdateValueOfWoasiAlertTexts;
 };
 
 export type UpdateConfigPackageRequest = {
@@ -8845,6 +9447,8 @@ export type UpdateConfigPackageRequest = {
   automations?: null | UpdateValueOfListOfUpdateConfigPackageAutomation;
   agentSettings?: null | UpdateValueOfConfigPackageAgentSettings;
   maintenanceWindows?: null | UpdateValueOfListOfMaintenanceWindow;
+  mdmSettings?: null | UpdateValueOfMdmPlatformPolicySettings;
+  uninstallManagedApps?: null | Array<ConfigPackageAppRemovalTarget>;
 };
 
 export type UpdateConfigPackageRule = {
@@ -9014,6 +9618,7 @@ export type UpdateFreshserviceSettingsRequest = {
 
 export type UpdateGeneralSettingsRequest = {
   customDomain?: null | UpdateValueOfstring;
+  defaultAlertConfigId?: null | UpdateValueOfGuid;
 };
 
 export type UpdateGroupRequest = {
@@ -9199,10 +9804,11 @@ export type UpdatePatchPolicyRequest = {
   newAutoPromotion?: null | UpdateValueOfPatchAutoPromotionConfig;
   newExclusions?: null | UpdateValueOfListOfPatchExclusionRule;
   newTimeZoneId?: null | UpdateValueOfstring;
-  newDisableWindowsUpdateUi?: null | UpdateValueOfboolean;
+  newWindowsUpdateAccess?: null | UpdateValueOfWindowsUpdateAccess;
   newApprovalMode?: null | UpdateValueOfPatchApprovalMode;
   newAutoApprovalRules?: null | UpdateValueOfListOfPatchApprovalRule;
   newExcludeKnownProblems?: null | UpdateValueOfboolean;
+  newExcludePreviewUpdates?: null | UpdateValueOfboolean;
   newKnownProblemHoldLimit?: null | UpdateValueOfPatchKnownProblemHoldLimit;
   newAutomaticMaintenanceMode?: null | UpdateValueOfboolean;
 };
@@ -9464,6 +10070,11 @@ export type UpdateValueOfCustomPackageUninstall = {
   value?: null | CustomPackageUninstall;
 };
 
+export type UpdateValueOfDateTimeOffset = {
+  hasValue?: boolean;
+  value?: null | string;
+};
+
 export type UpdateValueOfDeviceKind = {
   hasValue?: boolean;
   value?: DeviceKind;
@@ -9622,6 +10233,11 @@ export type UpdateValueOfLocalizedString = {
   value?: null | LocalizedString;
 };
 
+export type UpdateValueOfMdmPlatformPolicySettings = {
+  hasValue?: boolean;
+  value?: null | MdmPlatformPolicySettings;
+};
+
 export type UpdateValueOfMobileNotificationType = {
   hasValue?: boolean;
   value?: MobileNotificationType;
@@ -9737,6 +10353,16 @@ export type UpdateValueOfUpdateNetworkScanSettings = {
   value?: null | UpdateNetworkScanSettings;
 };
 
+export type UpdateValueOfWindowsUpdateAccess = {
+  hasValue?: boolean;
+  value?: WindowsUpdateAccess;
+};
+
+export type UpdateValueOfWoasiAlertTexts = {
+  hasValue?: boolean;
+  value?: null | WoasiAlertTexts;
+};
+
 export type UpdateWebhookRequest = {
   newName?: null | UpdateValueOfstring;
   newUrl?: null | UpdateValueOfstring;
@@ -9765,10 +10391,22 @@ export type UpdateZammadSettingsRequest = {
   closeStateId?: null | number | string;
 };
 
+export type UploadDepTokenRequest = {
+  serverTokenBase64: string;
+  customerId: string;
+  identityRecovery?: null | DepIdentityRecovery;
+};
+
 export type UploadPartUrl = {
   partNumber: number | string;
   url: string;
   size: number | string;
+};
+
+export type UploadPushCertificateRequest = {
+  certificatePem: string;
+  customerId: string;
+  confirmTopicChange?: boolean;
 };
 
 export type UploadSupportLogsRequest = {
@@ -9778,6 +10416,11 @@ export type UploadSupportLogsRequest = {
 
 export type UploadSupportLogsResponse = {
   referenceCode: null | string;
+};
+
+export type UploadVppTokenRequest = {
+  sToken: string;
+  customerId: string;
 };
 
 export type UpsertUnifiFirewallPolicy = {
@@ -10091,6 +10734,27 @@ export type VmwareVmListResult = {
   error?: null | string;
 };
 
+export type VppApp = {
+  adamId?: number | string;
+  name?: null | string;
+  bundleId?: null | string;
+  availableCount?: null | number | string;
+  totalCount?: null | number | string;
+  supportsIos?: null | boolean;
+  supportsMacOs?: null | boolean;
+};
+
+export type VppAppResponse = {
+  adamId: number | string;
+  name: null | string;
+  bundleId: null | string;
+  availableCount: null | number | string;
+  totalCount: null | number | string;
+  supportsIos?: null | boolean;
+  supportsMacOs?: null | boolean;
+  hasUnlimitedLicenses?: boolean;
+};
+
 export type VulnerabilityAffectedDevice = {
   deviceId: string;
   deviceName: string;
@@ -10230,6 +10894,18 @@ export type WidgetDefinition = {
   standalone?: boolean;
   autoStatusSeverities?: Array<ReportSeverity>;
   configFields?: Array<string>;
+};
+
+export type WindowsUpdateAccess = 'UsersMayInstall' | 'ReadOnly' | 'Hidden';
+
+export type WipeMdmDeviceRequest = {
+  confirm: boolean;
+  deviceName?: null | string;
+};
+
+export type WoasiAlertTexts = {
+  warning?: null | string;
+  critical?: null | string;
 };
 
 export type WoasiDelivery = {
@@ -12024,6 +12700,43 @@ export type GetAssetsByAssetidConfigPackagesResponses = {
 
 export type GetAssetsByAssetidConfigPackagesResponse = GetAssetsByAssetidConfigPackagesResponses[keyof GetAssetsByAssetidConfigPackagesResponses];
 
+export type PostAssetsDeletionWarningsData = {
+  body: BulkDeleteAssetsRequest;
+  path?: never;
+  query?: never;
+  url: '/api/assets/deletion-warnings';
+};
+
+export type PostAssetsDeletionWarningsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostAssetsDeletionWarningsError = PostAssetsDeletionWarningsErrors[keyof PostAssetsDeletionWarningsErrors];
+
+export type PostAssetsDeletionWarningsResponses = {
+  /**
+   * OK
+   */
+  200: AssetDeletionWarningsResponse;
+};
+
+export type PostAssetsDeletionWarningsResponse = PostAssetsDeletionWarningsResponses[keyof PostAssetsDeletionWarningsResponses];
+
 export type PostAssetsInventoryHistoryFilterData = {
   body: GetAssetInventoryHistoryRequest;
   path?: never;
@@ -12130,6 +12843,37 @@ export type GetAssetsByAssetidLywandVulnerabilitiesResponses = {
 };
 
 export type GetAssetsByAssetidLywandVulnerabilitiesResponse = GetAssetsByAssetidLywandVulnerabilitiesResponses[keyof GetAssetsByAssetidLywandVulnerabilitiesResponses];
+
+export type GetAssetsOutdatedAgentsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/assets/outdated-agents';
+};
+
+export type GetAssetsOutdatedAgentsErrors = {
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetAssetsOutdatedAgentsResponses = {
+  /**
+   * OK
+   */
+  200: OutdatedAgentsResponse;
+};
+
+export type GetAssetsOutdatedAgentsResponse = GetAssetsOutdatedAgentsResponses[keyof GetAssetsOutdatedAgentsResponses];
 
 export type GetAssetsQuickSupportData = {
   body?: never;
@@ -14420,6 +15164,45 @@ export type PostConfigPackagesByIdResponses = {
 
 export type PostConfigPackagesByIdResponse = PostConfigPackagesByIdResponses[keyof PostConfigPackagesByIdResponses];
 
+export type PostConfigPackagesByIdDeleteWithAppRemovalData = {
+  body: DeleteConfigPackageWithAppRemovalRequest;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: '/api/config-packages/{id}/delete-with-app-removal';
+};
+
+export type PostConfigPackagesByIdDeleteWithAppRemovalErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostConfigPackagesByIdDeleteWithAppRemovalError = PostConfigPackagesByIdDeleteWithAppRemovalErrors[keyof PostConfigPackagesByIdDeleteWithAppRemovalErrors];
+
+export type PostConfigPackagesByIdDeleteWithAppRemovalResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type PostConfigPackagesByIdDeleteWithAppRemovalResponse = PostConfigPackagesByIdDeleteWithAppRemovalResponses[keyof PostConfigPackagesByIdDeleteWithAppRemovalResponses];
+
 export type GetConfigPackagesByIdActiveAlarmCountsData = {
   body?: never;
   path: {
@@ -14637,6 +15420,45 @@ export type PostConfigPackagesPreviewAssignmentSummaryResponses = {
 };
 
 export type PostConfigPackagesPreviewAssignmentSummaryResponse = PostConfigPackagesPreviewAssignmentSummaryResponses[keyof PostConfigPackagesPreviewAssignmentSummaryResponses];
+
+export type PostConfigPackagesByIdPreviewAppRemovalData = {
+  body: PreviewConfigPackageAppRemovalRequest;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: '/api/config-packages/{id}/preview-app-removal';
+};
+
+export type PostConfigPackagesByIdPreviewAppRemovalErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostConfigPackagesByIdPreviewAppRemovalError = PostConfigPackagesByIdPreviewAppRemovalErrors[keyof PostConfigPackagesByIdPreviewAppRemovalErrors];
+
+export type PostConfigPackagesByIdPreviewAppRemovalResponses = {
+  /**
+   * OK
+   */
+  200: PreviewConfigPackageAppRemovalResponse;
+};
+
+export type PostConfigPackagesByIdPreviewAppRemovalResponse = PostConfigPackagesByIdPreviewAppRemovalResponses[keyof PostConfigPackagesByIdPreviewAppRemovalResponses];
 
 export type PostConfigPackagesByIdChecksByCheckconfigidRevertOverridesData = {
   body?: never;
@@ -15025,40 +15847,6 @@ export type PutCustomCheckRepositoryCredentialsByIdResponses = {
 };
 
 export type PutCustomCheckRepositoryCredentialsByIdResponse = PutCustomCheckRepositoryCredentialsByIdResponses[keyof PutCustomCheckRepositoryCredentialsByIdResponses];
-
-export type GetCustomChecksByIdScriptByPlatformData = {
-  body?: never;
-  path: {
-    id: string;
-    platform: string;
-  };
-  query?: never;
-  url: '/api/custom-checks/{id}/script/{platform}';
-};
-
-export type GetCustomChecksByIdScriptByPlatformErrors = {
-  /**
-   * Unauthorized - Authentication required
-   */
-  401: unknown;
-  /**
-   * Forbidden - Insufficient permissions
-   */
-  403: unknown;
-  /**
-   * Not Found
-   */
-  404: unknown;
-};
-
-export type GetCustomChecksByIdScriptByPlatformResponses = {
-  /**
-   * OK
-   */
-  200: IResult;
-};
-
-export type GetCustomChecksByIdScriptByPlatformResponse = GetCustomChecksByIdScriptByPlatformResponses[keyof GetCustomChecksByIdScriptByPlatformResponses];
 
 export type PostCustomChecksLayoutPreviewData = {
   body: PreviewCustomCheckLayoutRequest;
@@ -16007,46 +16795,6 @@ export type PostCustomPackagesByIdVersionsByVersionidPublishResponses = {
 
 export type PostCustomPackagesByIdVersionsByVersionidPublishResponse = PostCustomPackagesByIdVersionsByVersionidPublishResponses[keyof PostCustomPackagesByIdVersionsByVersionidPublishResponses];
 
-export type PostCustomPackagesByIdVersionsByVersionidTestDeployData = {
-  body: TestDeployCustomPackageHttpRequest;
-  path: {
-    id: string;
-    versionId: string;
-  };
-  query?: never;
-  url: '/api/custom-packages/{id}/versions/{versionId}/test-deploy';
-};
-
-export type PostCustomPackagesByIdVersionsByVersionidTestDeployErrors = {
-  /**
-   * Bad Request
-   */
-  400: ProblemDetails;
-  /**
-   * Unauthorized - Authentication required
-   */
-  401: unknown;
-  /**
-   * Forbidden - Insufficient permissions
-   */
-  403: unknown;
-  /**
-   * Not Found
-   */
-  404: unknown;
-};
-
-export type PostCustomPackagesByIdVersionsByVersionidTestDeployError = PostCustomPackagesByIdVersionsByVersionidTestDeployErrors[keyof PostCustomPackagesByIdVersionsByVersionidTestDeployErrors];
-
-export type PostCustomPackagesByIdVersionsByVersionidTestDeployResponses = {
-  /**
-   * OK
-   */
-  200: TestDeployCustomPackageResult;
-};
-
-export type PostCustomPackagesByIdVersionsByVersionidTestDeployResponse = PostCustomPackagesByIdVersionsByVersionidTestDeployResponses[keyof PostCustomPackagesByIdVersionsByVersionidTestDeployResponses];
-
 export type GetFeedsChocoPackageByPackageidByVersionData = {
   body?: never;
   path: {
@@ -16290,6 +17038,45 @@ export type PostCustomersByIdResponses = {
 };
 
 export type PostCustomersByIdResponse = PostCustomersByIdResponses[keyof PostCustomersByIdResponses];
+
+export type GetCustomersByIdDashboardAlarmHistoryData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: '/api/customers/{id}/dashboard/alarm-history';
+};
+
+export type GetCustomersByIdDashboardAlarmHistoryErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetCustomersByIdDashboardAlarmHistoryError = GetCustomersByIdDashboardAlarmHistoryErrors[keyof GetCustomersByIdDashboardAlarmHistoryErrors];
+
+export type GetCustomersByIdDashboardAlarmHistoryResponses = {
+  /**
+   * OK
+   */
+  200: Array<AlarmHistoryDay>;
+};
+
+export type GetCustomersByIdDashboardAlarmHistoryResponse = GetCustomersByIdDashboardAlarmHistoryResponses[keyof GetCustomersByIdDashboardAlarmHistoryResponses];
 
 export type GetCustomersByIdDashboardData = {
   body?: never;
@@ -17331,6 +18118,43 @@ export type GetIntegrationsAutotaskCompanyLocationsResponses = {
 
 export type GetIntegrationsAutotaskCompanyLocationsResponse = GetIntegrationsAutotaskCompanyLocationsResponses[keyof GetIntegrationsAutotaskCompanyLocationsResponses];
 
+export type GetIntegrationsAutotaskMatchedLocationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/integrations/autotask/matched-locations';
+};
+
+export type GetIntegrationsAutotaskMatchedLocationsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetIntegrationsAutotaskMatchedLocationsError = GetIntegrationsAutotaskMatchedLocationsErrors[keyof GetIntegrationsAutotaskMatchedLocationsErrors];
+
+export type GetIntegrationsAutotaskMatchedLocationsResponses = {
+  /**
+   * OK
+   */
+  200: Array<AutotaskMatchedLocations>;
+};
+
+export type GetIntegrationsAutotaskMatchedLocationsResponse = GetIntegrationsAutotaskMatchedLocationsResponses[keyof GetIntegrationsAutotaskMatchedLocationsResponses];
+
 export type GetIntegrationsAutotaskPrioritiesData = {
   body?: never;
   path?: never;
@@ -17980,6 +18804,43 @@ export type PostIntegrationsCodemetaResponses = {
 
 export type PostIntegrationsCodemetaResponse = PostIntegrationsCodemetaResponses[keyof PostIntegrationsCodemetaResponses];
 
+export type GetIntegrationsCodemetaMatchedLocationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/integrations/codemeta/matched-locations';
+};
+
+export type GetIntegrationsCodemetaMatchedLocationsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetIntegrationsCodemetaMatchedLocationsError = GetIntegrationsCodemetaMatchedLocationsErrors[keyof GetIntegrationsCodemetaMatchedLocationsErrors];
+
+export type GetIntegrationsCodemetaMatchedLocationsResponses = {
+  /**
+   * OK
+   */
+  200: Array<CodemetaMatchedLocations>;
+};
+
+export type GetIntegrationsCodemetaMatchedLocationsResponse = GetIntegrationsCodemetaMatchedLocationsResponses[keyof GetIntegrationsCodemetaMatchedLocationsResponses];
+
 export type GetIntegrationsCodemetaPartiesData = {
   body?: never;
   path?: never;
@@ -18016,45 +18877,6 @@ export type GetIntegrationsCodemetaPartiesResponses = {
 };
 
 export type GetIntegrationsCodemetaPartiesResponse = GetIntegrationsCodemetaPartiesResponses[keyof GetIntegrationsCodemetaPartiesResponses];
-
-export type GetIntegrationsCodemetaPartiesByPartyidLocationsData = {
-  body?: never;
-  path: {
-    partyId: string;
-  };
-  query?: never;
-  url: '/api/integrations/codemeta/parties/{partyId}/locations';
-};
-
-export type GetIntegrationsCodemetaPartiesByPartyidLocationsErrors = {
-  /**
-   * Bad Request
-   */
-  400: ProblemDetails;
-  /**
-   * Unauthorized - Authentication required
-   */
-  401: unknown;
-  /**
-   * Forbidden - Insufficient permissions
-   */
-  403: unknown;
-  /**
-   * Not Found
-   */
-  404: unknown;
-};
-
-export type GetIntegrationsCodemetaPartiesByPartyidLocationsError = GetIntegrationsCodemetaPartiesByPartyidLocationsErrors[keyof GetIntegrationsCodemetaPartiesByPartyidLocationsErrors];
-
-export type GetIntegrationsCodemetaPartiesByPartyidLocationsResponses = {
-  /**
-   * OK
-   */
-  200: Array<CodemetaLocation>;
-};
-
-export type GetIntegrationsCodemetaPartiesByPartyidLocationsResponse = GetIntegrationsCodemetaPartiesByPartyidLocationsResponses[keyof GetIntegrationsCodemetaPartiesByPartyidLocationsResponses];
 
 export type GetIntegrationsCodemetaTicketTypesData = {
   body?: never;
@@ -18434,6 +19256,43 @@ export type GetIntegrationsDocbeeCustomersResponses = {
 };
 
 export type GetIntegrationsDocbeeCustomersResponse = GetIntegrationsDocbeeCustomersResponses[keyof GetIntegrationsDocbeeCustomersResponses];
+
+export type GetIntegrationsDocbeeMatchedLocationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/integrations/docbee/matched-locations';
+};
+
+export type GetIntegrationsDocbeeMatchedLocationsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetIntegrationsDocbeeMatchedLocationsError = GetIntegrationsDocbeeMatchedLocationsErrors[keyof GetIntegrationsDocbeeMatchedLocationsErrors];
+
+export type GetIntegrationsDocbeeMatchedLocationsResponses = {
+  /**
+   * OK
+   */
+  200: Array<DocBeeMatchedLocations>;
+};
+
+export type GetIntegrationsDocbeeMatchedLocationsResponse = GetIntegrationsDocbeeMatchedLocationsResponses[keyof GetIntegrationsDocbeeMatchedLocationsResponses];
 
 export type GetIntegrationsDocbeeObjectCategoriesData = {
   body?: never;
@@ -19223,6 +20082,43 @@ export type GetIntegrationsHalopsaClientsResponses = {
 };
 
 export type GetIntegrationsHalopsaClientsResponse = GetIntegrationsHalopsaClientsResponses[keyof GetIntegrationsHalopsaClientsResponses];
+
+export type GetIntegrationsHalopsaMatchedLocationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/integrations/halopsa/matched-locations';
+};
+
+export type GetIntegrationsHalopsaMatchedLocationsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetIntegrationsHalopsaMatchedLocationsError = GetIntegrationsHalopsaMatchedLocationsErrors[keyof GetIntegrationsHalopsaMatchedLocationsErrors];
+
+export type GetIntegrationsHalopsaMatchedLocationsResponses = {
+  /**
+   * OK
+   */
+  200: Array<HaloPsaMatchedLocations>;
+};
+
+export type GetIntegrationsHalopsaMatchedLocationsResponse = GetIntegrationsHalopsaMatchedLocationsResponses[keyof GetIntegrationsHalopsaMatchedLocationsResponses];
 
 export type GetIntegrationsHalopsaPrioritiesData = {
   body?: never;
@@ -20130,6 +21026,43 @@ export type GetIntegrationsInserveLocationsResponses = {
 
 export type GetIntegrationsInserveLocationsResponse = GetIntegrationsInserveLocationsResponses[keyof GetIntegrationsInserveLocationsResponses];
 
+export type GetIntegrationsInserveMatchedLocationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/integrations/inserve/matched-locations';
+};
+
+export type GetIntegrationsInserveMatchedLocationsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetIntegrationsInserveMatchedLocationsError = GetIntegrationsInserveMatchedLocationsErrors[keyof GetIntegrationsInserveMatchedLocationsErrors];
+
+export type GetIntegrationsInserveMatchedLocationsResponses = {
+  /**
+   * OK
+   */
+  200: Array<InserveMatchedLocations>;
+};
+
+export type GetIntegrationsInserveMatchedLocationsResponse = GetIntegrationsInserveMatchedLocationsResponses[keyof GetIntegrationsInserveMatchedLocationsResponses];
+
 export type GetIntegrationsInservePrioritiesData = {
   body?: never;
   path?: never;
@@ -20582,6 +21515,43 @@ export type GetIntegrationsItglueLocationsResponses = {
 };
 
 export type GetIntegrationsItglueLocationsResponse = GetIntegrationsItglueLocationsResponses[keyof GetIntegrationsItglueLocationsResponses];
+
+export type GetIntegrationsItglueMatchedLocationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/integrations/itglue/matched-locations';
+};
+
+export type GetIntegrationsItglueMatchedLocationsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetIntegrationsItglueMatchedLocationsError = GetIntegrationsItglueMatchedLocationsErrors[keyof GetIntegrationsItglueMatchedLocationsErrors];
+
+export type GetIntegrationsItglueMatchedLocationsResponses = {
+  /**
+   * OK
+   */
+  200: Array<ItGlueMatchedLocations>;
+};
+
+export type GetIntegrationsItglueMatchedLocationsResponse = GetIntegrationsItglueMatchedLocationsResponses[keyof GetIntegrationsItglueMatchedLocationsResponses];
 
 export type GetIntegrationsItglueOrganizationsData = {
   body?: never;
@@ -22028,6 +22998,43 @@ export type GetIntegrationsOdooCustomersResponses = {
 };
 
 export type GetIntegrationsOdooCustomersResponse = GetIntegrationsOdooCustomersResponses[keyof GetIntegrationsOdooCustomersResponses];
+
+export type GetIntegrationsOdooMatchedLocationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/integrations/odoo/matched-locations';
+};
+
+export type GetIntegrationsOdooMatchedLocationsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetIntegrationsOdooMatchedLocationsError = GetIntegrationsOdooMatchedLocationsErrors[keyof GetIntegrationsOdooMatchedLocationsErrors];
+
+export type GetIntegrationsOdooMatchedLocationsResponses = {
+  /**
+   * OK
+   */
+  200: Array<OdooMatchedLocations>;
+};
+
+export type GetIntegrationsOdooMatchedLocationsResponse = GetIntegrationsOdooMatchedLocationsResponses[keyof GetIntegrationsOdooMatchedLocationsResponses];
 
 export type GetIntegrationsOdooStagesData = {
   body?: never;
@@ -25683,6 +26690,1297 @@ export type GetInventoryTagsResponses = {
 
 export type GetInventoryTagsResponse = GetInventoryTagsResponses[keyof GetInventoryTagsResponses];
 
+export type PostMdmAppleDepDevicesAssignData = {
+  body: AssignDepDevicesRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/apple/dep/devices/assign';
+};
+
+export type PostMdmAppleDepDevicesAssignErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+};
+
+export type PostMdmAppleDepDevicesAssignError = PostMdmAppleDepDevicesAssignErrors[keyof PostMdmAppleDepDevicesAssignErrors];
+
+export type PostMdmAppleDepDevicesAssignResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type PostMdmAppleDepDevicesAssignResponse = PostMdmAppleDepDevicesAssignResponses[keyof PostMdmAppleDepDevicesAssignResponses];
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidCancelData = {
+  body: CancelAssistedMdmEnrollmentRequest;
+  path: {
+    assetId: string;
+    attemptId: string;
+  };
+  query?: never;
+  url: '/api/mdm/assisted-enrollment/{assetId}/{attemptId}/cancel';
+};
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidCancelErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+};
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidCancelError = PostMdmAssistedEnrollmentByAssetidByAttemptidCancelErrors[keyof PostMdmAssistedEnrollmentByAssetidByAttemptidCancelErrors];
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidCancelResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidCancelResponse = PostMdmAssistedEnrollmentByAssetidByAttemptidCancelResponses[keyof PostMdmAssistedEnrollmentByAssetidByAttemptidCancelResponses];
+
+export type PostMdmDevicesByAssetidCommandsByCommandidCancelData = {
+  body?: never;
+  path: {
+    assetId: string;
+    commandId: string;
+  };
+  query?: never;
+  url: '/api/mdm/devices/{assetId}/commands/{commandId}/cancel';
+};
+
+export type PostMdmDevicesByAssetidCommandsByCommandidCancelErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmDevicesByAssetidCommandsByCommandidCancelError = PostMdmDevicesByAssetidCommandsByCommandidCancelErrors[keyof PostMdmDevicesByAssetidCommandsByCommandidCancelErrors];
+
+export type PostMdmDevicesByAssetidCommandsByCommandidCancelResponses = {
+  /**
+   * OK
+   */
+  200: MdmCommandCancellationResponse;
+};
+
+export type PostMdmDevicesByAssetidCommandsByCommandidCancelResponse = PostMdmDevicesByAssetidCommandsByCommandidCancelResponses[keyof PostMdmDevicesByAssetidCommandsByCommandidCancelResponses];
+
+export type PostMdmAppleDepPublicKeyData = {
+  body: CreateDepPublicKeyRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/apple/dep/public-key';
+};
+
+export type PostMdmAppleDepPublicKeyErrors = {
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmAppleDepPublicKeyResponses = {
+  /**
+   * OK
+   */
+  200: CreateDepPublicKeyResponse;
+};
+
+export type PostMdmAppleDepPublicKeyResponse = PostMdmAppleDepPublicKeyResponses[keyof PostMdmAppleDepPublicKeyResponses];
+
+export type PostMdmEnrollmentsData = {
+  body: CreateMdmEnrollmentRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/enrollments';
+};
+
+export type PostMdmEnrollmentsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmEnrollmentsError = PostMdmEnrollmentsErrors[keyof PostMdmEnrollmentsErrors];
+
+export type PostMdmEnrollmentsResponses = {
+  /**
+   * OK
+   */
+  200: CreateMdmEnrollmentResponse;
+};
+
+export type PostMdmEnrollmentsResponse = PostMdmEnrollmentsResponses[keyof PostMdmEnrollmentsResponses];
+
+export type PostMdmDevicesByAssetidReplacementProfileData = {
+  body: CreateMdmReplacementEnrollmentRequest;
+  path: {
+    assetId: string;
+  };
+  query?: never;
+  url: '/api/mdm/devices/{assetId}/replacement-profile';
+};
+
+export type PostMdmDevicesByAssetidReplacementProfileErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type PostMdmDevicesByAssetidReplacementProfileError = PostMdmDevicesByAssetidReplacementProfileErrors[keyof PostMdmDevicesByAssetidReplacementProfileErrors];
+
+export type PostMdmDevicesByAssetidReplacementProfileResponses = {
+  /**
+   * OK
+   */
+  200: IFormFile;
+};
+
+export type PostMdmDevicesByAssetidReplacementProfileResponse = PostMdmDevicesByAssetidReplacementProfileResponses[keyof PostMdmDevicesByAssetidReplacementProfileResponses];
+
+export type PostMdmApplePushCertificateRequestData = {
+  body: CreatePushCertificateRequestRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/apple/push-certificate/request';
+};
+
+export type PostMdmApplePushCertificateRequestErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmApplePushCertificateRequestError = PostMdmApplePushCertificateRequestErrors[keyof PostMdmApplePushCertificateRequestErrors];
+
+export type PostMdmApplePushCertificateRequestResponses = {
+  /**
+   * OK
+   */
+  200: CreatePushCertificateRequestResponse;
+};
+
+export type PostMdmApplePushCertificateRequestResponse = PostMdmApplePushCertificateRequestResponses[keyof PostMdmApplePushCertificateRequestResponses];
+
+export type DeleteMdmAppleDepProfilesByProfileidData = {
+  body?: never;
+  path: {
+    profileId: string;
+  };
+  query?: never;
+  url: '/api/mdm/apple/dep/profiles/{profileId}';
+};
+
+export type DeleteMdmAppleDepProfilesByProfileidErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+};
+
+export type DeleteMdmAppleDepProfilesByProfileidError = DeleteMdmAppleDepProfilesByProfileidErrors[keyof DeleteMdmAppleDepProfilesByProfileidErrors];
+
+export type DeleteMdmAppleDepProfilesByProfileidResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type DeleteMdmAppleDepProfilesByProfileidResponse = DeleteMdmAppleDepProfilesByProfileidResponses[keyof DeleteMdmAppleDepProfilesByProfileidResponses];
+
+export type DeleteMdmApplePushCertificateByCustomeridData = {
+  body?: never;
+  path: {
+    customerId: string;
+  };
+  query?: never;
+  url: '/api/mdm/apple/push-certificate/{customerId}';
+};
+
+export type DeleteMdmApplePushCertificateByCustomeridErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+};
+
+export type DeleteMdmApplePushCertificateByCustomeridError = DeleteMdmApplePushCertificateByCustomeridErrors[keyof DeleteMdmApplePushCertificateByCustomeridErrors];
+
+export type DeleteMdmApplePushCertificateByCustomeridResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type DeleteMdmApplePushCertificateByCustomeridResponse = DeleteMdmApplePushCertificateByCustomeridResponses[keyof DeleteMdmApplePushCertificateByCustomeridResponses];
+
+export type DeleteMdmAppleDepByCustomeridData = {
+  body?: never;
+  path: {
+    customerId: string;
+  };
+  query?: never;
+  url: '/api/mdm/apple/dep/{customerId}';
+};
+
+export type DeleteMdmAppleDepByCustomeridErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+};
+
+export type DeleteMdmAppleDepByCustomeridError = DeleteMdmAppleDepByCustomeridErrors[keyof DeleteMdmAppleDepByCustomeridErrors];
+
+export type DeleteMdmAppleDepByCustomeridResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type DeleteMdmAppleDepByCustomeridResponse = DeleteMdmAppleDepByCustomeridResponses[keyof DeleteMdmAppleDepByCustomeridResponses];
+
+export type DeleteMdmAppleVppByCustomeridData = {
+  body?: never;
+  path: {
+    customerId: string;
+  };
+  query?: never;
+  url: '/api/mdm/apple/vpp/{customerId}';
+};
+
+export type DeleteMdmAppleVppByCustomeridErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+};
+
+export type DeleteMdmAppleVppByCustomeridError = DeleteMdmAppleVppByCustomeridErrors[keyof DeleteMdmAppleVppByCustomeridErrors];
+
+export type DeleteMdmAppleVppByCustomeridResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type DeleteMdmAppleVppByCustomeridResponse = DeleteMdmAppleVppByCustomeridResponses[keyof DeleteMdmAppleVppByCustomeridResponses];
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidProfileData = {
+  body: DownloadAssistedMdmEnrollmentRequest;
+  path: {
+    assetId: string;
+    attemptId: string;
+  };
+  query?: never;
+  url: '/api/mdm/assisted-enrollment/{assetId}/{attemptId}/profile';
+};
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidProfileErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidProfileError = PostMdmAssistedEnrollmentByAssetidByAttemptidProfileErrors[keyof PostMdmAssistedEnrollmentByAssetidByAttemptidProfileErrors];
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidProfileResponses = {
+  /**
+   * OK
+   */
+  200: IFormFile;
+};
+
+export type PostMdmAssistedEnrollmentByAssetidByAttemptidProfileResponse = PostMdmAssistedEnrollmentByAssetidByAttemptidProfileResponses[keyof PostMdmAssistedEnrollmentByAssetidByAttemptidProfileResponses];
+
+export type GetAgentsMdmEnrollmentData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/agents/mdm-enrollment';
+};
+
+export type GetAgentsMdmEnrollmentErrors = {
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetAgentsMdmEnrollmentResponses = {
+  /**
+   * OK
+   */
+  200: AssistedMdmEnrollmentAgentStatusResponse;
+};
+
+export type GetAgentsMdmEnrollmentResponse = GetAgentsMdmEnrollmentResponses[keyof GetAgentsMdmEnrollmentResponses];
+
+export type PostAgentsMdmEnrollmentData = {
+  body: StartAssistedMdmEnrollmentRequest;
+  path?: never;
+  query?: never;
+  url: '/api/agents/mdm-enrollment';
+};
+
+export type PostAgentsMdmEnrollmentErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostAgentsMdmEnrollmentError = PostAgentsMdmEnrollmentErrors[keyof PostAgentsMdmEnrollmentErrors];
+
+export type PostAgentsMdmEnrollmentResponses = {
+  /**
+   * OK
+   */
+  200: AssistedMdmEnrollmentStartResponse;
+};
+
+export type PostAgentsMdmEnrollmentResponse = PostAgentsMdmEnrollmentResponses[keyof PostAgentsMdmEnrollmentResponses];
+
+export type GetMdmAssistedEnrollmentByAssetidByAttemptidData = {
+  body?: never;
+  path: {
+    assetId: string;
+    attemptId: string;
+  };
+  query?: never;
+  url: '/api/mdm/assisted-enrollment/{assetId}/{attemptId}';
+};
+
+export type GetMdmAssistedEnrollmentByAssetidByAttemptidErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmAssistedEnrollmentByAssetidByAttemptidError = GetMdmAssistedEnrollmentByAssetidByAttemptidErrors[keyof GetMdmAssistedEnrollmentByAssetidByAttemptidErrors];
+
+export type GetMdmAssistedEnrollmentByAssetidByAttemptidResponses = {
+  /**
+   * OK
+   */
+  200: AssistedMdmEnrollmentResponse;
+};
+
+export type GetMdmAssistedEnrollmentByAssetidByAttemptidResponse = GetMdmAssistedEnrollmentByAssetidByAttemptidResponses[keyof GetMdmAssistedEnrollmentByAssetidByAttemptidResponses];
+
+export type GetMdmAppleDepConnectionData = {
+  body?: never;
+  path?: never;
+  query?: {
+    customerId?: string;
+  };
+  url: '/api/mdm/apple/dep/connection';
+};
+
+export type GetMdmAppleDepConnectionErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmAppleDepConnectionError = GetMdmAppleDepConnectionErrors[keyof GetMdmAppleDepConnectionErrors];
+
+export type GetMdmAppleDepConnectionResponses = {
+  /**
+   * OK
+   */
+  200: DepConnectionResponse;
+};
+
+export type GetMdmAppleDepConnectionResponse = GetMdmAppleDepConnectionResponses[keyof GetMdmAppleDepConnectionResponses];
+
+export type GetMdmAppleDepDevicesData = {
+  body?: never;
+  path?: never;
+  query?: {
+    customerId?: string;
+  };
+  url: '/api/mdm/apple/dep/devices';
+};
+
+export type GetMdmAppleDepDevicesErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmAppleDepDevicesError = GetMdmAppleDepDevicesErrors[keyof GetMdmAppleDepDevicesErrors];
+
+export type GetMdmAppleDepDevicesResponses = {
+  /**
+   * OK
+   */
+  200: Array<DepDeviceResponse>;
+};
+
+export type GetMdmAppleDepDevicesResponse = GetMdmAppleDepDevicesResponses[keyof GetMdmAppleDepDevicesResponses];
+
+export type GetMdmAppleDepProfilesData = {
+  body?: never;
+  path?: never;
+  query?: {
+    customerId?: string;
+  };
+  url: '/api/mdm/apple/dep/profiles';
+};
+
+export type GetMdmAppleDepProfilesErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmAppleDepProfilesError = GetMdmAppleDepProfilesErrors[keyof GetMdmAppleDepProfilesErrors];
+
+export type GetMdmAppleDepProfilesResponses = {
+  /**
+   * OK
+   */
+  200: Array<DepProfileResponse>;
+};
+
+export type GetMdmAppleDepProfilesResponse = GetMdmAppleDepProfilesResponses[keyof GetMdmAppleDepProfilesResponses];
+
+export type GetMdmDevicesByAssetidCommandsData = {
+  body?: never;
+  path: {
+    assetId: string;
+  };
+  query?: {
+    page?: number | string;
+    pageSize?: number | string;
+    pendingOnly?: boolean;
+    includeAutomaticRefreshes?: boolean;
+  };
+  url: '/api/mdm/devices/{assetId}/commands';
+};
+
+export type GetMdmDevicesByAssetidCommandsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmDevicesByAssetidCommandsError = GetMdmDevicesByAssetidCommandsErrors[keyof GetMdmDevicesByAssetidCommandsErrors];
+
+export type GetMdmDevicesByAssetidCommandsResponses = {
+  /**
+   * OK
+   */
+  200: MdmCommandHistoryResponse;
+};
+
+export type GetMdmDevicesByAssetidCommandsResponse = GetMdmDevicesByAssetidCommandsResponses[keyof GetMdmDevicesByAssetidCommandsResponses];
+
+export type PostMdmDevicesByAssetidCommandsData = {
+  body: SendMdmCommandRequest;
+  path: {
+    assetId: string;
+  };
+  query?: never;
+  url: '/api/mdm/devices/{assetId}/commands';
+};
+
+export type PostMdmDevicesByAssetidCommandsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmDevicesByAssetidCommandsError = PostMdmDevicesByAssetidCommandsErrors[keyof PostMdmDevicesByAssetidCommandsErrors];
+
+export type PostMdmDevicesByAssetidCommandsResponses = {
+  /**
+   * OK
+   */
+  200: MdmCommandResponse;
+};
+
+export type PostMdmDevicesByAssetidCommandsResponse = PostMdmDevicesByAssetidCommandsResponses[keyof PostMdmDevicesByAssetidCommandsResponses];
+
+export type GetMdmDevicesByAssetidData = {
+  body?: never;
+  path: {
+    assetId: string;
+  };
+  query?: never;
+  url: '/api/mdm/devices/{assetId}';
+};
+
+export type GetMdmDevicesByAssetidErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmDevicesByAssetidError = GetMdmDevicesByAssetidErrors[keyof GetMdmDevicesByAssetidErrors];
+
+export type GetMdmDevicesByAssetidResponses = {
+  /**
+   * OK
+   */
+  200: MdmDeviceResponse;
+};
+
+export type GetMdmDevicesByAssetidResponse = GetMdmDevicesByAssetidResponses[keyof GetMdmDevicesByAssetidResponses];
+
+export type GetMdmDevicesByAssetidManagedAppsData = {
+  body?: never;
+  path: {
+    assetId: string;
+  };
+  query?: never;
+  url: '/api/mdm/devices/{assetId}/managed-apps';
+};
+
+export type GetMdmDevicesByAssetidManagedAppsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmDevicesByAssetidManagedAppsError = GetMdmDevicesByAssetidManagedAppsErrors[keyof GetMdmDevicesByAssetidManagedAppsErrors];
+
+export type GetMdmDevicesByAssetidManagedAppsResponses = {
+  /**
+   * OK
+   */
+  200: MdmManagedAppsResponse;
+};
+
+export type GetMdmDevicesByAssetidManagedAppsResponse = GetMdmDevicesByAssetidManagedAppsResponses[keyof GetMdmDevicesByAssetidManagedAppsResponses];
+
+export type GetMdmPolicyFieldsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/policy-fields';
+};
+
+export type GetMdmPolicyFieldsErrors = {
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmPolicyFieldsResponses = {
+  /**
+   * OK
+   */
+  200: GetMdmPolicyFieldsResponse;
+};
+
+export type GetMdmPolicyFieldsResponse2 = GetMdmPolicyFieldsResponses[keyof GetMdmPolicyFieldsResponses];
+
+export type GetMdmStatusData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/status';
+};
+
+export type GetMdmStatusErrors = {
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmStatusResponses = {
+  /**
+   * OK
+   */
+  200: GetMdmStatusResponse;
+};
+
+export type GetMdmStatusResponse2 = GetMdmStatusResponses[keyof GetMdmStatusResponses];
+
+export type GetMdmDevicesByAssetidCommandsByCommandidWipePinData = {
+  body?: never;
+  path: {
+    assetId: string;
+    commandId: string;
+  };
+  query?: never;
+  url: '/api/mdm/devices/{assetId}/commands/{commandId}/wipe-pin';
+};
+
+export type GetMdmDevicesByAssetidCommandsByCommandidWipePinErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmDevicesByAssetidCommandsByCommandidWipePinError = GetMdmDevicesByAssetidCommandsByCommandidWipePinErrors[keyof GetMdmDevicesByAssetidCommandsByCommandidWipePinErrors];
+
+export type GetMdmDevicesByAssetidCommandsByCommandidWipePinResponses = {
+  /**
+   * OK
+   */
+  200: MdmWipePinResponse;
+};
+
+export type GetMdmDevicesByAssetidCommandsByCommandidWipePinResponse = GetMdmDevicesByAssetidCommandsByCommandidWipePinResponses[keyof GetMdmDevicesByAssetidCommandsByCommandidWipePinResponses];
+
+export type GetMdmAppleVppAppsData = {
+  body?: never;
+  path?: never;
+  query?: {
+    customerId?: string;
+  };
+  url: '/api/mdm/apple/vpp/apps';
+};
+
+export type GetMdmAppleVppAppsErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetMdmAppleVppAppsError = GetMdmAppleVppAppsErrors[keyof GetMdmAppleVppAppsErrors];
+
+export type GetMdmAppleVppAppsResponses = {
+  /**
+   * OK
+   */
+  200: Array<VppAppResponse>;
+};
+
+export type GetMdmAppleVppAppsResponse = GetMdmAppleVppAppsResponses[keyof GetMdmAppleVppAppsResponses];
+
+export type PostMdmDevicesByAssetidManagedAppsReclaimLicenseData = {
+  body: MdmManagedAppActionRequest;
+  path: {
+    assetId: string;
+  };
+  query?: never;
+  url: '/api/mdm/devices/{assetId}/managed-apps/reclaim-license';
+};
+
+export type PostMdmDevicesByAssetidManagedAppsReclaimLicenseErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmDevicesByAssetidManagedAppsReclaimLicenseError = PostMdmDevicesByAssetidManagedAppsReclaimLicenseErrors[keyof PostMdmDevicesByAssetidManagedAppsReclaimLicenseErrors];
+
+export type PostMdmDevicesByAssetidManagedAppsReclaimLicenseResponses = {
+  /**
+   * OK
+   */
+  200: MdmManagedAppActionResponse;
+};
+
+export type PostMdmDevicesByAssetidManagedAppsReclaimLicenseResponse = PostMdmDevicesByAssetidManagedAppsReclaimLicenseResponses[keyof PostMdmDevicesByAssetidManagedAppsReclaimLicenseResponses];
+
+export type PostMdmAppleDepProfileData = {
+  body: SaveDepProfileRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/apple/dep/profile';
+};
+
+export type PostMdmAppleDepProfileErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+};
+
+export type PostMdmAppleDepProfileError = PostMdmAppleDepProfileErrors[keyof PostMdmAppleDepProfileErrors];
+
+export type PostMdmAppleDepProfileResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type PostMdmAppleDepProfileResponse = PostMdmAppleDepProfileResponses[keyof PostMdmAppleDepProfileResponses];
+
+export type PostMdmAppleDepSyncData = {
+  body: SyncDepDevicesRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/apple/dep/sync';
+};
+
+export type PostMdmAppleDepSyncErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmAppleDepSyncError = PostMdmAppleDepSyncErrors[keyof PostMdmAppleDepSyncErrors];
+
+export type PostMdmAppleDepSyncResponses = {
+  /**
+   * OK
+   */
+  200: DepSyncResponse;
+};
+
+export type PostMdmAppleDepSyncResponse = PostMdmAppleDepSyncResponses[keyof PostMdmAppleDepSyncResponses];
+
+export type PostMdmAppleVppSyncData = {
+  body: SyncVppAppsRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/apple/vpp/sync';
+};
+
+export type PostMdmAppleVppSyncErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmAppleVppSyncError = PostMdmAppleVppSyncErrors[keyof PostMdmAppleVppSyncErrors];
+
+export type PostMdmAppleVppSyncResponses = {
+  /**
+   * OK
+   */
+  200: AppleVppToken;
+};
+
+export type PostMdmAppleVppSyncResponse = PostMdmAppleVppSyncResponses[keyof PostMdmAppleVppSyncResponses];
+
+export type PostMdmDevicesByAssetidManagedAppsUninstallData = {
+  body: MdmManagedAppActionRequest;
+  path: {
+    assetId: string;
+  };
+  query?: never;
+  url: '/api/mdm/devices/{assetId}/managed-apps/uninstall';
+};
+
+export type PostMdmDevicesByAssetidManagedAppsUninstallErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmDevicesByAssetidManagedAppsUninstallError = PostMdmDevicesByAssetidManagedAppsUninstallErrors[keyof PostMdmDevicesByAssetidManagedAppsUninstallErrors];
+
+export type PostMdmDevicesByAssetidManagedAppsUninstallResponses = {
+  /**
+   * OK
+   */
+  200: MdmManagedAppActionResponse;
+};
+
+export type PostMdmDevicesByAssetidManagedAppsUninstallResponse = PostMdmDevicesByAssetidManagedAppsUninstallResponses[keyof PostMdmDevicesByAssetidManagedAppsUninstallResponses];
+
+export type PostMdmAppleDepTokenData = {
+  body: UploadDepTokenRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/apple/dep/token';
+};
+
+export type PostMdmAppleDepTokenErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+};
+
+export type PostMdmAppleDepTokenError = PostMdmAppleDepTokenErrors[keyof PostMdmAppleDepTokenErrors];
+
+export type PostMdmAppleDepTokenResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type PostMdmAppleDepTokenResponse = PostMdmAppleDepTokenResponses[keyof PostMdmAppleDepTokenResponses];
+
+export type PostMdmApplePushCertificateData = {
+  body: UploadPushCertificateRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/apple/push-certificate';
+};
+
+export type PostMdmApplePushCertificateErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+};
+
+export type PostMdmApplePushCertificateError = PostMdmApplePushCertificateErrors[keyof PostMdmApplePushCertificateErrors];
+
+export type PostMdmApplePushCertificateResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type PostMdmApplePushCertificateResponse = PostMdmApplePushCertificateResponses[keyof PostMdmApplePushCertificateResponses];
+
+export type PostMdmAppleVppData = {
+  body: UploadVppTokenRequest;
+  path?: never;
+  query?: never;
+  url: '/api/mdm/apple/vpp';
+};
+
+export type PostMdmAppleVppErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmAppleVppError = PostMdmAppleVppErrors[keyof PostMdmAppleVppErrors];
+
+export type PostMdmAppleVppResponses = {
+  /**
+   * OK
+   */
+  200: AppleVppToken;
+};
+
+export type PostMdmAppleVppResponse = PostMdmAppleVppResponses[keyof PostMdmAppleVppResponses];
+
+export type PostMdmDevicesByAssetidWipeData = {
+  body: WipeMdmDeviceRequest;
+  path: {
+    assetId: string;
+  };
+  query?: never;
+  url: '/api/mdm/devices/{assetId}/wipe';
+};
+
+export type PostMdmDevicesByAssetidWipeErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type PostMdmDevicesByAssetidWipeError = PostMdmDevicesByAssetidWipeErrors[keyof PostMdmDevicesByAssetidWipeErrors];
+
+export type PostMdmDevicesByAssetidWipeResponses = {
+  /**
+   * OK
+   */
+  200: MdmCommandResponse;
+};
+
+export type PostMdmDevicesByAssetidWipeResponse = PostMdmDevicesByAssetidWipeResponses[keyof PostMdmDevicesByAssetidWipeResponses];
+
 export type GetMobileNotificationGroupsData = {
   body?: never;
   path?: never;
@@ -27049,6 +29347,7 @@ export type GetPatchManagementUpdateCatalogData = {
     platform?: PatchPlatform;
     severity?: UpdateSeverity;
     globalDecision?: UpdateCatalogGlobalDecision;
+    hasKnownProblems?: boolean;
     customerId?: string;
     patchPolicyId?: string;
     page?: number | string;
@@ -27510,6 +29809,86 @@ export type PostPatchCyclesByIdApprovalsResponses = {
 };
 
 export type PostPatchCyclesByIdApprovalsResponse = PostPatchCyclesByIdApprovalsResponses[keyof PostPatchCyclesByIdApprovalsResponses];
+
+export type GetPatchCyclesByIdResultsFailuresDevicesData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: {
+    key?: string;
+  };
+  url: '/api/patch-cycles/{id}/results/failures/devices';
+};
+
+export type GetPatchCyclesByIdResultsFailuresDevicesErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetPatchCyclesByIdResultsFailuresDevicesError = GetPatchCyclesByIdResultsFailuresDevicesErrors[keyof GetPatchCyclesByIdResultsFailuresDevicesErrors];
+
+export type GetPatchCyclesByIdResultsFailuresDevicesResponses = {
+  /**
+   * OK
+   */
+  200: Array<PatchCycleFailedDevice>;
+};
+
+export type GetPatchCyclesByIdResultsFailuresDevicesResponse = GetPatchCyclesByIdResultsFailuresDevicesResponses[keyof GetPatchCyclesByIdResultsFailuresDevicesResponses];
+
+export type GetPatchCyclesByIdResultsFailuresData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: '/api/patch-cycles/{id}/results/failures';
+};
+
+export type GetPatchCyclesByIdResultsFailuresErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized - Authentication required
+   */
+  401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
+  /**
+   * Not Found
+   */
+  404: unknown;
+};
+
+export type GetPatchCyclesByIdResultsFailuresError = GetPatchCyclesByIdResultsFailuresErrors[keyof GetPatchCyclesByIdResultsFailuresErrors];
+
+export type GetPatchCyclesByIdResultsFailuresResponses = {
+  /**
+   * OK
+   */
+  200: PatchCycleFailuresResponse;
+};
+
+export type GetPatchCyclesByIdResultsFailuresResponse = GetPatchCyclesByIdResultsFailuresResponses[keyof GetPatchCyclesByIdResultsFailuresResponses];
 
 export type GetPatchCyclesByIdResultsSummaryData = {
   body?: never;
@@ -29461,6 +31840,10 @@ export type GetTagsErrors = {
    * Unauthorized - Authentication required
    */
   401: unknown;
+  /**
+   * Forbidden - Insufficient permissions
+   */
+  403: unknown;
   /**
    * Not Found
    */

@@ -5,7 +5,6 @@ import {
 	getCustomCheckRepositoryCredentials,
 	getCustomChecks,
 	getCustomChecksById,
-	getCustomChecksByIdScriptByPlatform,
 	postCustomCheckRepositoryCredentials,
 	postCustomChecks,
 	postCustomChecksLayoutPreview,
@@ -18,7 +17,6 @@ import {
 import type {
 	GetCustomCheckRepositoryCredentialsResponse,
 	GetCustomChecksByIdResponse,
-	GetCustomChecksByIdScriptByPlatformResponse,
 	GetCustomChecksData,
 	GetCustomChecksResponse,
 	PostCustomCheckRepositoryCredentialsData,
@@ -48,8 +46,8 @@ export type PreviewCustomCheckTextBody = PostCustomChecksTextPreviewData['body']
 export type PreviewSnmpSchemaBody = PostCustomChecksSnmpPreviewSchemaData['body']
 
 /**
- * Custom checks: check definitions, repository credentials, script retrieval
- * and layout/text/SNMP previews.
+ * Custom checks: check definitions, repository credentials and
+ * layout/text/SNMP previews.
  */
 export function createCustomChecksResource(client: Client) {
 	return {
@@ -140,18 +138,6 @@ export function createCustomChecksResource(client: Client) {
 			ensureSuccess(
 				await putCustomCheckRepositoryCredentialsById({ path: { id }, body, client }),
 				'octoja.customChecks.updateCredential',
-			)
-		},
-		/**
-		 * Render the script of check `id` for the given `platform`.
-		 */
-		async script(
-			id: string,
-			platform: string,
-		): Promise<GetCustomChecksByIdScriptByPlatformResponse> {
-			return ensureData(
-				await getCustomChecksByIdScriptByPlatform({ path: { id, platform }, client }),
-				'octoja.customChecks.script',
 			)
 		},
 		/**
