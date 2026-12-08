@@ -111,18 +111,6 @@ const { data, error } = await getCustomers({ query: { search: 'acme' } })
 ```
 
 
-## 🛠️ Development
-```sh
-bun install
-bun run generate   # regenerate src/generated from openapi/*.json
-bun run check      # typecheck
-bun run coverage   # every SDK function is wrapped by a facade resource
-bun run lint
-bun run docs       # regenerate docs/*.html
-bun run build
-```
-
-
 ## 📜 License
 The Octoja API and specification are proprietary to their respective owners.
 
