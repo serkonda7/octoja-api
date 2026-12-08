@@ -3,19 +3,11 @@
 [![npm version][npm-badge]][npm-link]
 [![npm updated][npm-date-badge]][npm-link]
 
-TypeScript client for the Octoja RMM API.
+TypeScript client for the Octoja RMM API _(v1.1.1351)_.
 
-
-## ℹ️ Disclaimer
-This project is an _unofficial_ API client for Octoja.
-
-It is not affiliated with, endorsed by, or sponsored by Octoja or its owners.
-Octoja and related trademarks remain the property of their respective owners.
-
-Use of this package requires valid access to an Octoja instance and appropriate permissions.
-
-The authors provide this client as-is and make no guarantees regarding correctness, availability,
-compatibility, or future changes of the Octoja API.
+> **Disclaimer:**
+> _unofficial_ client, not affiliated with or endorsed by Octoja; trademarks belong to their owners.
+> Requires access to an Octoja instance. Provided as-is, without warranty.
 
 
 
